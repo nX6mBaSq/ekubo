@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 96"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5e5bb"/><stop offset=".35" stop-color="#c69259"/><stop offset=".58" stop-color="#fff0cf"/><stop offset=".83" stop-color="#bd8854"/><stop offset="1" stop-color="#ead7ad"/></linearGradient>
+<linearGradient id="pink" x2=".86" y2="1"><stop stop-color="#fff0e9"/><stop offset=".42" stop-color="#edc0c4"/><stop offset="1" stop-color="#b77488"/></linearGradient>
+<linearGradient id="satin" x2=".83" y2="1"><stop stop-color="#af6c87"/><stop offset=".26" stop-color="#f7d4df"/><stop offset=".52" stop-color="#e9acbf"/><stop offset=".74" stop-color="#fbe0e6"/><stop offset="1" stop-color="#ae647f"/></linearGradient>
+<linearGradient id="blue" x2=".65" y2="1"><stop stop-color="#eef8f7"/><stop offset=".38" stop-color="#cddfe8"/><stop offset=".92" stop-color="#8da8bc"/></linearGradient>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fffdf4"/><stop offset=".55" stop-color="#faedda"/><stop offset="1" stop-color="#d9bea0"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#937661" stop-opacity=".28"/><stop offset="1" stop-color="#937661" stop-opacity="0"/></radialGradient>
+<radialGradient id="pearl" cx=".35" cy=".3" r=".7"><stop stop-color="#fffefa"/><stop offset=".8" stop-color="#f3e0cc"/><stop offset="1" stop-color="#c9a594"/></radialGradient>
+<radialGradient id="gem" cx=".35" cy=".3" r=".72"><stop stop-color="#fff1ea"/><stop offset=".58" stop-color="#edacbc"/><stop offset="1" stop-color="#ae5478"/></radialGradient>
+<pattern id="quilt" width="10" height="10" patternUnits="userSpaceOnUse"><path d="m-5 5 10 10 10-10-10-10Z" fill="none" stroke="#aa6c8060" stroke-width=".75"/><path d="m-5 6 10 10 10-10-10-10Z" fill="none" stroke="#fff4ef67" stroke-width=".75"/></pattern>
+<g id="bow"><path d="M0 0Q-17-16-26-12Q-31-8-26 0Q-18 8 0 2Q15 8 26 1Q32-8 25-12Q15-15 0 0Z" fill="url(#satin)" stroke="#aa687d" stroke-width=".8"/><path d="M0 2Q-14 7-19 20l7-2 5 4L2 5Q12 18 18 21l-1-6 7 1Q15 7 2 3Z" fill="url(#satin)" stroke="#af687d" stroke-width=".7"/><path d="M-23-9q10-1 18 9m29-9q-9-1-18 9" fill="none" stroke="#fff4ed" stroke-width="1" opacity=".75"/><ellipse cy="1" rx="4.4" ry="3.6" fill="url(#pink)" stroke="#aa687d" stroke-width=".6"/></g>
+<g id="rose"><path d="M0 5q-9 3-10-3 5-2 10 3m2 0q9 3 10-3-6-2-10 3" fill="#a7ad8c"/><circle r="5" fill="url(#pink)" stroke="#aa7080" stroke-width=".45"/><path d="M-3 1Q-4-3 1-3Q5-2 3 1Q0 4-2 1Q-2-1 1-1" fill="none" stroke="#aa7080" stroke-width=".65"/></g><linearGradient id="burgundy" x2="1" y2="1"><stop stop-color="#f5bfcc"/><stop offset=".35" stop-color="#d788a2"/><stop offset="1" stop-color="#9c5874"/></linearGradient>
+<linearGradient id="porcelain" x2=".95" y2=".7"><stop stop-color="#fff4de"/><stop offset=".6" stop-color="#f3d7bd"/><stop offset="1" stop-color="#d6a88f"/></linearGradient>
+<pattern id="rosepaper" width="16" height="15" patternUnits="userSpaceOnUse"><use href="#rose" transform="translate(4 4) scale(.38)"/><use href="#rose" transform="translate(11 10) scale(.28)"/></pattern>
+<pattern id="dottedLace" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.65" fill="none" stroke="#fff3e1" stroke-width=".55"/></pattern>
+<g id="shine"><path d="M0-5Q1 0 5 0Q1 1 0 5Q-1 1-5 0Q-1 0 0-5Z" fill="#fff6e4" stroke="#d4b37e" stroke-width=".4"/></g></defs><ellipse cx="66" cy="85" rx="50" ry="8" fill="url(#shadow)"/><path d="M42 51V27q0-17 24-17t24 17v24" fill="none" stroke="#9e687f" stroke-width="5.7"/><path d="M42 51V27q0-17 24-17t24 17v24" fill="none" stroke="url(#pink)" stroke-width="3.6"/>
+ <path d="M26 37h76l8 39q1 9-8 9H27q-8 0-7-9Z" fill="url(#burgundy)" stroke="#ac6d86" stroke-width="1.1"/>
+ <path d="M26 37h76l8 39q1 9-8 9H27q-8 0-7-9Z" fill="url(#quilt)" opacity=".86"/>
+ <path d="M28 39h73l2 11q-18 4-33 15-5 4-10 0Q46 55 24 51Z" fill="url(#pink)" stroke="#a9697e"/>
+ <path d="M30 43h68m-70 5q18 4 34 15m7 0q14-9 31-13" fill="none" stroke="#fff1e7" opacity=".85" stroke-dasharray="1.1 1.4" stroke-width=".95"/>
+ <rect x="59" y="58" width="15" height="6" rx="2.5" fill="url(#gold)" stroke="#9b6d4f" stroke-width=".7"/>
+ <circle cx="41" cy="38" r="3.1" fill="url(#gold)"/><circle cx="89" cy="38" r="3.1" fill="url(#gold)"/>
+ <path d="M89 41q13 12 10 25" stroke="url(#gold)" stroke-width="1.3" fill="none" stroke-dasharray="1.5 .7"/>
+ <circle cx="99" cy="69" r="4" fill="url(#pearl)" stroke="#a68a70" stroke-width=".5"/>
+ <use href="#bow" transform="translate(35 38) scale(.42) rotate(-17)"/>
+ <use href="#shine" transform="translate(106 76) scale(.44)"/></svg>

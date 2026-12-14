@@ -8,18 +8,19 @@ function title(en,ja){
 function photo(p){
  return `<span class="photo" style="background:${p.color}">${p.image?`<img src="${p.image}" alt="" loading="lazy">`:''}</span>`
 }
-function statusTag(p){
- return `<span class="badge b${['NEW','本日発売','限定商品','予約受付中','再入荷'].indexOf(p.status)}">${p.status}</span>`
+function statusTag(p, japaneseNew=false){
+ const caption=japaneseNew&&p.status==='NEW'?'新着':p.status
+ return `<span class="badge b${['NEW','本日発売','限定商品','予約受付中','再入荷'].indexOf(p.status)}">${japaneseNew?`<span class="badge-caption">${caption}</span>`:caption}</span>`
 }
-function card(p){
+function card(p, japaneseNew=false){
  return `<article><button class="product" data-item="${p.id}">
- ${photo(p)}${statusTag(p)}
+ ${photo(p)}${statusTag(p,japaneseNew)}
  <span class="info"><span class="brand">${p.brand}</span><strong>${p.name}</strong>
 
  <span class="meta"><span>${categories[p.category]}</span><time>${p.date}</time></span></span></button>
  <button class="like" data-save="${p.id}" aria-label="${p.name}をお気に入り" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button></article>`
 }
-const grid = list=>list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<p>該当する商品がありません。</p>'
+const grid = list=>list.length?`<div class="grid">${list.map(p=>card(p)).join('')}</div>`:'<p>該当する商品がありません。</p>'
 const tabs=['総合',...categories.slice(0,4),'その他']
 function picks(n){
  const list = [2,0,3,1,5,4,6,7,8,9,10,11].map(id=>items[id]).filter(p=>!n||(n===5?p.category>=4:p.category===n-1))
@@ -30,7 +31,7 @@ function banners(count){
 }
 // Keep one accessible copy of the catalogue. Edge copies allow a native swipe
 // to pass the seam in either direction without exposing duplicate tab stops.
-const arrivalCards=items.map(card).join('')
+const arrivalCards=items.map(p=>card(p,true)).join('')
 const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
 const content = [
@@ -41,6 +42,7 @@ const content = [
   <button type="button" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
  </div>
 </div>
+<button type="button" class="arrival-next-bottom" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
 <div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
  `<div class="dates">${schedule.map(([id,date,day,hour,shop])=>{
@@ -81,7 +83,7 @@ function stepArrival(direction){
  if(!arrivalStep)return
  arrivalTrack.scrollBy({left:direction*arrivalStep,behavior:reducedMotion.matches?'instant':'smooth'})
 }
-for(const button of [arrivalPrevious,arrivalNext]){
+for(const button of document.querySelectorAll("[data-arrival-step]")){
  button.addEventListener('click',()=>stepArrival(Number(button.dataset.arrivalStep)))
 }
 arrivalTrack.addEventListener('keydown',event=>{

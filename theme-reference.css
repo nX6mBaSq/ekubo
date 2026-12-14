@@ -1,0 +1,151 @@
+@font-face{font-family:RefMincho;src:url(assets/Mincho-JP-subset.otf);font-weight:700;font-display:swap}
+:root{--warm:#faf1e4;--wine:#8a304d;--water:#36607b;--shadow:0 1px 3px #88674f3d}
+body{width:min(100%,864px);margin-inline:auto;container-type:inline-size;color:var(--wine);background:#fbf2e7;font:700 14px/1.42 RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif}
+html{background:#f4e8e7}
+header{height:calc(419 / 864 * 100cqw);padding:0;position:relative;background:url(assets/ref-exact/hero.webp) top center/100% 100% no-repeat}
+header .sky{display:none}
+header .bar{display:block;position:absolute;inset:0;max-width:none}
+header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header .round{position:absolute;top:7.7%;width:10.8%;height:22%;min-height:0;background:transparent;border:0;box-shadow:none;color:transparent;--ring:#844a67}
+header .round svg{visibility:hidden}
+header .fav{left:5.8%}header .menu{right:5.6%}
+header .round.filled{background:#b74c7c20}
+header form{position:absolute;left:9.4%;right:9.5%;width:auto;top:77.7%;height:11%;min-height:0;margin:0;background:none;box-shadow:none}
+header input{height:100%;border:0;padding:0 2% 0 4.6%;font-size:clamp(12px,3.08cqw,27px);outline:none;color:var(--wine);background:transparent;width:auto;min-height:0}
+header input::placeholder{color:transparent}header input:focus,header input:not(:placeholder-shown){background:#fff8ec}
+header input:focus::placeholder{color:#a45469}
+header form button{width:16.5%;height:100%;min-height:0;background:transparent;color:transparent}
+header form button svg{visibility:hidden}
+main section,footer{margin:0;padding:0 max(6.5%,14px) 36px;background:#fbf4e9 url(assets/ref-exact/left-lace.webp) left top/7.65% auto repeat-y}
+main section::before{display:none}
+main section::after{content:"";position:absolute;inset:0 0 0 auto;width:7.65%;background:url(assets/ref-exact/right-lace.webp) right top/100% auto repeat-y;pointer-events:none}
+main .wrap{max-width:none}
+main h2{font-family:RefMincho,"Yu Mincho",serif;color:var(--wine);text-stroke:0;-webkit-text-stroke:0}
+main #arrival{padding:0 7.75%;background:#fbf4e9 url(assets/ref-exact/left-lace.webp) left top/7.65% auto repeat-y}
+main #arrival .wrap{display:flow-root;position:relative;isolation:isolate}
+main #arrival .wrap::before,main #arrival .wrap::after{display:none}
+main #arrival h2,main #category h2{font-size:0;width:100cqw;margin:0 0 0 calc(-7.75cqw);height:auto;aspect-ratio:864/101;background:url(assets/ref-exact/arrival-title.webp) center/100% 100% no-repeat;position:relative;z-index:3}
+main #arrival h2 span,main #arrival h2 svg,main #category h2 span,main #category h2 svg{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#arrival .arrival-navigation{display:contents}
+#arrival .arrival-navigation p{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#arrival .arrival-controls{display:contents}
+#arrival [data-arrival-step="1"]{position:absolute;right:-4.5cqw;top:calc(101 / 864 * 100cqw + 12cqw);width:4.4cqw;min-width:0;height:7cqw;min-height:0;border:0;border-radius:0;background:url(assets/ref-exact/arrow.webp) center/100% 100% no-repeat;color:transparent;z-index:5;box-shadow:none}
+#arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 49cqw)}
+#arrival [data-arrival-step="-1"]{position:absolute;top:16cqw;left:0;opacity:0;z-index:6;background:#fff7e5;color:var(--wine);border:1px solid #d1a4b2}
+#arrival [data-arrival-step="-1"]:focus-visible{opacity:1}
+#arrival [data-arrival-step]:focus-visible{outline:2px solid var(--wine)}
+#arrival .arrival-track{grid-auto-columns:39.9%;grid-template-rows:repeat(2,auto);gap:1.7cqw;padding:1px 0 2px;background:url(assets/ref-exact/row-seam.webp) center 49.8%/100% 1.15cqw no-repeat}
+#arrival .arrival-track article{min-width:0;aspect-ratio:289/310;overflow:hidden;padding:1.35cqw;border-radius:2.45cqw;background:linear-gradient(#fffdf7,#faf2e5);border:1px solid #f4e8d6;box-shadow:0 1px 2px #6f4e383a}
+#arrival .product{display:grid;grid-template-rows:minmax(0,1fr) 10.1cqw;gap:.7cqw;height:100%;min-height:0}
+#arrival .photo{height:100%;min-height:0;aspect-ratio:auto;border-radius:1.85cqw;box-shadow:inset 0 0 0 1px #a5777222;background-image:url(assets/ref-exact/pink-texture.webp)!important;background-size:42% auto}
+#arrival article:has([data-item="1"]) .photo,#arrival article:has([data-item="4"]) .photo,#arrival article:has([data-item="7"]) .photo{background-image:url(assets/ref-exact/blue-texture.webp)!important}
+#arrival article:has([data-item="2"]) .photo,#arrival article:has([data-item="6"]) .photo,#arrival article:has([data-item="8"]) .photo{background-image:url(assets/ref-exact/yellow-texture.webp)!important}
+#arrival article:has([data-item="3"]) .photo,#arrival article:has([data-item="9"]) .photo,#arrival article:has([data-item="11"]) .photo{background-image:url(assets/ref-exact/purple-texture.webp)!important}
+#arrival .info{position:static;background:none;min-width:0;padding:0 .47cqw;line-height:1.12}
+#arrival .info strong{font:700 clamp(9px,2.45cqw,21px)/1.18 RefMincho,serif;color:#8c2944;margin:.46cqw 0 .6cqw;min-width:0;-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+#arrival .brand{font:italic 700 clamp(9px,2.3cqw,20px)/1.14 Georgia,serif;color:#3a6c87}
+#arrival .meta{color:var(--wine);margin:0;font-size:clamp(8px,1.8cqw,16px)}
+#arrival .meta span{padding:0;background:none;color:var(--wine);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#arrival .meta span::before{content:"◇";color:#457996;margin-right:.65cqw}
+#arrival .meta time{display:none}
+#arrival .product .badge{top:1.72cqw;left:1.7cqw;font:700 clamp(7px,1.7cqw,16px)/1 sans-serif;padding:.6cqw .95cqw;border-radius:0;background:#fff3df;color:var(--wine);box-shadow:0 1px 2px #694e4555;transform:rotate(-10deg)}
+#arrival .product .b0,#arrival .product .b4{font-size:0;width:10.5cqw;height:5.8cqw;background:url(assets/ref-exact/news.webp) center/100% 100%;transform:none;box-shadow:none}
+#arrival .product .b4{background-image:url(assets/ref-exact/restock.webp)}
+#arrival .like{top:auto;bottom:12.9cqw;right:2.05cqw;width:5.2cqw;min-height:0}
+#arrival .like svg{width:5.05cqw;height:5.05cqw;padding:.9cqw;color:#c4647d;background:#fff9e8;box-shadow:0 1px 3px #7a483947}
+#arrival .more{display:block;width:100cqw;height:auto;min-height:0;aspect-ratio:864/100;margin:0 0 0 -7.75cqw;background:url(assets/ref-exact/arrival-more.webp) center/100% 100% no-repeat;box-shadow:none;color:transparent;position:relative;z-index:3;border-radius:0}
+#arrival .more i{display:none}
+#arrival .more:hover{transform:none}
+main #category{padding:0 8.1% 6cqw;background:#fbf4e9 url(assets/ref-exact/left-lace.webp) left top/7.65% auto repeat-y}
+main #category h2{margin-left:-8.1cqw;aspect-ratio:864/124;background-image:url(assets/ref-exact/genre-title.webp)}
+main #category .genres{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.7cqw}
+main #category .genres button{color:#8e2c4c;background:#faf1e5;min-height:0;padding:1.1cqw .3cqw 1.4cqw;border:1px solid #fffdf6;box-shadow:0 2px 3px #75594457,inset 0 0 0 3px #fffaf2;font:700 clamp(9px,2.6cqw,23px)/1.18 RefMincho,serif;aspect-ratio:228/153;border-radius:2.4cqw}
+main #category .genres span{width:55%;max-width:none;height:65%;margin:0 auto .5cqw;border-radius:0;background-image:url(assets/genre-icons.svg)!important;background-size:300% 300%!important;background-position:var(--xx,0%) var(--yy,0%)!important;background-color:transparent!important;aspect-ratio:auto}
+.genres button:nth-child(3n + 2){--xx:50%}.genres button:nth-child(3n){--xx:100%}.genres button:nth-child(n + 4){--yy:50%}.genres button:nth-child(n + 7){--yy:100%}
+main #category .genres button:nth-child(2) span{background-image:url(assets/ref-exact/lipstick.webp)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat}
+main #category .genres button:nth-child(3) span{background-image:url(assets/ref-exact/dress.webp)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat}
+main #category .genres button:nth-child(4) span{background-image:url(assets/ref-exact/house.webp)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat}
+main #soon,main #ranking,main #special,footer{padding:6cqw 8.1%;background-color:var(--warm);--accent:var(--wine);--button:#a6496a}
+main #soon h2 span,main #ranking h2 span,main #special h2 span{border:1px solid #d4bba9;border-radius:36px;padding:8px 15px;background:#fffaf0;box-shadow:0 2px 3px #70544635}
+#arrival .arrival-track article{container-type:normal}
+main section::after{background-image:url(assets/ref-exact/left-lace.webp);background-position:left top;transform:scaleX(-1)}
+#arrival [data-arrival-step="1"]{right:-4.1cqw;top:calc(101 / 864 * 100cqw + 12.1cqw)}
+#arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 50.25cqw)}
+#arrival .product .b0,#arrival .product .b4{clip-path:polygon(3% 26%,89% 5%,84% 35%,96% 65%,13% 96%,17% 65%)}
+#arrival .product .b4{background-color:transparent}
+#arrival .info strong{font-size:clamp(8.4px,2.25cqw,20px)}
+
+/* Boutique illustration tiles: use the reference's assets and match added objects to their scale and finish. */
+main #category .genres button{position:relative;isolation:isolate;background:radial-gradient(ellipse at 49% 34%,#fffbf4 0,#f8eddf 88%);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:.95cqw .3cqw 1.4cqw}
+main #category .genres button::before,main #category .genres button::after{content:"";position:absolute;top:0;width:24%;aspect-ratio:57/60;background:url(assets/genre/corner.webp) left top/100% 100%;opacity:.68;z-index:-1;pointer-events:none;mask-image:linear-gradient(135deg,#000 37%,transparent 78%)}
+main #category .genres button::before{left:0}
+main #category .genres button::after{right:0;transform:scaleX(-1)}
+main #category .genres button span{width:63%;height:70%;max-width:none;aspect-ratio:132/96;margin:0;align-self:center;background-color:transparent!important;background-size:contain!important;background-repeat:no-repeat;background-position:center!important;filter:drop-shadow(0 .16cqw .25cqw #73523d1c)}
+main #category .genres button:nth-child(1) span{background-image:url(assets/genre/teddy.webp)!important}
+main #category .genres button:nth-child(2) span,main #category .genres button:nth-child(3) span,main #category .genres button:nth-child(4) span{mask-image:radial-gradient(ellipse 66% 67% at 50% 50%,#000 62%,transparent 99%)}
+main #category .genres button:nth-child(5) span{background-image:url(assets/genre/accessory.svg)!important}
+main #category .genres button:nth-child(6) span{background-image:url(assets/genre/tea.svg)!important}
+main #category .genres button:nth-child(7) span{background-image:url(assets/genre/stationery.svg)!important}
+main #category .genres button:nth-child(8) span{background-image:url(assets/genre/bag.svg)!important}
+main #category .genres button:nth-child(9) span{background-image:url(assets/genre/gift.svg)!important}
+
+main #category .genres button span{background-repeat:no-repeat!important}
+/* Icon fine alignment and tactile details. */
+main #category .genres button:nth-child(1) span{background-image:url(assets/genre/teddy-face.webp)!important;background-size:auto 91%!important}
+main #category .genres button:nth-child(2) span{background-image:url(assets/genre/lipstick-centered.webp)!important;background-position:50% 50%!important;background-size:auto 98%!important}
+main #category .genres button:nth-child(4) span{background-image:url(assets/genre/interior-v2.svg)!important;mask-image:none}
+main #category .genres button:nth-child(5) span{background-image:url(assets/genre/ring-v2.svg)!important;background-position:50% 50%!important}
+main #category .genres button:nth-child(7) span{background-image:url(assets/genre/stationery-v2.svg)!important}
+main #category .genres button:nth-child(8) span{background-image:url(assets/genre/bag-v2.svg)!important}
+main #category .genres button:nth-child(9) span{background-image:url(assets/genre/gift-v2.svg)!important}
+
+main #category .genres button:nth-child(1) span{background-image:url(assets/genre/teddy-full.svg)!important;background-size:auto 100%!important}
+main #category .genres button:nth-child(4) span{background-image:url(assets/genre/interior-depth.svg)!important}
+main #category .genres button:nth-child(5) span{background-image:url(assets/genre/ring-depth.svg)!important}
+main #category .genres button:nth-child(6) span{background-image:url(assets/genre/tea-depth.svg)!important}
+main #category .genres button:nth-child(7) span{background-image:url(assets/genre/stationery-depth.svg)!important}
+main #category .genres button:nth-child(8) span{background-image:url(assets/genre/bag-depth.svg)!important}
+main #category .genres button:nth-child(9) span{background-image:url(assets/genre/gift-depth.svg)!important}
+
+/* One readable ribbon, regardless of a product's status. */
+#arrival .product .badge,#arrival .product .b0,#arrival .product .b4{
+ top:2.03cqw;left:1.75cqw;display:grid;place-items:center;
+ width:max-content;min-width:12.5cqw;max-width:calc(100% - 2.3cqw);height:auto;min-height:6.1cqw;
+ padding:.82cqw 1.72cqw 1.04cqw;
+ font:700 clamp(11px,3.05cqw,23px)/1.15 RefMincho,"Yu Mincho",serif;
+ color:#812d49;letter-spacing:0;white-space:nowrap;
+ background:transparent url(assets/ref-exact/status-ribbon.svg) center/100% 100% no-repeat;
+ box-shadow:none;clip-path:none;transform:rotate(-7deg);
+ filter:drop-shadow(0 .31cqw .22cqw #77534052);
+}
+main #arrival .wrap{isolation:auto;z-index:2}
+
+/* Transform the caption alone so the established ribbon and its placement stay unchanged. */
+#arrival .product .badge-caption{
+ display:block;
+ justify-self:center;
+ align-self:center;
+ text-align:center;
+ line-height:inherit;
+ color:#793b50;
+ transform:translateY(-.045em) scale(.875);
+ transform-origin:center center;
+}
+
+/* Replace just the bear printed in the hero, without changing the surrounding art. */
+header::after{
+ content:"";position:absolute;z-index:1;left:9.78%;top:38.3%;width:17.4%;height:35.9%;
+ background:url(assets/ref-exact/top-teddy-standing.svg) center bottom 5%/83% 94% no-repeat,linear-gradient(145deg,#faf1e5,#fff6e9 62%,#f9ecdc);
+ mask-image:radial-gradient(ellipse 73% 74% at 51% 52%,#000 70%,transparent 96%);
+ pointer-events:none;
+}
+header .bar{z-index:2}
+header::after{
+ background:url(assets/ref-exact/top-teddy-seated.svg) center bottom 7%/100% 104% no-repeat,linear-gradient(145deg,#faf1e5,#fff6e9 62%,#f9ecdc);
+}
+
+/* Add breathing room above the upper medallion without resizing the hero. */
+body::before{
+ content:"";display:block;height:clamp(19px,5.3cqw,42px);
+ background:#f3e8e3 url(assets/ref-exact/top-gingham.webp) left bottom/20.02% 10.4px repeat;
+}
