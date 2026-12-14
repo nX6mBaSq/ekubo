@@ -157,8 +157,12 @@ strong{text-wrap:balance}
 .arrival-controls{display:flex;gap:7px;flex-shrink:0}
 .arrival-controls button{width:44px;min-height:44px;border-radius:50%;background:#fff;color:#aa4d75;box-shadow:var(--shadow);font:700 26px/1 system-ui,sans-serif}
 .arrival-controls button:disabled{opacity:.46;cursor:default}
-.arrival-track{display:flex;gap:var(--gap);min-width:0;padding:6px 4px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:#dc9eb7 #fff1f6}
+.arrival-track{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:45%;gap:var(--gap);min-width:0;padding:6px 4px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:#dc9eb7 #fff1f6}
 .arrival-track:focus-visible{outline:2px solid #9460bd;outline-offset:2px;border-radius:8px}
-.arrival-track article{flex:0 0 45%;min-width:0;scroll-snap-align:start}
-@media(min-width:640px){.arrival-track article{flex-basis:30%}}
-@media(min-width:900px){.arrival-track article{flex-basis:22.5%}}
+.arrival-track article{min-width:0;scroll-snap-align:start}
+@media(min-width:640px){
+ .arrival-track{grid-auto-columns:37%}
+ .arrival-track .product{display:grid;grid-template-columns:minmax(76px,36%) minmax(0,1fr);align-items:center;gap:8px}
+ .arrival-track .product .badge{top:13px;left:13px}
+ .arrival-track .like{top:auto;bottom:6px;right:auto;left:calc(36% - 34px)}
+}

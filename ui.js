@@ -15,7 +15,7 @@ function card(p){
  return `<article><button class="product" data-item="${p.id}">
  ${photo(p)}${statusTag(p)}
  <span class="info"><span class="brand">${p.brand}</span><strong>${p.name}</strong>
- <span class="price">¥${p.price.toLocaleString('ja-JP')}<small>（税込）</small></span>
+
  <span class="meta"><span>${categories[p.category]}</span><time>${p.date}</time></span></span></button>
  <button class="like" data-save="${p.id}" aria-label="${p.name}をお気に入り" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button></article>`
 }
@@ -91,7 +91,7 @@ document.addEventListener('click',e=>{
  }
  if(item){
   const p=items[item]
-  openPanel(p.name,`<div class="detail">${photo(p)}<p>${p.brand} ／ ${categories[p.category]}</p>${statusTag(p)}　¥${p.price.toLocaleString()}（税込）<p>デザイン確認用のサンプルです。</p></div>`)
+  openPanel(p.name,`<div class="detail">${photo(p)}<p>${p.brand} ／ ${categories[p.category]}</p>${statusTag(p)}<p>デザイン確認用のサンプルです。</p></div>`)
  }
  if(tab){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',el===b))
