@@ -110,7 +110,8 @@ sizeArrival()
 if(typeof ResizeObserver==='function')new ResizeObserver(sizeArrival).observe(arrivalTrack)
 else window.addEventListener('resize',sizeArrival)
 const dialog=$('dialog')
-function openPanel(name,html){
+function openPanel(name,html,variant=''){
+ dialog.dataset.variant=variant
  $('#panel').innerHTML=`<h3>${name}</h3>${html}`
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
@@ -146,7 +147,7 @@ document.addEventListener('click',e=>{
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
   if(more==='4')$('.features').innerHTML=banners(features.length)
-  else if(more==='0')openPanel('新着商品一覧',grid(items))
+  else if(more==='0')openPanel('新着商品一覧',grid(items),'arrivals')
   else openPanel(sections[more][2],grid(more==='2'?schedule.map(([id])=>items[id]):items))
   if(more==='4')el.hidden=true
  }
