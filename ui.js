@@ -49,9 +49,20 @@ const content = [
 <button type="button" class="arrival-next-bottom" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
 <div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
- `<div class="dates">${schedule.map(([id,date,day,hour,shop])=>{
+ `<div class="dates">${schedule.map(([id,date,day,hour])=>{
  const p=items[id]
- return `<button data-item="${id}">${photo(p)}<span><b>${date}<small>（${day}）${hour}</small></b><span class="brand">${p.brand}</span>${p.name}<span class="shop">${statusTag(p)} ${shop}</span></span></button>`
+ const titleBreak={3:'キルティング',8:'の',9:'さくらんぼの'}[id]
+ const breakAt=titleBreak?p.name.indexOf(titleBreak)+titleBreak.length:0
+ const displayName=breakAt>0?p.name.slice(0,breakAt)+'<br>'+p.name.slice(breakAt):p.name
+ const presale=p.status==='予約受付中'
+ const status=presale?'予約受付中':'もうすぐ発売'
+ return `<button type="button" class="soon-card" data-item="${id}">${photo(p)}<span class="soon-copy">
+  <span class="soon-date"><b>${date}</b><span>（${day}） <span>${hour}</span></span></span>
+  <span class="brand">${p.brand}</span>
+  <span class="soon-name">${displayName}</span>
+  <span class="soon-pill ${presale?'is-presale':''}">${status}</span>
+  <span class="soon-detail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg> 詳細を見る <span aria-hidden="true">↗</span></span>
+ </span></button>`
  }).join('')}</div>`,
  `<div class="tabs">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div><div class="picks">${picks(0)}</div>`,
  `<div class="features">${banners(2)}</div>`

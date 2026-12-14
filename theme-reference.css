@@ -283,3 +283,72 @@ dialog[data-variant="arrivals"] .grid .meta span{background:#faebea;color:var(--
 #arrival .arrival-track article>.product>.photo{
  position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;
 }
+
+/* Coming Soon: reproduce the supplied ribbon masthead and the three editorial cards. */
+main #soon{
+ --soon-ink:#a9224b;
+ --soon-line:#a74a66;
+ --soon-paper:#fcf5f2;
+ padding:8.8cqw 8% 5.4cqw;
+ background-color:var(--soon-paper);
+}
+main #soon .wrap{position:relative;z-index:1}
+main #soon h2{
+ position:relative;width:102.4%;margin:0 -1.2% 3.55cqw;
+ min-height:0;height:auto;aspect-ratio:660/217;
+ padding:0;border:0;border-radius:0;box-shadow:none;
+ background:url(assets/ref-exact/soon-heading.webp) center/100% 100% no-repeat;
+ font-size:0;
+}
+main #soon h2 span,main #soon h2 svg{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}
+main #soon .dates{display:grid;grid-template-columns:minmax(0,1fr);gap:2.15cqw}
+main #soon .dates .soon-card{
+ display:grid;grid-template-columns:minmax(0,.715fr) minmax(0,1fr);
+ gap:2.85cqw;align-items:stretch;min-height:37.4cqw;
+ width:100%;text-align:left;margin:0;padding:2.2cqw;
+ background:#fffdfa9c;border:1px solid #e7c7ca;border-radius:3.7cqw;
+ box-shadow:0 .4cqw 1.1cqw #91627415;color:var(--soon-ink);
+}
+main #soon .dates .soon-card .photo{
+ display:block;min-width:0;width:100%;height:100%;min-height:31.8cqw;aspect-ratio:auto;
+ border-radius:2.2cqw;margin:0;background:#e3dcf4;
+}
+main #soon .dates .soon-card .photo img{width:100%;height:100%;object-fit:cover}
+main #soon .soon-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0;gap:.5cqw}
+main #soon .soon-date{display:flex;align-items:baseline;gap:.45cqw;white-space:nowrap;line-height:1}
+main #soon .soon-date b{
+ font:700 clamp(20px,6.25cqw,55px)/.97 Georgia,"Times New Roman",serif;letter-spacing:.008em;color:var(--soon-ink);
+}
+main #soon .soon-date>span{
+ padding:0;font:700 clamp(10px,3.45cqw,29px)/1.2 RefMincho,"Yu Mincho",serif;color:var(--soon-ink);
+}
+main #soon .soon-copy .brand{
+ font:700 clamp(11px,3.85cqw,32px)/1.04 Georgia,"Times New Roman",serif;
+ color:#9d8d87;margin:0;
+}
+main #soon .soon-name{
+ font:700 clamp(12px,3.92cqw,33px)/1.07 RefMincho,"Yu Mincho",serif;
+ overflow-wrap:anywhere;color:var(--soon-ink);
+}
+main #soon .soon-pill{
+ display:inline-block;margin:.55cqw 0 .7cqw;padding:.75cqw 2.45cqw;
+ border-radius:99px;background:#eaa3b7;color:#57233a;font-size:clamp(10px,2.9cqw,24px);
+ line-height:1.2;white-space:nowrap;
+}
+main #soon .soon-pill.is-presale{background:#d4cbe8;color:#3e3254}
+main #soon .soon-detail{
+ display:flex;align-items:center;justify-content:center;gap:1.2cqw;align-self:stretch;
+ margin-top:auto;padding:.85cqw 1cqw;border:1.5px solid var(--soon-ink);border-radius:999px;
+ color:var(--soon-ink);background:#fffaf7;font:700 clamp(11px,3.05cqw,26px)/1.05 RefMincho,"Yu Mincho",serif;white-space:nowrap;
+}
+main #soon .soon-detail svg{width:4.5cqw;height:4.5cqw}
+main #soon .more{
+ display:block;min-height:12.8cqw;width:90%;margin:3.1cqw auto 0;padding:1.05cqw 6.2cqw 1.05cqw 2.3cqw;
+ position:relative;border:1px solid var(--soon-line);border-radius:999px;background:#fffcf893;
+ color:var(--soon-ink);font:700 clamp(15px,4.5cqw,39px)/1.2 RefMincho,"Yu Mincho",serif;
+ box-shadow:0 .7cqw 1.15cqw #9162741c;
+}
+main #soon .more i{display:none}
+main #soon .more::after{content:"";position:absolute;right:7%;top:50%;width:2.7cqw;height:2.7cqw;border:solid var(--soon-ink);border-width:0 3px 3px 0;transform:translateY(-50%) rotate(-45deg)}
