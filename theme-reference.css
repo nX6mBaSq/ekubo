@@ -208,3 +208,7 @@ body::before{
 #arrival .product .badge-caption{transform:translateY(-.03em)}
 #arrival .like{bottom:17.5cqw}
 #arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 58.5cqw)}
+
+/* Center the full text group on each card's horizontal axis. */
+#arrival .info{min-width:0;text-align:center}
+#arrival .info :is(.brand,strong,.meta,.meta span){text-align:center}
