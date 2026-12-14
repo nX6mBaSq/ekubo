@@ -149,3 +149,12 @@ body::before{
  content:"";display:block;height:clamp(19px,5.3cqw,42px);
  background:#f3e8e3 url(assets/ref-exact/top-gingham.webp) left bottom/20.02% 10.4px repeat;
 }
+
+/* Keep keyboard focus visible without vertical stripes by the carousel. */
+#arrival .arrival-track:focus-visible{
+ outline:none;
+ box-shadow:inset 0 2px var(--wine),inset 0 -2px var(--wine);
+}
+@media (forced-colors:active){
+ #arrival .arrival-track:focus-visible{outline:2px solid Highlight}
+}
