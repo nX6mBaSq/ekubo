@@ -31,7 +31,11 @@ function banners(count){
 }
 // Keep one accessible copy of the catalogue. Edge copies allow a native swipe
 // to pass the seam in either direction without exposing duplicate tab stops.
-const arrivalCards=items.map(p=>card(p,true)).join('')
+function arrivalPhotoCard(p){
+ const label=p.name.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ return `<article><button class="product" data-item="${p.id}" aria-label="${label}の詳細">${photo(p)}</button></article>`
+}
+const arrivalCards=items.map(arrivalPhotoCard).join('')
 const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
 const content = [
@@ -132,7 +136,7 @@ document.addEventListener('click',e=>{
  }
  if(item){
   const p=items[item]
-  openPanel(p.name,`<div class="detail">${photo(p)}<p>${p.brand} ／ ${categories[p.category]}</p>${statusTag(p)}<p>デザイン確認用のサンプルです。</p></div>`)
+  openPanel(p.name,`<div class="detail">${photo(p)}<p>${p.brand} ／ ${categories[p.category]}</p>${statusTag(p,true)}<p><button class="detail-save" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${icon('heart')} お気に入り</button></p><p>デザイン確認用のサンプルです。</p></div>`)
  }
  if(tab){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',el===b))
