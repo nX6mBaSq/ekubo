@@ -383,3 +383,34 @@ main #soon .soon-sample-note{
  color:#795663;font-size:clamp(10px,2.45cqw,17px);line-height:1.5;
  text-align:center;margin:.95cqw auto 0;
 }
+
+/* Align the two illustrated ribbon headings without changing their lettering. */
+main #arrival{
+ --arrival-heading-gap:clamp(9px,2.6cqw,22px);
+ padding-top:clamp(10px,2.9cqw,25px);
+}
+main #arrival h2{
+ aspect-ratio:864/101;
+ background-size:98.5% auto;
+ margin-bottom:var(--arrival-heading-gap);
+}
+main #category h2{
+ aspect-ratio:864/129;
+ background-size:103.7% auto;
+}
+#arrival [data-arrival-step="1"]{
+ top:calc(101 / 864 * 100cqw + 13.4cqw + var(--arrival-heading-gap));
+}
+#arrival .arrival-next-bottom[data-arrival-step="1"]{
+ top:calc(101 / 864 * 100cqw + 48.8cqw + var(--arrival-heading-gap));
+}
+main #arrival .more{
+ margin-top:clamp(8px,2.35cqw,20px);
+ margin-bottom:clamp(8px,2.35cqw,20px);
+}
+main #category{padding-bottom:4.6cqw}
+main #soon{padding-top:2cqw}
+main #soon .more{
+ height:auto;
+ background-size:contain;
+}
