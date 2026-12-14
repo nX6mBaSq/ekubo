@@ -352,3 +352,34 @@ main #soon .more{
 }
 main #soon .more i{display:none}
 main #soon .more::after{content:"";position:absolute;right:7%;top:50%;width:2.7cqw;height:2.7cqw;border:solid var(--soon-ink);border-width:0 3px 3px 0;transform:translateY(-50%) rotate(-45deg)}
+
+/* Use the supplied lettering itself for the matching sample fixtures. The
+   underlying catalogue stays semantic and can switch to live text/photos. */
+main #soon .dates:has(.is-reference-fixture){gap:.78cqw}
+main #soon .dates .soon-card.is-reference-fixture{
+ position:relative;display:block;aspect-ratio:656/302;min-height:0;padding:0;
+ border:0;border-radius:0;box-shadow:none;background:var(--reference-card) center/100% 100% no-repeat;
+}
+main #soon .dates .is-reference-fixture[data-item="3"]{--reference-card:url(assets/ref-exact/soon-card-3.webp)}
+main #soon .dates .is-reference-fixture[data-item="8"]{
+ --reference-card:url(assets/ref-exact/soon-card-8.webp);aspect-ratio:656/301;
+}
+main #soon .dates .is-reference-fixture[data-item="9"]{
+ --reference-card:url(assets/ref-exact/soon-card-9.webp);aspect-ratio:656/297;
+}
+main #soon .is-reference-fixture>.photo,main #soon .is-reference-fixture>.soon-copy{
+ position:absolute;opacity:0;pointer-events:none;
+}
+main #soon .dates .soon-card.is-reference-fixture>.photo{inset:5.9% auto 7% 3.35%;width:37.4%;height:auto;min-height:0}
+main #soon .is-reference-fixture>.soon-copy{inset:5% 3.5% 5% 44%}
+main #soon .is-reference-fixture:focus-visible{outline:2px solid #a74a66;outline-offset:1px}
+main #soon .more{
+ width:92%;aspect-ratio:597/111;min-height:0;margin:1.45cqw auto 0;padding:0;
+ color:transparent;background:url(assets/ref-exact/soon-more.webp) center/100% 100% no-repeat;
+ border:0;border-radius:0;box-shadow:none;
+}
+main #soon .more::after{display:none}
+main #soon .soon-sample-note{
+ color:#795663;font-size:clamp(10px,2.45cqw,17px);line-height:1.5;
+ text-align:center;margin:.95cqw auto 0;
+}
