@@ -193,3 +193,18 @@ body::before{
 }
 #arrival .like{top:auto;bottom:18.5cqw}
 #arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 62cqw)}
+
+/* Consistent card lettering and a smaller, comfortable bottom margin. */
+#arrival .arrival-track{--arrival-text-size:clamp(10.5px,2.5cqw,21px)}
+#arrival .arrival-track article{min-height:calc(43cqw + 1px)}
+#arrival .info{
+ gap:.62cqw;
+ padding-bottom:clamp(6px,1.75cqw,15px);
+}
+#arrival .brand,#arrival .info strong,#arrival .meta,#arrival .product .badge-caption{
+ font-size:var(--arrival-text-size);
+}
+#arrival .brand,#arrival .info strong,#arrival .meta span{line-height:1.25}
+#arrival .product .badge-caption{transform:translateY(-.03em)}
+#arrival .like{bottom:17.5cqw}
+#arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 58.5cqw)}
