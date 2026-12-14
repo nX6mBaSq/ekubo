@@ -158,3 +158,11 @@ body::before{
 @media (forced-colors:active){
  #arrival .arrival-track:focus-visible{outline:2px solid Highlight}
 }
+
+/* Extra breathing room after the genre label, without shrinking the photo. */
+#arrival .arrival-track article{aspect-ratio:289/330}
+#arrival .product{grid-template-rows:minmax(0,1fr) 12.45cqw}
+#arrival .info{padding-bottom:1.8cqw}
+#arrival .like{bottom:15.25cqw}
+#arrival [data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 13.25cqw)}
+#arrival .arrival-next-bottom[data-arrival-step="1"]{top:calc(101 / 864 * 100cqw + 53.75cqw)}
