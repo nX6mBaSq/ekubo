@@ -150,3 +150,15 @@ strong{text-wrap:balance}
  .sky svg:nth-child(5){top:50%;width:14px}
 }
 @media(min-width:900px){.product strong{height:auto;min-height:1.5em}.product .badge{top:20px;left:20px}}
+
+/* Browse the complete new-arrival list without extending the page vertically. */
+.arrival-navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 5px;color:#a24f72;text-align:left}
+.arrival-navigation p{font-size:clamp(11px,3.2vw,14px)}
+.arrival-controls{display:flex;gap:7px;flex-shrink:0}
+.arrival-controls button{width:44px;min-height:44px;border-radius:50%;background:#fff;color:#aa4d75;box-shadow:var(--shadow);font:700 26px/1 system-ui,sans-serif}
+.arrival-controls button:disabled{opacity:.46;cursor:default}
+.arrival-track{display:flex;gap:var(--gap);min-width:0;padding:6px 4px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:#dc9eb7 #fff1f6}
+.arrival-track:focus-visible{outline:2px solid #9460bd;outline-offset:2px;border-radius:8px}
+.arrival-track article{flex:0 0 45%;min-width:0;scroll-snap-align:start}
+@media(min-width:640px){.arrival-track article{flex-basis:30%}}
+@media(min-width:900px){.arrival-track article{flex-basis:22.5%}}

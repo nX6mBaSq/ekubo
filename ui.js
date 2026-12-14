@@ -29,7 +29,14 @@ function banners(count){
  return features.slice(0,count).map(([en,ja,ids,c],i)=>`<button class="banner" style="background:${colors[c]}" data-feature="${i}"><small>${en}</small>${ja}<i></i></button>`).join('')
 }
 const content = [
- grid(items.slice(0,8)),
+`<div class="arrival-navigation">
+ <p id="arrival-hint">横にスクロールして、もっと見る</p>
+ <div class="arrival-controls">
+  <button type="button" data-arrival-step="-1" aria-label="前の新着商品へ" aria-controls="arrival-track" disabled>‹</button>
+  <button type="button" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
+ </div>
+</div>
+<div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${items.map(card).join('')}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
  `<div class="dates">${schedule.map(([id,date,day,hour,shop])=>{
  const p=items[id]
@@ -39,6 +46,24 @@ const content = [
  `<div class="features">${banners(2)}</div>`
 ]
 $('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div class="wrap">${title(en,ja)}${content[i]}${label?`<button class="more" data-more="${i}">${label}をもっと見る<i></i></button>`:''}</div></section>`).join('')
+const arrivalTrack=$('#arrival-track')
+const arrivalPrevious=$('[data-arrival-step="-1"]')
+const arrivalNext=$('[data-arrival-step="1"]')
+function updateArrivalControls(){
+ arrivalPrevious.disabled=arrivalTrack.scrollLeft<=2
+ arrivalNext.disabled=arrivalTrack.scrollLeft+arrivalTrack.clientWidth>=arrivalTrack.scrollWidth-2
+}
+for(const button of [arrivalPrevious,arrivalNext]){
+ button.addEventListener('click',()=>{
+  const first=arrivalTrack.firstElementChild
+  if(!first)return
+  const step=first.getBoundingClientRect().width+(parseFloat(getComputedStyle(arrivalTrack).columnGap)||0)
+  arrivalTrack.scrollBy({left:step*Number(button.dataset.arrivalStep),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ })
+}
+arrivalTrack.addEventListener('scroll',updateArrivalControls,{passive:true})
+window.addEventListener('resize',updateArrivalControls)
+updateArrivalControls()
 const dialog=$('dialog')
 function openPanel(name,html){
  $('#panel').innerHTML=`<h3>${name}</h3>${html}`
@@ -76,8 +101,8 @@ document.addEventListener('click',e=>{
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
   if(more==='4')$('.features').innerHTML=banners(features.length)
-  else if(more==='0')$('#arrival .grid').outerHTML=grid(items)
+  else if(more==='0')openPanel('新着商品一覧',grid(items))
   else openPanel(sections[more][2],grid(more==='2'?schedule.map(([id])=>items[id]):items))
-  if(['0','4'].includes(more))el.hidden=true
+  if(more==='4')el.hidden=true
  }
 })
