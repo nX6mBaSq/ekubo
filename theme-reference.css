@@ -414,3 +414,40 @@ main #soon .more{
  height:auto;
  background-size:contain;
 }
+
+/* The two bitmap slices share one bow. Keep their adjoining edge flush. */
+main #arrival{padding-top:0}
+main #arrival h2{background-size:100% auto}
+
+/* Extend the teddy compositing area so the soft fade reaches zero before any
+   of the layer's four rectangular edges, without reshaping the teddy. */
+header::after{
+ left:8.15%;top:35.8%;width:21.3%;height:40.4%;
+ background:
+  url(assets/ref-exact/top-teddy-seated.svg) 40% 29%/81.69% 92.42% no-repeat,
+  linear-gradient(145deg,#faf1e5,#fff6e9 62%,#f9ecdc);
+ mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 91%,transparent);
+ mask-composite:intersect;
+}
+
+/* Keep the artwork and show readable live text on the pink inner face. */
+#arrival .more .arrival-more-label{
+ position:absolute;inset:25.5% 26.2% 19.6%;border-radius:999px;
+ display:flex;align-items:center;justify-content:center;gap:1.75cqw;
+ white-space:nowrap;color:#fff;
+ background:linear-gradient(180deg,#b95670,#a34863);
+ text-shadow:0 1px #703248;
+ font:700 clamp(11px,3.05cqw,26px)/1.14 RefMincho,"Yu Mincho",serif;
+}
+#arrival .more .arrival-more-label span{font:700 1.45em/.8 Georgia,serif}
+
+/* Reduce the schedule masthead and its date / marketplace art by one step,
+   retaining the reference's exact letterforms and unstretched artwork. */
+main #soon h2{width:94%;margin-inline:auto}
+main #soon .dates{width:94%;margin-inline:auto}
+main #soon .more{width:84%}
+main #soon .soon-sample-note{
+ width:fit-content;margin:0 auto .9cqw;padding:.15em .6em;
+ border-radius:999px;color:#754658;background:#f7e7e9;
+ font:700 clamp(9px,2.35cqw,15px)/1.35 RefMincho,"Yu Mincho",serif;
+}
