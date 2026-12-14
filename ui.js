@@ -28,15 +28,20 @@ function picks(n){
 function banners(count){
  return features.slice(0,count).map(([en,ja,ids,c],i)=>`<button class="banner" style="background:${colors[c]}" data-feature="${i}"><small>${en}</small>${ja}<i></i></button>`).join('')
 }
+// Keep one accessible copy of the catalogue. Edge copies allow a native swipe
+// to pass the seam in either direction without exposing duplicate tab stops.
+const arrivalCards=items.map(card).join('')
+const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
+const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
 const content = [
 `<div class="arrival-navigation">
- <p id="arrival-hint">横にスクロールして、もっと見る</p>
+ <p id="arrival-hint">横にスワイプして、もっと見る</p>
  <div class="arrival-controls">
-  <button type="button" data-arrival-step="-1" aria-label="前の新着商品へ" aria-controls="arrival-track" disabled>‹</button>
+  <button type="button" data-arrival-step="-1" aria-label="前の新着商品へ" aria-controls="arrival-track">‹</button>
   <button type="button" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
  </div>
 </div>
-<div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${items.map(card).join('')}</div>`,
+<div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
  `<div class="dates">${schedule.map(([id,date,day,hour,shop])=>{
  const p=items[id]
@@ -49,21 +54,55 @@ $('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div
 const arrivalTrack=$('#arrival-track')
 const arrivalPrevious=$('[data-arrival-step="-1"]')
 const arrivalNext=$('[data-arrival-step="1"]')
-function updateArrivalControls(){
- arrivalPrevious.disabled=arrivalTrack.scrollLeft<=2
- arrivalNext.disabled=arrivalTrack.scrollLeft+arrivalTrack.clientWidth>=arrivalTrack.scrollWidth-2
+const arrivalStride=Math.ceil(items.length/2)*2
+let arrivalStep=0, arrivalPeriod=0, arrivalLayoutPosition=0, arrivalIdle
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function wrapArrival(){
+ if(!arrivalPeriod)return
+ const left=arrivalTrack.scrollLeft
+ if(left<arrivalPeriod-0.75||left>=2*arrivalPeriod-0.75){
+  const offset=(left-arrivalPeriod+0.75)%arrivalPeriod
+  arrivalTrack.scrollTo({left:arrivalPeriod+(offset+arrivalPeriod)%arrivalPeriod-0.75,behavior:'instant'})
+ }
+}
+function sizeArrival(){
+ const first=arrivalTrack.firstElementChild
+ const middle=arrivalTrack.children[arrivalStride]
+ const nextColumn=arrivalTrack.children[2]
+ if(!first||!middle||!nextColumn)return
+ const oldStep=arrivalStep
+ const firstLeft=first.getBoundingClientRect().left
+ arrivalStep=nextColumn.getBoundingClientRect().left-firstLeft
+ arrivalPeriod=middle.getBoundingClientRect().left-firstLeft
+ const column=oldStep?arrivalLayoutPosition:0
+ arrivalTrack.scrollTo({left:arrivalPeriod+column*arrivalStep,behavior:'instant'})
+}
+function stepArrival(direction){
+ if(!arrivalStep)return
+ arrivalTrack.scrollBy({left:direction*arrivalStep,behavior:reducedMotion.matches?'instant':'smooth'})
 }
 for(const button of [arrivalPrevious,arrivalNext]){
- button.addEventListener('click',()=>{
-  const first=arrivalTrack.firstElementChild
-  if(!first)return
-  const step=first.getBoundingClientRect().width+(parseFloat(getComputedStyle(arrivalTrack).columnGap)||0)
-  arrivalTrack.scrollBy({left:step*Number(button.dataset.arrivalStep),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- })
+ button.addEventListener('click',()=>stepArrival(Number(button.dataset.arrivalStep)))
 }
-arrivalTrack.addEventListener('scroll',updateArrivalControls,{passive:true})
-window.addEventListener('resize',updateArrivalControls)
-updateArrivalControls()
+arrivalTrack.addEventListener('keydown',event=>{
+ if(event.target!==arrivalTrack||!['ArrowLeft','ArrowRight'].includes(event.key))return
+ event.preventDefault()
+ stepArrival(event.key==='ArrowRight'?1:-1)
+})
+arrivalTrack.addEventListener('mousedown',event=>{
+ if(event.target.closest('article[aria-hidden="true"] button'))event.preventDefault()
+})
+arrivalTrack.addEventListener('scroll',()=>{
+ if(!arrivalPeriod)return
+ const delta=(arrivalTrack.scrollLeft-arrivalPeriod)%arrivalPeriod
+ arrivalLayoutPosition=((delta+arrivalPeriod)%arrivalPeriod)/arrivalStep
+ clearTimeout(arrivalIdle)
+ arrivalIdle=setTimeout(wrapArrival,150)
+},{passive:true})
+arrivalTrack.addEventListener('scrollend',wrapArrival)
+sizeArrival()
+if(typeof ResizeObserver==='function')new ResizeObserver(sizeArrival).observe(arrivalTrack)
+else window.addEventListener('resize',sizeArrival)
 const dialog=$('dialog')
 function openPanel(name,html){
  $('#panel').innerHTML=`<h3>${name}</h3>${html}`
