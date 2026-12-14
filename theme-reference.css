@@ -272,3 +272,14 @@ dialog[data-variant="arrivals"] .grid .info{padding:6px 2px 3px;text-align:cente
 dialog[data-variant="arrivals"] .grid .meta{justify-content:center;margin-top:4px}
 dialog[data-variant="arrivals"] .grid .meta time{display:none}
 dialog[data-variant="arrivals"] .grid .meta span{background:#faebea;color:var(--wine)}
+
+/* Physically pin all four sides so percentage heights cannot paint over the lower frame. */
+#arrival .arrival-track article{position:relative;padding:0}
+#arrival .arrival-track article>.product{
+ position:absolute;inset:var(--frame-width);
+ width:auto;height:auto;min-width:0;min-height:0;
+ margin:0;padding:0;border:0;
+}
+#arrival .arrival-track article>.product>.photo{
+ position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;
+}
