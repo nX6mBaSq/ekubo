@@ -24,7 +24,7 @@ const grid = list=>list.length?`<div class="grid">${list.map(p=>card(p)).join(''
 const tabs=['総合',...categories.slice(0,4),'その他']
 function picks(n){
  const list = [2,0,3,1,5,4,6,7,8,9,10,11].map(id=>items[id]).filter(p=>!n||(n===5?p.category>=4:p.category===n-1))
- return list.slice(0,3).map(p=>`<button data-item="${p.id}">${photo(p)}${p.name}</button>`).join('')
+ return list.slice(0,3).map(p=>`<button data-item="${p.id}">${photo(p)}<strong class="rank-name">${p.name}</strong></button>`).join('')
 }
 function banners(count){
  return features.slice(0,count).map(([en,ja,ids,c],i)=>`<button class="banner" style="background:${colors[c]}" data-feature="${i}"><small>${en}</small>${ja}<i></i></button>`).join('')
@@ -68,7 +68,7 @@ const content = [
  `<div class="tabs">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div><div class="picks">${picks(0)}</div>`,
  `<div class="features">${banners(2)}</div>`
 ]
-$('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div class="wrap">${title(en,ja)}${content[i]}${label?`<button class="more" data-more="${i}">${(id==='arrival'||id==='soon')?`<span class="arrival-more-label">${label}をもっと見る<span aria-hidden="true">›</span></span>`:`${label}をもっと見る<i></i>`}</button>`:''}</div></section>`).join('')
+$('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div class="wrap">${id==='ranking'?title('WEEKLY RANKING','週間人気ランキング'):title(en,ja)}${content[i]}${label?`<button class="more" data-more="${i}">${(id==='arrival'||id==='soon')?`<span class="arrival-more-label">${label}をもっと見る<span aria-hidden="true">›</span></span>`:`${id==='ranking'?'ランキング':label}をもっと見る<i></i>`}</button>`:''}</div></section>`).join('')
 if(document.querySelector('#soon .is-reference-fixture')){
  const note=document.createElement('p')
  note.className='soon-sample-note'
@@ -169,7 +169,7 @@ document.addEventListener('click',e=>{
  if(more){
   if(more==='4')$('.features').innerHTML=banners(features.length)
   else if(more==='0')openPanel('新着商品一覧',grid(items),'arrivals')
-  else openPanel(sections[more][2],grid(more==='2'?schedule.map(([id])=>items[id]):items))
+  else openPanel(more==='3'?'週間人気ランキング':sections[more][2],grid(more==='2'?schedule.map(([id])=>items[id]):items))
   if(more==='4')el.hidden=true
  }
 })
