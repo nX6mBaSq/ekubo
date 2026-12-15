@@ -85,6 +85,28 @@ main #soon .dates button.soon-card.is-reference-fixture::before{
  clip-path:inset(5.1% 8.5% 79.7% 43.7%);
  transform:translate(-1.05%,4.5%);
 }
+/* Give the genre heading and the nine cards breathing room. */
+main #category{
+ padding-block:clamp(7px,1.65cqw,15px) clamp(18px,4.9cqw,43px);
+}
+main #category h2{margin-bottom:clamp(8px,1.9cqw,17px)}
+main #category .genres{
+ column-gap:clamp(6px,1.85cqw,16px);
+ row-gap:clamp(8px,2.2cqw,19px);
+}
+main #category .genres button:nth-child(n){
+ grid-column:auto;
+ aspect-ratio:228/178;
+ padding:clamp(6px,1.6cqw,14px) 2px clamp(7px,1.8cqw,16px);
+ justify-content:center;
+ gap:clamp(4px,1.05cqw,9px);
+}
+main #category .genres button:nth-child(n) span{
+ flex:0 0 auto;
+ width:72%;
+ height:clamp(33px,10.8cqw,94px);
+ margin:0;
+}
 </style>
 </head>
 <body id="top">
