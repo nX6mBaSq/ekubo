@@ -176,6 +176,7 @@ document.addEventListener('click',e=>{
  if(cat==='5'){location.assign('food.html?v=20261215-food');return}
  if(cat==='6'){location.assign('stationery.html?v=20261215-stationery');return}
  if(cat==='7'){location.assign('bags.html?v=20261215-bags');return}
+ if(cat==='8'){location.assign('misc.html?v=20261215-misc');return}
  if(cat)openPanel(categories[cat],grid(items.filter(p=>p.category===+cat)))
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
