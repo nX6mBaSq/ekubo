@@ -125,7 +125,7 @@ main :is(#arrival,#soon) .more .arrival-more-label{
 }
 main :is(#arrival,#soon) .more .arrival-more-label span{font:700 1.45em/.8 Georgia,serif}
 </style>
-<link rel="stylesheet" href="ranking-reference.css?v=20261215">
+<link rel="stylesheet" href="ranking-reference.css?v=20261215-complete">
 <style>
 /* Finish the visible transition and match the reference card caption spacing. */
 main #soon{padding-bottom:2.05cqw}
@@ -140,6 +140,21 @@ main #ranking::before{
  height:7.85cqw;pointer-events:none;z-index:1;
  background:var(--ek-rank-lace) center bottom/100% 100% no-repeat;
 }
+</style>
+<style>
+/* Prevent the reference grid from extending past the edge on narrow screens. */
+@media(max-width:640px){
+ html,body{max-width:100%;overflow-x:clip}
+ main #ranking .picks{min-width:0;margin-inline:0}
+}
+main #ranking .picks .rank-empty{
+ position:relative;min-width:0;aspect-ratio:206/368;
+ background:var(--ek-rank-card-1) center/100% 100% no-repeat;
+}
+main #ranking .picks .rank-empty:nth-child(2){background-image:var(--ek-rank-card-2)}
+main #ranking .picks .rank-empty:nth-child(3){background-image:var(--ek-rank-card-3)}
+main #ranking .picks .rank-empty .photo{background:#f2e7eb}
+main #ranking .picks .rank-empty .rank-name{color:#83596a}
 </style>
 </head>
 <body id="top">
@@ -172,5 +187,5 @@ main #ranking::before{
 </footer>
 <dialog><button class="close" aria-label="閉じる">×</button><div id="panel"></div></dialog>
 <script src="data.js"></script>
-<script src="ui.js?v=20261215-ranking-final"></script>
+<script src="ui.js?v=20261215-ranking-complete"></script>
 </body></html>
