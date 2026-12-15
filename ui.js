@@ -25,7 +25,10 @@ const tabs=['総合',...categories.slice(0,4),'その他']
 function picks(n){
  const list = [2,0,3,1,5,4,6,7,8,9,10,11].map(id=>items[id]).filter(p=>!n||(n===5?p.category>=4:p.category===n-1))
  const referenceBreaks={2:"くまさんの焼き<br>菓子缶",0:"ふわふわうさぎ<br>のマスコット",3:"リボン付きキル<br>ティングポーチ"}
- return list.slice(0,3).map(p=>`<button data-item="${p.id}" aria-label="${p.name}">${photo(p)}<strong class="rank-name">${referenceBreaks[p.id]??p.name}</strong></button>`).join('')
+ return Array.from({length:3},(_,i)=>{
+  const p=list[i],place=i+1
+  return p?`<button data-item="${p.id}" aria-label="${place}位：${p.name}">${photo(p)}<strong class="rank-name">${referenceBreaks[p.id]??p.name}</strong></button>`:`<div class="rank-empty" aria-label="${place}位：掲載商品なし"><span class="photo"></span><span class="rank-name">掲載商品なし</span></div>`
+ }).join('')
 }
 function banners(count){
  return features.slice(0,count).map(([en,ja,ids,c],i)=>`<button class="banner" style="background:${colors[c]}" data-feature="${i}"><small>${en}</small>${ja}<i></i></button>`).join('')
