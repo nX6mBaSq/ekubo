@@ -26,7 +26,8 @@ if(!contactRoute&&setting?.[2]!=="lip"){
  q.placeholder=hint;
 }
 document.title=heading.textContent+(preview?"（確認用）":"")+"｜えくぼの可愛いもの図鑑";
-document.querySelector("#back").href=preview?"cosme-preview-index.html?v=20261215-cosme-full-preview#"+(type==="brands"?"brands":"genres"):(type==="brands"?"cosme-brands.html":"cosme.html")+"?v=20261215-cosme-list";
+const catalogBack=(type==="brands"?"cosme-brands.html":"cosme.html")+"?v=20261215-cosme-autopreview";
+document.querySelector("#back").href=preview&&params.get("source")!=="catalog"?"cosme-preview-index.html?v=20261215-cosme-full-preview#"+(type==="brands"?"brands":"genres"):catalogBack;
 const rail=document.querySelector("#track"),order=document.querySelector("#order"),empty=document.querySelector("#empty"),status=document.querySelector("#result-status");
 const favoriteKey="ekubo.favorites.v1";
 function readFavorites(){try{const data=JSON.parse(localStorage.getItem(favoriteKey));return new Set(Array.isArray(data)?data.map(String):[])}catch{return new Set()}}
@@ -82,6 +83,12 @@ const inScope=p=>{
  if(contactRoute)return p.legacy.includes(normal(slug))||p.legacy.includes(normal(label))||(!p.legacy.length&&matches(p.name,re));
  return p.genres.includes(slug);
 };
+if(!preview&&!contactRoute&&setting&&Array.isArray(config.products)&&![...seen.values()].some(inScope)){
+ const param=type==="brands"?"brand":"genre";
+ // The catalog stays real-only. A noindex layout preview is used until this list has real products.
+ location.replace("cosme-scroll-preview.html?"+param+"="+encodeURIComponent(setting[2])+"&source=catalog&v=20261215-cosme-autopreview");
+ return;
+}
 const counts=new Map();
 function loadCounts(o){if(!o||typeof o!=="object"||Array.isArray(o))return;for(const [id,n] of Object.entries(o))if(seen.has(id)&&Number.isSafeInteger(n)&&n>=0)counts.set(id,n);}
 loadCounts(config.rakutenClickTotals);
