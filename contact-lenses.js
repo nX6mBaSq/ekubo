@@ -40,7 +40,43 @@ const isPreview=preview||requestedPreview==="1", products=isPreview?demo:real;
 const rail=document.querySelector("#rail"),title=document.querySelector("#result-title"),q=document.querySelector("#query"),empty=document.querySelector("#empty"),status=document.querySelector("#status");
 const buttons=[...document.querySelectorAll("[data-group]")],next=[...document.querySelectorAll(".next")];
 document.querySelector("#preview-note").hidden=!isPreview;
-const state={kind:"",sale:false,color:"",diameter:"",design:"",sort:"new"};
+const diameterLabels=["12.9mm以下","13.0〜13.2mm","13.3〜13.5mm","13.6〜13.8mm","13.9〜14.0mm","14.1mm以上"];
+const keysFor={kind:kindKeys,color:Object.keys(names.color),diameter:ranges.map((_,i)=>"d"+i),design:Object.keys(names.design),sort:["new","popular"]};
+const valid=(group,value)=>keysFor[group].includes(value)?value:"";
+const state={kind:valid("kind",params.get("kind")),sale:params.get("sale")==="1",color:valid("color",params.get("color")),diameter:valid("diameter",params.get("diameter")),design:valid("design",params.get("design")),sort:valid("sort",params.get("sort"))||"new"};
+if(accessory(state.kind))Object.assign(state,{color:"",diameter:"",design:""});
+q.value=(params.get("q")||"").trim().slice(0,100);
+const routeVersion="20261215-lens-results";
+const hasCriteria=()=>!!(state.kind||state.sale||state.color||state.diameter||state.design||q.value.trim()||state.sort==="popular");
+const isResult=hasCriteria()||location.hash==="#results";
+function routeUrl(criteria,query,result){
+ const url=new URL("contact-lenses.html",location.href);
+ url.searchParams.set("v",routeVersion);
+ if(requestedPreview==="1")url.searchParams.set("preview","1");
+ for(const key of ["kind","color","diameter","design","sort"])if(criteria[key]&&(key!=="sort"||criteria[key]!=="new"))url.searchParams.set(key,criteria[key]);
+ if(criteria.sale)url.searchParams.set("sale","1");
+ if(query.trim())url.searchParams.set("q",query.trim().slice(0,100));
+ if(result)url.hash="results";
+ return url;
+}
+function navigate(criteria,query,result=true){
+ const target=routeUrl(criteria,query,result);
+ if(target.href!==location.href)location.assign(target.href);
+ else if(result)document.querySelector("#results").scrollIntoView({block:"start"});
+}
+if(isResult){
+ const fallback=routeUrl({},"",false);
+ let previous=null;
+ try{const url=new URL(document.referrer);if(url.origin===location.origin&&url.pathname===location.pathname&&url.search!==location.search)previous=url;}catch{}
+ for(const a of document.querySelectorAll("[data-lens-back]")){
+  a.href=(previous||fallback).href;
+  const label=a.querySelector("span");if(label)label.textContent="前のページに戻る";
+  if(previous)a.addEventListener("click",e=>{
+   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||history.length<2)return;
+   e.preventDefault();history.back();
+  });
+ }
+}
 const favoritesKey="ekubo.favorites.v1";let favorites=new Set();try{const val=JSON.parse(localStorage.getItem(favoritesKey));if(Array.isArray(val))favorites=new Set(val.map(String));}catch{}
 const counts=new Map(),endpoint=https(local.clickEndpoint||cosme.clickEndpoint).replace(/\/$/,"");
 let countState=isPreview?"ready":endpoint?"loading":"off";
@@ -62,9 +98,10 @@ function headingText(){
  if(q.value.trim())return "検索結果";
  if(accessory(state.kind))return names.category[state.kind];
  if(state.color)return names.color[state.color]+"のカラコン";
- if(state.kind)return names.category[state.kind];
  if(state.sale)return "SALE商品";
- if(state.diameter||state.design)return "条件に合うカラコン";
+ if(state.kind)return names.category[state.kind];
+ if(state.diameter)return "着色直径 "+diameterLabels[Number(state.diameter.slice(1))];
+ if(state.design)return names.design[state.design]+"のカラコン";
  return "新着カラコン";
 }
 const active=(g,val)=>{
@@ -114,6 +151,7 @@ function append(){
 if("IntersectionObserver" in window)observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))append()},{root:rail,rootMargin:"0px 85px 0px 0px",threshold:.15});
 function render(){
  const t=headingText();title.textContent=t;title.className=t==="新着カラコン"?"sr":"lens-title";
+ if(isResult)document.title=t+"｜えくぼの可愛いもの図鑑";
  for(const b of buttons){const g=b.dataset.group;b.disabled=accessory(state.kind)&&["color","diameter","design"].includes(g);b.setAttribute("aria-pressed",String(active(g,b.dataset.value)));}
  document.querySelector(".sort").classList.toggle("changed",state.sort==="popular");
  observer?.disconnect();rail.replaceChildren();rail.scrollLeft=0;position=0;
@@ -124,13 +162,16 @@ function render(){
 }
 for(const b of buttons)b.addEventListener("click",()=>{
  if(b.disabled)return;const {group:g,value:v}=b.dataset;
- if(g==="category"){if(v==="all"){Object.assign(state,{kind:"",sale:false,color:"",diameter:"",design:""});q.value="";}
- else if(v==="sale")state.sale=!state.sale;else state.kind=state.kind===v?"":v;}
- else if(g==="sort")state.sort=v;
- else state[g]=state[g]===v?"":v;
- render();
+ const chosen={...state};
+ if(g==="category"){
+  if(v==="all"){navigate({},"",false);return;}
+  if(v==="sale")chosen.sale=!state.sale;else chosen.kind=state.kind===v?"":v;
+ }else if(g==="sort")chosen.sort=v;
+ else chosen[g]=state[g]===v?"":v;
+ if(accessory(chosen.kind))Object.assign(chosen,{color:"",diameter:"",design:""});
+ navigate(chosen,q.value);
 });
-q.addEventListener("input",render);document.querySelector(".lens-search").addEventListener("submit",e=>{e.preventDefault();render();});
+q.addEventListener("input",render);document.querySelector(".lens-search").addEventListener("submit",e=>{e.preventDefault();navigate(state,q.value);});
 function step(n){const c=rail.firstElementChild;if(!c)return;const dx=c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollBy({left:n*dx,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 for(const b of next)b.addEventListener("click",()=>step(1));
 rail.addEventListener("keydown",e=>{if(e.target===rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();step(e.key==="ArrowRight"?1:-1);}});
