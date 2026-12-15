@@ -32,6 +32,29 @@ main #soon .dates .soon-card.is-reference-fixture::after{
  background:#fff9f6;color:#aa5c71;pointer-events:none;
  font:700 clamp(8px,2.45cqw,21px)/1 Georgia,serif;
 }
+/* Move the original name and status art into the space left by the brand. */
+main #soon .dates .soon-card.is-reference-fixture::before{
+ inset:20.5% 4% 28% 43.65%;
+ background:#fbf6f3;
+}
+main #soon .dates .soon-card.is-reference-fixture>.soon-copy{
+ inset:0;opacity:1;
+}
+main #soon .is-reference-fixture>.soon-copy>*{opacity:0}
+main #soon .is-reference-fixture>.soon-copy::before,
+main #soon .is-reference-fixture>.soon-copy::after{
+ content:"";position:absolute;inset:0;
+ background:var(--reference-card) center/100% 100% no-repeat;
+ pointer-events:none;
+}
+main #soon .is-reference-fixture>.soon-copy::before{
+ clip-path:inset(31.7% 6.2% 46.5% 43.7%);
+ transform:translateY(-8%);
+}
+main #soon .is-reference-fixture>.soon-copy::after{
+ clip-path:inset(54.5% 28.6% 28.2% 43.7%);
+ transform:translateY(-4%);
+}
 </style>
 </head>
 <body id="top">
