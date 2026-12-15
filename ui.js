@@ -221,7 +221,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',el===b))
   $('.picks').innerHTML=picks(+tab)
  }
- if(cat==='0'){location.assign('characters.html?v=20261215-sanrio');return}
+ if(cat==='0'){location.assign('characters.html?v=20261215-character-groups');return}
  if(cat==='1'){location.assign('cosme.html?v=20261215-footer');return}
  if(cat==='2'){location.assign('apparel.html?v=20261215-footer');return}
  if(cat==='4'){location.assign('accessories.html?v=20261215-accessories');return}

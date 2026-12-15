@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
+<style>
+@font-face{font-family:RefMincho;src:url(assets/Mincho-JP-subset.otf);font-weight:700;font-display:swap}
+:root{color:#831724;background:#fcf7ed;font-family:RefMincho,"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}*{box-sizing:border-box}body{margin:0}button,input,a{font:inherit;color:inherit}button{cursor:pointer}main{width:min(100%,864px);margin-inline:auto;container-type:inline-size}.piece,.tile{background-image:url(sanrio-reference.jpg?v=20261215-sanrio);background-repeat:no-repeat}
+header{position:relative;aspect-ratio:768/374;background-size:100% 410.695%;background-position:left top}
+h1{position:absolute;left:27%;right:27%;top:39.8%;height:13%;margin:0;display:grid;place-items:center;text-align:center;line-height:1.13;font-size:clamp(11px,5.25cqw,44px);color:#8c1528;letter-spacing:.025em;background:linear-gradient(90deg,#fdf6eb,#fef8ed 50%,#fdf6eb)}
+h1.long{font-size:clamp(10px,3.17cqw,29px);letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.search{position:absolute;display:flex;left:9.2%;right:8%;top:83%;height:12%;margin:0}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:0 1.6cqw;font-size:clamp(12px,3.35cqw,26px)}.search input:not(:placeholder-shown){background:#fff}.search button{width:12%;padding:0;border:0;background:transparent}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9cqw;margin:.75cqw 5.45cqw 2.8cqw}
+.filters button{height:7cqw;min-height:29px;padding:0 .2em;border:1px solid #d5a54b;border-radius:999px;background:linear-gradient(#fffcf1,#f9efdb);box-shadow:inset 0 0 0 1px #fff8e6;font-size:clamp(10px,3.6cqw,29px);white-space:nowrap;color:#861727}
+.filters button[aria-pressed=true]{color:#fff9ed;border-color:#a84949;background:linear-gradient(#e6a199,#bc5c58);box-shadow:inset 0 0 0 1px #ffd9be,0 .24cqw .35cqw #7f45395c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05cqw .8cqw;padding:0 4.25cqw}
+.tile{position:relative;display:block;width:100%;aspect-ratio:348/71;min-height:33px;border:0;border-radius:2.15cqw;background-color:var(--paper);padding:0;overflow:hidden;background-size:220.69% var(--sprite-h);background-position:var(--sprite-x) var(--sprite-y);text-align:left}
+.tile span{position:absolute;inset:12% 5% 12% 25%;display:flex;align-items:center;background:var(--paper);padding-left:1.05cqw;color:#8a1425;font-size:clamp(11px,3.68cqw,29px);line-height:1.1;overflow-wrap:anywhere}
+.tile.small span{font-size:clamp(9px,3.12cqw,25px)}
+footer{position:relative;aspect-ratio:768/226;background-size:100% 679.646%;background-position:left bottom;margin-top:1.42cqw}
+footer a{display:block;position:absolute;top:29.5%;height:25.3%;width:42.65%;border-radius:999px}footer .groups{left:6.1%}footer .home{left:51.3%}
+:focus-visible{outline:2px solid #9d3c55;outline-offset:2px}
+dialog{border:1px solid #cf9ba8;box-shadow:0 14px 50px #6d334443;background:#fff8ee;color:#762437;border-radius:22px;padding:22px;width:min(92vw,570px);font:inherit}
+dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762437;background:#fff8ee;border-radius:50%;width:38px;height:38px;font:inherit;float:right}h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.4em}li+li{margin-top:.5em}.result-group{font:inherit;color:inherit;border:1px solid #d6a5ad;background:transparent;border-radius:10px;padding:.35em .75em}
+</style></head><body><main>
+<header class="piece"><h1></h1><p class="sr">お気に入りのキャラクターを探せます。</p><form role="search" class="search"><label class="sr" for="query">キャラクターを検索</label><input type="search" id="query" placeholder=" " autocomplete="off"><button aria-label="検索"></button></form></header>
+<nav class="filters" aria-label="絞り込み"><button type="button" data-filter="0" aria-pressed="true">すべて</button><button type="button" data-filter="1" aria-pressed="false">ガチャガチャ</button><button type="button" data-filter="2" aria-pressed="false">SALEのみ</button></nav>
+<nav class="grid" aria-label="キャラクター一覧"></nav>
+<footer class="piece"><a class="groups" href="characters.html?v=20261215-character-groups"><span class="sr">グループ一覧に戻る</span></a><a class="home" href="./?v=20261215-character-groups#top"><span class="sr">トップに戻る</span></a></footer>
+</main><dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
+<script src="data.js"></script><script>
+const map={"disney":["ミッキーマウス|ミッキー","ミニーマウス|ミニー","ドナルドダック|ドナルド","デイジーダック|デイジー","くまのプーさん|プーさん","ピグレット","チップとデール|チップ＆デール","スティッチ","ダンボ","マリー|おしゃれキャット","アリス|ふしぎの国のアリス","ディズニープリンセス"],"narumiya-characters":["ベリエちゃん|ベリエ","ブルーベリエちゃん|ブルーベリエ","ナカムラくん|ナカムラ","ハナちゃん","ひつじクン","ミントくん|ミント","ルッキー","サンバニ"],"lil":["ムース","ラテ","キャミー","スフレ"],"sanx":["リラックマ","コリラックマ","キイロイトリ","チャイロイコグマ|こぐま","青いオオカミ","すみっコぐらし","たれぱんだ","まめゴマ","センチメンタルサーカス","じんべえさん","こげぱん","アフロ犬"],"chiikawa":["ちいかわ","ハチワレ","うさぎ|ウサギ","モモンガ","くりまんじゅう","ラッコ","シーサー","古本屋|カニちゃん","あのこ","でかつよ","オデ","鎧さん"],"hamunigiri":["おもち","きなこ","みたらし","くろまめ","おそば","おこめ","こむぎ","ひつじのメイプル|メイプル","とり|鳥"],"usamaru":["うさまる","うさこ","くまさん","ひよこ"],"kamio":["もちもちぱんだ|もちぱん","いーすとけん。|いーすとけん","しばんばん"],"tamagotchi":["まめっち","めめっち","くちぱっち","みみっち","ふらわっち","ござるっち","たらこっち","おやじっち","ラブリっち","メロディっち"],"ghibli":["トトロ","ネコバス","まっくろくろすけ|ススワタリ","ジジ|魔女の宅急便","カオナシ","坊ネズミ","ポニョ","ハウル","カルシファー","こだま","テト"],"snoopy":["スヌーピー","ウッドストック","チャーリー・ブラウン|チャーリーブラウン","ルーシー","ライナス","サリー","オラフ","ベル","スパイク","ペパーミント パティ|ペパーミントパティ"],"miffy":["ミッフィー|うさこちゃん","メラニー","ボリス","バーバラ","スナッフィー","グランティ|グランティー","ポピー|ポピーさん"],"moomin":["ムーミントロール|ムーミン","リトルミイ|リトルミィ","スナフキン","スノークのおじょうさん|フローレン","ムーミンママ","ムーミンパパ","スニフ","ニョロニョロ","ミムラねえさん","モラン"],"monchhichi":["モンチッチくん|男の子","モンチッチちゃん|女の子","チムたん","ベビチッチ","マイチッチ"],"other":["パペットスンスン|スンスン","mofusand|モフサンド","シルバニアファミリー|シルバニア","ポケモン|ポケットモンスター","パンどろぼう|パン泥棒","おでんくん","コウペンちゃん","エスターバニー|Esther Bunny"]};
+const groups=[["sanrio","サンリオ","キティ・マイメロ・クロミなど","サンリオ|キティ|マイメロ|クロミ|シナモ[ンロ]|ポムポムプリン|キキララ|ハンギョドン|シュガーバニーズ"],["disney","ディズニー","ミッキー・ミニーなど","ディズニー|ミッキー|ミニー|プーさん|Disney"],["narumiya-characters","ナルミヤキャラクターズ","ベリエちゃんなど","ベリエ|メゾピアノ|ナルミヤキャラクター"],["lil","リルアラモード","","リルアラモード|Lil ala mode"],["sanx","サンエックス","リラックマ・たれぱんだ・まめゴマなど","サンエックス|リラックマ|コリラックマ|こぐま|たれぱんだ|まめゴマ"],["chiikawa","ちいかわ","","ちいかわ|ハチワレ|モモンガ|くりまんじゅう|シーサー"],["hamunigiri","はむにぎり","","はむにぎり"],["usamaru","うさまる","","うさまる"],["kamio","カミオジャパン","","カミオジャパン"],["tamagotchi","たまごっち","","たまごっち|Tamagotchi"],["ghibli","ジブリ","","ジブリ|トトロ|まっくろくろすけ|魔女の宅急便|カオナシ|千と千尋|ハウル|ポニョ|ナウシカ|もののけ姫"],["snoopy","スヌーピー","","スヌーピー|SNOOPY|PEANUTS|チャーリー・ブラウン"],["miffy","ミッフィー","","ミッフィー|miffy|ブルーナ|ボリス"],["moomin","ムーミン","","ムーミン|Moomin|リトルミイ|スナフキン"],["monchhichi","モンチッチ","","モンチッチ|Monchhichi"],["other","その他","",""]];
+const id=new URLSearchParams(location.search).get('group');
+const selected=groups.find(g=>g[0]===id&&g[0]!=="sanrio")||groups.find(g=>g[0]==="other");
+const title=selected[1]+"から探す", names=map[selected[0]];
+document.querySelector("h1").textContent=title;
+document.querySelector("h1").classList.toggle("long",title.length>9);
+document.title=title+"｜えくぼの可愛いもの図鑑";
+const rows=names.map(n=>{const box=n.split("|");return [box[0],n]});
+if(selected[0]!=="other")rows.push(["その他のキャラクター",""]);
+const grid=document.querySelector(".grid");
+for (const [i,[label]] of rows.entries()){
+ const button=document.createElement("button"), span=document.createElement("span");
+ const blue=(i>>1)%2===1,x=i%2?387:33,y=blue?534:456;
+ button.type="button";button.className=label.length>9?"tile small":"tile";button.dataset.choice=i;
+ button.style.setProperty("--paper",blue?"#e8f1f6":"#feeae9");
+ button.style.setProperty("--sprite-h",(1536/(blue?72:73)*100)+"%");
+ button.style.setProperty("--sprite-x",(x/420*100)+"%");
+ button.style.setProperty("--sprite-y",(y/(1536-(blue?72:73))*100)+"%");
+ span.textContent=label;button.append(span);grid.append(button);
+}
+const labels=["すべて","ガチャガチャ","SALEのみ"];
+const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+const words=(s,r)=>r&&r.split("|").some(w=>normalize(s).includes(normalize(w)));
+const key=p=>[p.name,p.brand,p.kind,...(Array.isArray(p.characters)?p.characters:[])].filter(Boolean).join(" ");
+const mapLookups=Object.entries(map).filter(([g])=>g!=="other").map(([,a])=>a.join("|"));
+const groupRe=selected[3]?new RegExp(selected[3],"i"):null;
+const catalogue=(typeof items==="undefined"?[]:items).filter(p=>{
+ if(p.sample===true||!(p.url||p.affiliateUrl))return false;
+ const main=key(p);
+ if(p.group===selected[0])return true;
+ if(selected[0]==="other")return words(main,names.join("|"))||(Number(p.category)===0&&!groups.some(g=>g[3]&&new RegExp(g[3],"i").test(main))&&!mapLookups.some(r=>words(main,r)));
+ return (!p.group&&groupRe?.test(main))||(!p.group&&(Number(p.category)===0)&&words(main,names.join("|")));
+});
+let mode=0;
+const restrict=p=>mode===0||(mode===1?(p.gacha===true||/ガチャ|ガシャ|カプセル/.test(key(p))):(p.sale===true||/SALE|セール|割引/i.test(p.status||"")));
+const d=document.querySelector("#results"),list=document.querySelector("#result-list");
+function show(t,products,choices=[]){
+ document.querySelector("#result-title").textContent=t;list.replaceChildren();
+ if(choices.length){const ul=document.createElement("ul");for(const i of choices){const li=document.createElement("li"), b=document.createElement("button");b.type="button";b.dataset.choice=i;b.className="result-group";b.textContent=rows[i][0];li.append(b);ul.append(li)}list.append(ul)}
+ if(products.length){const ul=document.createElement("ul");for(const it of products){const li=document.createElement("li");li.textContent=it.name;try{const target=new URL(it.affiliateUrl||it.url,location.href);if(target.protocol==="https:"){const a=document.createElement("a");a.href=target.href;a.textContent=it.name;li.replaceChildren(a)}}catch{}ul.append(li)}list.append(ul)}
+ else if(!choices.length){const p=document.createElement("p");p.textContent="現在掲載中の商品はありません。";list.append(p)}
+ if(!d.open)d.showModal();
+}
+document.addEventListener("click",e=>{
+ const f=e.target.closest("[data-filter]");
+ if(f){mode=Number(f.dataset.filter);document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));show(labels[mode],catalogue.filter(restrict));return}
+ const b=e.target.closest("[data-choice]");if(!b)return;
+ const [name,w]=rows[Number(b.dataset.choice)];
+ show(mode?name+"｜"+labels[mode]:name,catalogue.filter(p=>restrict(p)&&(w?words(key(p),w):!words(key(p),names.join("|")))));
+});
+document.querySelector(".search").addEventListener("submit",e=>{e.preventDefault();const q=document.querySelector("#query").value.trim(),n=normalize(q);if(!q){show(labels[mode],catalogue.filter(restrict));return}show("「"+q+"」の検索結果",catalogue.filter(p=>restrict(p)&&normalize(key(p)).includes(n)),rows.flatMap(([n1,w],i)=>normalize(n1+w).includes(n)?[i]:[]));});
+</script></body></html>
