@@ -43,10 +43,10 @@ const arrivalCards=items.map(arrivalPhotoCard).join('')
 const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
 function renderSoon(cards){
- if(cards.length<3)return '<div class="dates">'+cards.join('')+'</div>'
+ if(cards.length<3)return '<div class="soon-carousel"><div class="dates">'+cards.join('')+'</div></div>'
  const core=cards.join('')
  const edge=core.replaceAll('<button ', '<button aria-hidden="true" tabindex="-1" data-loop-copy ')
- return '<div class="dates soon-loop" id="soon-track" role="region" aria-label="発売予定の商品一覧（横にスクロール）" tabindex="0">'+edge.repeat(2)+core+edge.repeat(2)+'</div>'
+ return '<div class="soon-carousel"><div class="dates soon-loop" id="soon-track" role="region" aria-label="発売予定の商品一覧（横にスクロール）" tabindex="0">'+edge.repeat(2)+core+edge.repeat(2)+'</div><button type="button" class="soon-next" aria-label="次の発売予定の商品へ" aria-controls="soon-track"><svg viewBox="0 0 16 20" fill="none" aria-hidden="true"><path d="m5 3 6 7-6 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
 }
 const content = [
 `<div class="arrival-navigation">
@@ -61,7 +61,7 @@ const content = [
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
  renderSoon(schedule.map(([id,date,day,hour])=>{
  const p=items[id]
- const titleBreak={3:'キルティング',8:'の',9:'さくらんぼの'}[id]
+ const titleBreak={3:'リボン付き',8:'の',9:'さくらんぼの'}[id]
  const breakAt=titleBreak?p.name.indexOf(titleBreak)+titleBreak.length:0
  const displayName=breakAt>0?p.name.slice(0,breakAt)+'<br>'+p.name.slice(breakAt):p.name
  const presale=p.status==='予約受付中'
@@ -69,10 +69,8 @@ const content = [
  const status=presale?'予約受付中':'もうすぐ発売'
  return `<button type="button" class="soon-card${referenceFixture?' is-reference-fixture':''}" data-item="${id}">${photo(p)}<span class="soon-copy">
   <span class="soon-date"><b>${date}</b><span>（${day}） <span>${hour}</span></span></span>
-  <span class="brand">${p.brand}</span>
   <span class="soon-name">${displayName}</span>
   <span class="soon-pill ${presale?'is-presale':''}">${status}</span>
-  <span class="soon-detail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg> ${referenceFixture?'楽天市場で見る':'詳細を見る'} <span aria-hidden="true">${referenceFixture?'↗ ｜ PR':'↗'}</span></span>
  </span></button>`
  })),
  `<div class="tabs">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div><div class="picks">${picks(0)}</div>`,
@@ -83,7 +81,7 @@ if(document.querySelector('#soon .is-reference-fixture')){
  const note=document.createElement('p')
  note.className='soon-sample-note'
  note.textContent='サンプル'
- $('#soon .dates').before(note)
+ $('#soon .soon-carousel').before(note)
  for(const button of document.querySelectorAll('#soon .is-reference-fixture')){
   button.setAttribute('aria-label',items[Number(button.dataset.item)].name+'のサンプル詳細を見る')
  }
@@ -93,6 +91,9 @@ if(soonTrack){
  const count=schedule.length
  let period=0, step=0, idle=0
  const modulo=(x,n)=>((x%n)+n)%n
+ $('.soon-next').addEventListener('click',()=>{
+  if(step)soonTrack.scrollBy({left:step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ })
  function wrapSoon(){
   if(!period)return
   const left=soonTrack.scrollLeft
