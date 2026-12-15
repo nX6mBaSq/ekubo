@@ -451,3 +451,21 @@ main #soon .soon-sample-note{
  border-radius:999px;color:#754658;background:#f7e7e9;
  font:700 clamp(9px,2.35cqw,15px)/1.35 RefMincho,"Yu Mincho",serif;
 }
+
+/* Reference typesetting for the date row only; keep the card layout unchanged. */
+main #soon .soon-carousel .dates .soon-card .soon-copy .soon-date{
+ gap:1.48cqw;min-height:4.44cqw;
+}
+main #soon .soon-carousel .soon-card .soon-date>b{
+ font:700 4.04cqw/1.1 "Times New Roman","Hiragino Mincho ProN",serif;
+ letter-spacing:.014em;color:#b45f76;
+}
+main #soon .soon-carousel .soon-card .soon-date>span{
+ font:700 2.67cqw/1.15 RefMincho,"Hiragino Mincho ProN","Yu Mincho",serif;
+ color:#865e61;font-feature-settings:"palt";
+}
+main #soon .soon-carousel .soon-card .soon-date>span>span{
+ margin-left:.44cqw;
+ font:400 2.96cqw/1.1 "Times New Roman","Hiragino Mincho ProN",RefMincho,serif;
+ letter-spacing:.015em;color:#785053;
+}
