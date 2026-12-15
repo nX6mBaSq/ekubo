@@ -452,20 +452,28 @@ main #soon .soon-sample-note{
  font:700 clamp(9px,2.35cqw,15px)/1.35 RefMincho,"Yu Mincho",serif;
 }
 
-/* Reference typesetting for the date row only; keep the card layout unchanged. */
-main #soon .soon-carousel .dates .soon-card .soon-copy .soon-date{
- gap:1.48cqw;min-height:4.44cqw;
+
+/* Shared glyphs on iPhone and desktop for the release-date line only. */
+@font-face{
+ font-family:EkuboReleaseDate;
+ src:url("assets/ekubo-release-date.woff") format("woff");
+ font-weight:200 900;font-style:normal;font-display:block;
+}
+main #soon .soon-carousel .dates button.soon-card .soon-copy .soon-date{
+ gap:1.33cqw;min-height:4.44cqw;
 }
 main #soon .soon-carousel .soon-card .soon-date>b{
- font:700 4.04cqw/1.1 "Times New Roman","Hiragino Mincho ProN",serif;
- letter-spacing:.014em;color:#b45f76;
+ font:600 4.06cqw/1.09 EkuboReleaseDate,"Times New Roman",serif;
+ font-variant-numeric:lining-nums proportional-nums;
+ font-synthesis:none;letter-spacing:.012em;color:#b45c74;
 }
 main #soon .soon-carousel .soon-card .soon-date>span{
- font:700 2.67cqw/1.15 RefMincho,"Hiragino Mincho ProN","Yu Mincho",serif;
- color:#865e61;font-feature-settings:"palt";
+ font:400 2.76cqw/1.15 EkuboReleaseDate,"Yu Mincho",serif;
+ font-feature-settings:"palt";font-synthesis:none;color:#835b60;
 }
 main #soon .soon-carousel .soon-card .soon-date>span>span{
- margin-left:.44cqw;
- font:400 2.96cqw/1.1 "Times New Roman","Hiragino Mincho ProN",RefMincho,serif;
- letter-spacing:.015em;color:#785053;
+ margin-left:.51cqw;
+ font:400 2.91cqw/1.1 EkuboReleaseDate,"Times New Roman",serif;
+ font-variant-numeric:lining-nums proportional-nums;
+ font-feature-settings:normal;font-synthesis:none;letter-spacing:.01em;color:#835b60;
 }
