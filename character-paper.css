@@ -1,0 +1,12 @@
+/* The original character index paper is the palette reference. */
+:root{--character-paper:#fef4e8;background-color:var(--character-paper)}
+body{background-color:var(--character-paper)}
+body.character-art-paper .directory .art{filter:url(#character-paper-color)}
+body.character-group-paper .piece{isolation:isolate;background-image:none}
+body.character-group-paper .piece::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:url(sanrio-reference.jpg?v=20261215-sanrio);
+ background-repeat:no-repeat;background-position:inherit;background-size:inherit;
+ filter:url(#character-paper-color);
+}
+body.character-group-paper header h1{background:var(--character-paper)}
