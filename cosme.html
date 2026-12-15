@@ -37,7 +37,7 @@ h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.
 <a class="spot" style="left:4.557291666666667%;top:54.622395833333336%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=fragrance&amp;v=20261215-cosme-list"><span class="sr">香水・フレグランス</span></a>
 <a class="spot" style="left:50.520833333333336%;top:54.622395833333336%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=bodycare&amp;v=20261215-cosme-list"><span class="sr">ボディケア</span></a>
 <a class="spot" style="left:4.557291666666667%;top:62.76041666666667%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=nail&amp;v=20261215-cosme-list"><span class="sr">ネイル</span></a>
-<a class="spot" style="left:50.520833333333336%;top:62.76041666666667%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=contact-lens&amp;v=20261215-cosme-list"><span class="sr">カラコン</span></a>
+<a class="spot" style="left:50.520833333333336%;top:62.76041666666667%;width:44.79166666666667%;height:7.421875%" href="contact-lenses.html?v=20261215-contact-lenses"><span class="sr">カラコン</span></a>
 <a class="spot" style="left:4.557291666666667%;top:70.8984375%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=beauty-tools&amp;v=20261215-cosme-list"><span class="sr">美容グッズ</span></a>
 <a class="spot" style="left:50.520833333333336%;top:70.8984375%;width:44.79166666666667%;height:7.421875%" href="cosme-products.html?genre=cosme-sets&amp;v=20261215-cosme-list"><span class="sr">コスメセット</span></a></nav>
 <nav aria-label="絞り込み"><button class="spot" type="button" style="left:6.510416666666667%;top:82.94270833333334%;width:42.83854166666667%;height:3.2552083333333335%" data-choice="filter:0"><span class="sr">すべて</span></button>
@@ -66,6 +66,7 @@ function show(title,products,choices=[]){
  if(!dialog.open)dialog.showModal();
 }
 document.addEventListener("click",e=>{const button=e.target.closest("[data-choice]");if(!button)return;const [code,num]=button.dataset.choice.split(":"),i=Number(num);
+ if(code==="items"&&cosmeSlugMap.items[i]==="contact-lens"){location.assign("contact-lenses.html?v=20261215-contact-lenses");return;}
  if((code==="items"||code==="brands")&&cosmeSlugMap[code]?.[i]){location.assign("cosme-products.html?"+(code==="brands"?"brand":"genre")+"="+cosmeSlugMap[code][i]+"&v=20261215-cosme-list");return;}
  if(code==="filter"){show(filters[i],library.filter(p=>[true,p.sale===true||/SALE|セール|割引/i.test(p.status),p.limited===true||/限定/.test(key(p)),p.collab===true||/コラボ/.test(key(p))][i]));return;}
  const [name,re]=sets[code][i];show(name,library.filter(p=>re?match(code==="brands"?p.brand||"":key(p),re):!sets.brands.slice(0,-1).some(row=>match(p.brand||"",row[1]))));
