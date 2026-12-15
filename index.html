@@ -107,6 +107,23 @@ main #category .genres button:nth-child(n) span{
  height:clamp(33px,10.8cqw,94px);
  margin:0;
 }
+/* Share the illustrated more button between New Arrivals and Coming Soon. */
+main #soon .more{
+ display:block;width:100cqw;height:auto;min-height:0;aspect-ratio:864/100;
+ margin:clamp(8px,2.35cqw,20px) 0 0 -8cqw;padding:0;
+ background:url(assets/ref-exact/arrival-more.webp) center/100% 100% no-repeat;
+ border:0;border-radius:0;box-shadow:none;color:transparent;position:relative;
+}
+main #soon .more:hover{transform:none}
+main :is(#arrival,#soon) .more .arrival-more-label{
+ position:absolute;inset:25.5% 26.2% 19.6%;border-radius:999px;
+ display:flex;align-items:center;justify-content:center;gap:1.75cqw;
+ white-space:nowrap;color:#fff;
+ background:linear-gradient(180deg,#b95670,#a34863);
+ text-shadow:0 1px #703248;
+ font:700 clamp(11px,3.05cqw,26px)/1.14 RefMincho,"Yu Mincho",serif;
+}
+main :is(#arrival,#soon) .more .arrival-more-label span{font:700 1.45em/.8 Georgia,serif}
 </style>
 </head>
 <body id="top">
@@ -139,5 +156,5 @@ main #category .genres button:nth-child(n) span{
 </footer>
 <dialog><button class="close" aria-label="閉じる">×</button><div id="panel"></div></dialog>
 <script src="data.js"></script>
-<script src="ui.js?v=polish-14"></script>
+<script src="ui.js?v=20261215-more"></script>
 </body></html>
