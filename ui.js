@@ -42,6 +42,25 @@ function arrivalPhotoCard(p){
 const arrivalCards=items.map(arrivalPhotoCard).join('')
 const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
+// Japan's calendar date determines release-day labels; this is not a stock feed.
+const soonStatuses = new Set(['予約受付中','もうすぐ発売','本日発売','発売中'])
+function scheduleStatus(row, item, now = Date.now()){
+ const [,date,,,,options] = row
+ if(soonStatuses.has(options?.status))return options.status
+ const configured = soonStatuses.has(item.status) ? item.status : 'もうすぐ発売'
+ const jpToday = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0,10)
+ const match = /^(\d{1,2})\.(\d{1,2})$/.exec(date)
+ // Existing schedule rows omit the year. Only the verified Dec 2026 entries use this legacy fallback.
+ const legacyYear = ({'3|12.16':2026,'8|12.19':2026,'9|12.25':2026})[[row[0],date].join('|')]
+ const year = options?.year ?? legacyYear
+ if(!match || !Number.isInteger(year) || year < 1000 || year > 9999)return configured
+ const month=Number(match[1]), day=Number(match[2])
+ const releaseDay=new Date(Date.UTC(year,month-1,day)).toISOString().slice(0,10)
+ if(releaseDay!==`${year}-${match[1].padStart(2,'0')}-${match[2].padStart(2,'0')}`)return configured
+ if(jpToday===releaseDay)return '本日発売'
+ if(jpToday>releaseDay)return '発売中'
+ return configured==='予約受付中'?'予約受付中':'もうすぐ発売'
+}
 function renderSoon(cards){
  if(cards.length<3)return '<div class="soon-carousel"><div class="dates">'+cards.join('')+'</div></div>'
  const core=cards.join('')
@@ -59,14 +78,15 @@ const content = [
 <button type="button" class="arrival-next-bottom" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
 <div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
- renderSoon(schedule.map(([id,date,day,hour])=>{
+ renderSoon(schedule.map(row=>{
+ const [id,date,day,hour]=row
  const p=items[id]
  const titleBreak={3:'リボン付き',8:'の',9:'さくらんぼの'}[id]
  const breakAt=titleBreak?p.name.indexOf(titleBreak)+titleBreak.length:0
  const displayName=breakAt>0?p.name.slice(0,breakAt)+'<br>'+p.name.slice(breakAt):p.name
  const presale=p.status==='予約受付中'
  const referenceFixture=({3:"12.16|水|10:00",8:"12.19|土|12:00",9:"12.25|金|時刻未定"})[id]===[date,day,hour].join("|")&&!p.image
- const status=presale?'予約受付中':'もうすぐ発売'
+ const status=scheduleStatus(row,p)
  return `<button type="button" class="soon-card${referenceFixture?' is-reference-fixture':''}" data-item="${id}">${photo(p)}<span class="soon-copy">
   <span class="soon-date"><b>${date}</b><span>（${day}） <span>${hour}</span></span></span>
   <span class="soon-name">${displayName}</span>
@@ -85,6 +105,26 @@ if(document.querySelector('#soon .is-reference-fixture')){
  for(const button of document.querySelectorAll('#soon .is-reference-fixture')){
   button.setAttribute('aria-label',items[Number(button.dataset.item)].name+'のサンプル詳細を見る')
  }
+}
+// Update the labels only, including carousel copies; don't rebuild the track.
+const soonBadges = [...document.querySelectorAll('#soon .soon-card .soon-pill')]
+if(soonBadges.length){
+ const releaseById=new Map(schedule.map(row=>[String(row[0]),row]))
+ const updateSoonStatuses=()=>{
+  const now=Date.now()
+  for(const badge of soonBadges){
+   const id=badge.closest('.soon-card').dataset.item
+   const row=releaseById.get(id)
+   if(!row)continue
+   const label=scheduleStatus(row,items[id],now)
+   if(badge.textContent!==label)badge.textContent=label
+  }
+ }
+ updateSoonStatuses()
+ setInterval(updateSoonStatuses,30000)
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)updateSoonStatuses()
+ })
 }
 const soonTrack=$('#soon-track')
 if(soonTrack){
