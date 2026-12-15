@@ -1,15 +1,33 @@
 (() => {
 "use strict";
-const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]}, preview=document.body.hasAttribute("data-scroll-preview"), config=preview?{}:(window.ekuboBeautyCatalog||{}), supplemental=preview?Array.from({length:18},(_,i)=>({id:"preview-"+(i+1),brand:"ブランド名",name:"確認用 "+String(i+1).padStart(2,"0"),genres:sets.items.map(row=>row[2]),sale:i%3===0,limited:i%3===1,collab:i%3===2})):Array.isArray(config.products)?config.products:[];
+const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]};
+const preview=document.body.hasAttribute("data-scroll-preview"), config=preview?{}:(window.ekuboBeautyCatalog||{});
 const params=new URLSearchParams(location.search), type=params.has("brand")?"brands":"items", requested=params.get(type==="brands"?"brand":"genre");
+const extra=Array.isArray(config.extraGenres)?config.extraGenres:[];
+for(const x of extra){if(!x||typeof x.slug!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.slug)||typeof x.label!=="string"||!x.label.trim()||x.label.length>40||sets.items.some(r=>r[2]===x.slug))continue;sets.items.push([x.label.trim(),Array.isArray(x.keywords)?x.keywords.filter(y=>typeof y==="string"&&y.trim()).join("|"):"",x.slug]);}
+const previewBrand=type==="brands"?(sets.brands.find(row=>row[2]===requested&&row[2]!=="other")?.[0]||"ブランド名"):"ブランド名";
+const supplemental=preview?Array.from({length:18},(_,i)=>({id:"preview-"+(i+1),brand:previewBrand,name:"確認用 "+String(i+1).padStart(2,"0"),genres:sets.items.map(row=>row[2]),sale:i%3===0,limited:i%3===1,collab:i%3===2})):Array.isArray(config.products)?config.products:[];
 const normal=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("ja").replace(/\s+/g,"");
 const matches=(s,re)=>Boolean(re)&&re.split("|").some(x=>normal(s).includes(normal(x)));
 const brandRows=sets.brands.slice(0,-1), setting=sets[type].find(x=>x[2]===requested);
+const contactRoute=type==="items"&&requested==="contact-lens";
 const custom=type==="brands"&&!setting&&requested?.length<=80&&supplemental.some(p=>normal(p?.brand)===normal(requested))?requested:"";
-const heading=document.querySelector("#title");heading.textContent=setting?.[2]==="lip"?"リップから探す":setting?.[0]||custom||"コスメ・美容";if(setting?.[2]!=="lip")heading.className="title";
+const heading=document.querySelector("#title"), q=document.querySelector("#query");
+const name=setting?.[0]||custom||"コスメ・美容";
+heading.textContent=contactRoute?name:name+"から探す";
+if(setting?.[2]!=="lip")heading.className="title";
+if(!contactRoute&&setting?.[2]!=="lip"){
+ heading.classList.add("localized");
+ const units=[...heading.textContent].reduce((n,c)=>n+(/[\u0020-\u007e]/.test(c)?(c===" "?.34:.64):1),0);
+ heading.style.setProperty("--title-size",Math.min(5.65,44/units)+"cqw");
+ const hint=name+(type==="items"?"・ブランドを検索":"の商品を検索");
+ document.querySelector(".search").classList.add("localized");
+ document.querySelector('label[for="query"]').textContent=hint+"（商品名・ブランド名）";
+ q.placeholder=hint;
+}
 document.title=heading.textContent+"｜えくぼの可愛いもの図鑑";
 document.querySelector("#back").href=(type==="brands"?"cosme-brands.html":"cosme.html")+"?v=20261215-cosme-list";
-const rail=document.querySelector("#track"),order=document.querySelector("#order"),empty=document.querySelector("#empty"),status=document.querySelector("#result-status"),q=document.querySelector("#query");
+const rail=document.querySelector("#track"),order=document.querySelector("#order"),empty=document.querySelector("#empty"),status=document.querySelector("#result-status");
 const favoriteKey="ekubo.favorites.v1";
 function readFavorites(){try{const data=JSON.parse(localStorage.getItem(favoriteKey));return new Set(Array.isArray(data)?data.map(String):[])}catch{return new Set()}}
 const favorites=readFavorites();
@@ -17,20 +35,52 @@ const href=value=>{if(typeof value!=="string"||!value)return "";try{const u=new 
 function affiliate(value,shop){const target=href(value);if(!target)return "";const u=new URL(target),host=u.hostname;if(shop==="rakuten")return ["a.r10.to","hb.afl.rakuten.co.jp","r10.to"].includes(host)?target:"";return host==="amzn.to"||(["www.amazon.co.jp","amazon.co.jp","www.amazon.com","amazon.com"].includes(host)&&u.searchParams.has("tag"))?target:"";}
 const validId=id=>/^[a-zA-Z0-9._:-]{1,120}$/.test(id);
 const input=preview?supplemental:[...((typeof items!=="undefined"&&Array.isArray(items))?items.filter(p=>Number(p.category)===1&&(p.affiliateUrl||p.rakutenAffiliateUrl||p.amazonAffiliateUrl)):[]),...supplemental];
+const aliases={ "jill-stuart":["JILL STUART Beauty","ジルスチュアート ビューティ"], etude:["ETUDE HOUSE","エチュードハウス"], dior:["Christian Dior","クリスチャンディオール"], romand:["romand","rom and"] };
+const exactBrand=(brand,row)=>[row[0],row[2],...row[1].split("|"),...(aliases[row[2]]||[])].some(x=>x&&normal(brand)===normal(x));
+const brandSlug=p=>brandRows.find(row=>exactBrand(p.brand,row))?.[2]||"other";
+const inferRules={
+ lip:/リップ|口紅|グロス|ティント|ルージュ|lipstick|lipgloss|liptint/,
+ "eye-makeup":/アイメイク|アイシャド[ウー]|アイパレット|マスカラ|アイライナ[ー]?|アイブロウ|眉マスカラ|eyeshadow|mascara|eyeliner|eyebrow/,
+ "base-makeup":/ベースメイク|ファンデ|化粧下地|コンシーラ[ー]?|フェイスパウダ[ー]?|ルースパウダ[ー]?|bbクリーム|ccクリーム|foundation|concealer/,
+ cheek:/チーク|ブラッシュ|cheek|blush/,
+ skincare:/スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク|フェイスクリーム|フェイスマスク|トナー|serum|skincare/,
+ haircare:/ヘアケア|ヘアミルク|シャンプー|ヘアオイル|ヘアマスク|コンディショナー|ヘアトリートメント|shampoo|hairoil/,
+ fragrance:/香水|フレグランス|オードトワレ|オードパルファム|練り香水|eau?de(?:parfum|toilette)|perfume/,
+ bodycare:/ボディケア|ハンドクリーム|ボディクリーム|ボディミルク|ボディソープ|ボディスクラブ|ボディローション|bodylotion|handcream/,
+ nail:/ネイル|マニキュア|ペディキュア|nailpolish/,
+ "contact-lens":/カラコン|カラーコンタクト|カラーレンズ|contactlens/,
+ "beauty-tools":/美容グッズ|美顔器|メイクブラシ|化粧ブラシ|アイラッシュカーラー|ビューラー|パフ|メイクスポンジ|化粧スポンジ|makeupbrush/,
+ "cosme-sets":/コスメセット|コスメ福袋|メイクセット|メイクアップキット|コスメキット/
+};
+function classify(p){
+ const authored=p.genres??p.genre??p.kind;
+ const raw=(Array.isArray(authored)?authored:[authored]).filter(x=>typeof x==="string"&&x.trim());
+ const explicit=sets.items.filter(row=>raw.some(v=>[row[0],row[2],...row[1].split("|")].some(t=>t&&normal(v)===normal(t)))).map(row=>row[2]);
+ if(explicit.length)return explicit;
+ const title=normal(p.name), description=normal(p.kind);
+ const ids=sets.items.filter(row=>{const r=inferRules[row[2]];return r?(r.test(title)||r.test(description)):matches(title,row[1]);}).map(row=>row[2]);
+ // A clearly named tool/set is not the consumable mentioned in its name.
+ if(ids.includes("beauty-tools")&&/美顔器|ブラシ|ビューラー|カーラー|パフ|スポンジ/.test(title))return ["beauty-tools"];
+ if(ids.includes("cosme-sets"))return ["cosme-sets"];
+ return ids.length===1?ids:[];
+}
 const seen=new Map(), keys=new Set();
 for(const [i,p] of input.entries()){
  if(!p||p.sample===true||!p.name||!p.brand)continue;
  const id=validId(String(p.id??""))?String(p.id):"beauty-"+i;
- const key=[p.brand,p.name,p.variant].map(normal).join("|");if(seen.has(id)||keys.has(key))continue;
+ const canonical=brandSlug(p);
+ const key=[canonical==="other"?p.brand:canonical,p.name,p.variant].map(normal).join("|");if(seen.has(id)||keys.has(key))continue;
  const compat=p.genres||p.genre||p.kind||[];
- keys.add(key);seen.set(id,{...p,id,index:i,added:Date.parse(p.addedAt||p.publishedAt||"")||0,genres:(Array.isArray(compat)?compat:[compat]).map(normal),image:href(p.image||p.photo),rakuten:affiliate(p.rakutenAffiliateUrl||p.affiliateUrl,"rakuten"),amazon:affiliate(p.amazonAffiliateUrl||p.amazonUrl,"amazon")});
+ const legacy=(Array.isArray(compat)?compat:[compat]).map(normal);
+ keys.add(key);seen.set(id,{...p,id,index:i,added:Date.parse(p.addedAt||p.publishedAt||"")||0,genres:classify(p),legacy,brandSlug:canonical,image:href(p.image||p.photo),rakuten:affiliate(p.rakutenAffiliateUrl||p.affiliateUrl,"rakuten"),amazon:affiliate(p.amazonAffiliateUrl||p.amazonUrl,"amazon")});
 }
 const inScope=p=>{
  if(custom)return normal(p.brand)===normal(custom);
  if(!setting)return true;
  const [label,re,slug]=setting;
- if(type==="brands")return slug==="other"?!brandRows.some(x=>matches(p.brand,x[1])):matches(p.brand,re);
- return p.genres.includes(normal(slug))||p.genres.includes(normal(label))||(!p.genres.length&&matches(p.name,re));
+ if(type==="brands")return p.brandSlug===slug;
+ if(contactRoute)return p.legacy.includes(normal(slug))||p.legacy.includes(normal(label))||(!p.legacy.length&&matches(p.name,re));
+ return p.genres.includes(slug);
 };
 const counts=new Map();
 function loadCounts(o){if(!o||typeof o!=="object"||Array.isArray(o))return;for(const [id,n] of Object.entries(o))if(seen.has(id)&&Number.isSafeInteger(n)&&n>=0)counts.set(id,n);}
