@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]}, config=window.ekuboBeautyCatalog||{}, supplemental=Array.isArray(config.products)?config.products:[];
+const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]}, preview=document.body.hasAttribute("data-scroll-preview"), config=preview?{}:(window.ekuboBeautyCatalog||{}), supplemental=preview?Array.from({length:18},(_,i)=>({id:"preview-"+(i+1),brand:"ブランド名",name:"確認用 "+String(i+1).padStart(2,"0"),genre:"lip",sale:i%3===0,limited:i%3===1,collab:i%3===2})):Array.isArray(config.products)?config.products:[];
 const params=new URLSearchParams(location.search), type=params.has("brand")?"brands":"items", requested=params.get(type==="brands"?"brand":"genre");
 const normal=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("ja").replace(/\s+/g,"");
 const matches=(s,re)=>Boolean(re)&&re.split("|").some(x=>normal(s).includes(normal(x)));
@@ -16,7 +16,7 @@ const favorites=readFavorites();
 const href=value=>{if(typeof value!=="string"||!value)return "";try{const u=new URL(value,location.href);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}};
 function affiliate(value,shop){const target=href(value);if(!target)return "";const u=new URL(target),host=u.hostname;if(shop==="rakuten")return ["a.r10.to","hb.afl.rakuten.co.jp","r10.to"].includes(host)?target:"";return host==="amzn.to"||(["www.amazon.co.jp","amazon.co.jp","www.amazon.com","amazon.com"].includes(host)&&u.searchParams.has("tag"))?target:"";}
 const validId=id=>/^[a-zA-Z0-9._:-]{1,120}$/.test(id);
-const input=[...((typeof items!=="undefined"&&Array.isArray(items))?items.filter(p=>Number(p.category)===1&&(p.affiliateUrl||p.rakutenAffiliateUrl||p.amazonAffiliateUrl)):[]),...supplemental];
+const input=preview?supplemental:[...((typeof items!=="undefined"&&Array.isArray(items))?items.filter(p=>Number(p.category)===1&&(p.affiliateUrl||p.rakutenAffiliateUrl||p.amazonAffiliateUrl)):[]),...supplemental];
 const seen=new Map(), keys=new Set();
 for(const [i,p] of input.entries()){
  if(!p||p.sample===true||!p.name||!p.brand)continue;
@@ -60,12 +60,13 @@ function card(p){
  const shop=p.rakuten?"rakuten":p.amazon?"amazon":"",photo=shop?link(p,shop,"photo"):document.createElement("div");photo.className="photo";
  if(p.image){const img=document.createElement("img");img.alt=p.name;img.src=p.image;img.loading="lazy";img.decoding="async";photo.append(img);}
  const favorite=document.createElement("button");favorite.type="button";favorite.className="fav sprite";sprite(favorite,292,532,39,38);favorite.setAttribute("aria-label",p.name+"をお気に入り");favorite.setAttribute("aria-pressed",String(favorites.has(p.id)));
- favorite.addEventListener("click",()=>{if(favorites.has(p.id))favorites.delete(p.id);else favorites.add(p.id);try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]))}catch{}favorite.setAttribute("aria-pressed",String(favorites.has(p.id)));});
+ favorite.addEventListener("click",()=>{if(favorites.has(p.id))favorites.delete(p.id);else favorites.add(p.id);try{if(!preview)localStorage.setItem(favoriteKey,JSON.stringify([...favorites]))}catch{}favorite.setAttribute("aria-pressed",String(favorites.has(p.id)));});
  const info=document.createElement("div");info.className="label";
  for(const key of ["brand","name"]){const text=document.createElement("p");text.className=key;text.textContent=p[key];text.title=p[key];info.append(text);}
  const actions=document.createElement("div");actions.className="actions";
  if(p.rakuten&&!p.amazon){const a=link(p,"rakuten","retailer"),t=document.createElement("span");t.className="sr";t.textContent="楽天市場で見る ↗ ad";a.append(t);actions.append(a);}
  else if(p.amazon){actions.classList.add("dynamic");for(const k of ["rakuten","amazon"]){if(!p[k])continue;const a=link(p,k,"retailer");a.textContent=(k==="rakuten"?"楽天市場":"Amazon")+"で見る ↗ ad";actions.append(a);}}
+ else if(preview){const label=document.createElement("span");label.className="sr";label.textContent="楽天市場で見る（確認用・リンクなし）";actions.append(label);}
  else actions.classList.add("unlinked");
  art.append(photo,favorite,info,actions);return art;
 }
