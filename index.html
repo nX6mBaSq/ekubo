@@ -7,6 +7,32 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css?v=arrival-two-row-loop">
 <link rel="stylesheet" href="theme-reference.css?v=polish-14">
+<style>
+/* Keep the original release artwork, changing only the three requested details. */
+main #soon h2::before,main #soon h2::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+}
+main #soon h2::before{
+ background:linear-gradient(90deg,#faf5ee,#faf6ef 50%,#faf5ee);
+ clip-path:inset(55.3% 7.4% 19.5%);
+}
+main #soon h2::after{
+ background:inherit;
+ clip-path:inset(55.3% 7.4% 19.5%);
+ transform:scale(.88);transform-origin:50% 67.8%;
+}
+main #soon .soon-copy .brand{display:none}
+main #soon .dates .soon-card.is-reference-fixture::before{
+ content:"";position:absolute;inset:20.6% 28.6% 68.1% 43.8%;
+ background:#fbf6f3;pointer-events:none;
+}
+main #soon .dates .soon-card.is-reference-fixture::after{
+ content:"ad";position:absolute;inset:77% 5.35% 14.7% 88.75%;
+ display:grid;place-items:center;
+ background:#fff9f6;color:#aa5c71;pointer-events:none;
+ font:700 clamp(8px,2.45cqw,21px)/1 Georgia,serif;
+}
+</style>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
