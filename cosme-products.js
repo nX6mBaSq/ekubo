@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]}, preview=document.body.hasAttribute("data-scroll-preview"), config=preview?{}:(window.ekuboBeautyCatalog||{}), supplemental=preview?Array.from({length:36},(_,i)=>({id:"preview-"+(i+1),brand:"ブランド名",name:"確認用 "+String(i+1).padStart(2,"0"),genre:"lip",sale:i%3===0,limited:i%3===1,collab:i%3===2})):Array.isArray(config.products)?config.products:[];
+const sets={"items":[["リップ","リップ|口紅|グロス|ティント","lip"],["アイメイク","アイメイク|アイシャドウ|アイパレット|マスカラ|アイライナー|眉","eye-makeup"],["ベースメイク","ベースメイク|ファンデ|化粧下地|コンシーラー","base-makeup"],["チーク","チーク|ブラッシュ","cheek"],["スキンケア","スキンケア|化粧水|美容液|乳液|洗顔|クレンジング|シートマスク","skincare"],["ヘアケア","ヘアケア|ヘアミルク|シャンプー|ヘアオイル","haircare"],["香水・フレグランス","香水|フレグランス","fragrance"],["ボディケア","ボディケア|ハンドクリーム|ボディクリーム","bodycare"],["ネイル","ネイル|マニキュア","nail"],["カラコン","カラコン|カラーコンタクト","contact-lens"],["美容グッズ","美容グッズ|美顔器|ブラシ|パフ","beauty-tools"],["コスメセット","コスメセット|コスメ福袋|メイクセット","cosme-sets"]],"brands":[["JILL STUART","jill stuart|ジルスチュアート","jill-stuart"],["CANMAKE","canmake|キャンメイク","canmake"],["CEZANNE","cezanne|セザンヌ","cezanne"],["rom&nd","rom&nd|ロムアンド","romand"],["dasique","dasique|デイジーク","dasique"],["Flower Knows","flower knows|フラワーノーズ","flower-knows"],["CipiCipi","cipicipi|シピシピ","cipicipi"],["ETUDE","etude|エチュード","etude"],["CLIO","clio|クリオ","clio"],["MAJOLICA MAJORCA","majolica majorca|マジョリカ マジョルカ|マジョマジョ","majolica-majorca"],["Dior","dior|ディオール","dior"],["その他のブランド","","other"]]}, preview=document.body.hasAttribute("data-scroll-preview"), config=preview?{}:(window.ekuboBeautyCatalog||{}), supplemental=preview?Array.from({length:18},(_,i)=>({id:"preview-"+(i+1),brand:"ブランド名",name:"確認用 "+String(i+1).padStart(2,"0"),genre:"lip",sale:i%3===0,limited:i%3===1,collab:i%3===2})):Array.isArray(config.products)?config.products:[];
 const params=new URLSearchParams(location.search), type=params.has("brand")?"brands":"items", requested=params.get(type==="brands"?"brand":"genre");
 const normal=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("ja").replace(/\s+/g,"");
 const matches=(s,re)=>Boolean(re)&&re.split("|").some(x=>normal(s).includes(normal(x)));
@@ -42,8 +42,7 @@ function clickRecord(p){
  const target=endpoint+"/click", body=JSON.stringify({id:p.id});
  fetch(target,{method:"POST",body,headers:{"Content-Type":"text/plain;charset=UTF-8"},credentials:"omit",keepalive:true}).catch(()=>{});
 }
-let filter="all", pool=[], observer;
-const slots=new Map();
+let filter="all", pool=[],cursor=0,observer;
 const matchFilter=p=>{
  if(!(normal(p.name).includes(normal(q.value))||normal(p.brand).includes(normal(q.value))))return false;
  const status=[p.status,p.tags].filter(Boolean).join(" ");
@@ -72,45 +71,24 @@ function card(p){
  art.append(photo,favorite,info,actions);return art;
 }
 const newest=(a,b)=>b.added-a.added||a.index-b.index;
-// Allocate stable positions in contiguous 2×2 groups, expanding right and down.
-function cell(i){
- const tile=Math.floor(i/4), ring=Math.floor(Math.sqrt(tile)), side=tile-ring*ring;
- const blockRow=side<ring?side:ring, blockCol=side<ring?ring:side-ring;
- return [blockRow*2+Math.floor(i%4/2)+1,blockCol*2+(i%2)+1];
+function appendBatch(){
+ if(cursor>=pool.length)return;observer?.disconnect();
+ const batch=document.createDocumentFragment();for(const p of pool.slice(cursor,cursor+6))batch.append(card(p));
+ cursor=Math.min(pool.length,cursor+6);rail.append(batch);
+ if(cursor<pool.length&&rail.lastElementChild)observer?.observe(rail.lastElementChild);
 }
-function hydrate(slot){
- const record=slots.get(slot);if(!record)return;
- slots.delete(slot);observer?.unobserve(slot);
- const [p,row,col]=record, node=card(p);
- node.style.gridRow=String(row);node.style.gridColumn=String(col);slot.replaceWith(node);
-}
-if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)hydrate(e.target)},{root:rail,rootMargin:"25% 25%",threshold:0});
-function buildGrid(){
- const fragment=document.createDocumentFragment(), watch=[];
- for(const [i,p] of pool.entries()){
-  const [row,col]=cell(i), node=i<4||!observer?card(p):document.createElement("div");
-  node.style.gridRow=String(row);node.style.gridColumn=String(col);
-  if(i>=4&&observer){node.className="card slot";node.setAttribute("aria-hidden","true");slots.set(node,[p,row,col]);watch.push(node);}
-  fragment.append(node);
- }
- rail.append(fragment);for(const node of watch)observer.observe(node);
-}
+if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:rail,rootMargin:"0px 120px 0px 0px",threshold:.15});
 function render(){
- observer?.disconnect();slots.clear();rail.replaceChildren();rail.scrollLeft=0;rail.scrollTop=0;
+ observer?.disconnect();rail.replaceChildren();rail.scrollLeft=0;cursor=0;
  pool=[...seen.values()].filter(p=>inScope(p)&&matchFilter(p));
  pool.sort(order.value==="popular"&&statsReady?(a,b)=>(counts.get(b.id)??0)-(counts.get(a.id)??0)||newest(a,b):newest);
  const popular=order.value==="popular"&&!statsReady;
  empty.hidden=pool.length!==0&& !popular;empty.textContent=popular?(statsFailed?"サイト全体のクリック集計を取得できませんでした。":endpoint?"クリック集計を読み込んでいます。":"サイト全体のクリック集計は未接続です。"):"現在掲載中の商品はありません。";
- rail.hidden=pool.length===0||popular; if(!rail.hidden)buildGrid();
+ rail.hidden=pool.length===0||popular; if(!rail.hidden)appendBatch();
  status.textContent=empty.hidden?"表示を更新しました。":empty.textContent;
 }
-rail.addEventListener("keydown",e=>{
- const deltas={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
- if(e.target!==rail||!Object.hasOwn(deltas,e.key))return;
- const c=rail.firstElementChild;if(!c)return;e.preventDefault();
- const [x,y]=deltas[e.key],{width,height}=c.getBoundingClientRect(),style=getComputedStyle(rail);
- rail.scrollBy({left:x*(width+parseFloat(style.columnGap)),top:y*(height+parseFloat(style.rowGap)),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-});
+rail.addEventListener("scroll",()=>{if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-100)appendBatch();},{passive:true});
+rail.addEventListener("keydown",e=>{if(e.target!==rail||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const c=rail.firstElementChild;if(c)rail.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(c.getBoundingClientRect().width+10),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 for(const b of document.querySelectorAll("[data-f]"))b.addEventListener("click",()=>{filter=b.dataset.f;for(const f of document.querySelectorAll("[data-f]"))f.setAttribute("aria-pressed",String(f===b));render()});
 q.addEventListener("input",render);document.querySelector("form.search").addEventListener("submit",e=>{e.preventDefault();render()});
 order.addEventListener("change",()=>{order.dataset.order=order.value;render()});render();
