@@ -92,6 +92,11 @@ function clickRecord(p){
  const target=endpoint+"/click", body=JSON.stringify({id:p.id});
  fetch(target,{method:"POST",body,headers:{"Content-Type":"text/plain;charset=UTF-8"},credentials:"omit",keepalive:true}).catch(()=>{});
 }
+const previewEntry=!preview&&!contactRoute?document.querySelector("#preview-entry"):null;
+if(previewEntry&&setting){
+ const target=previewEntry.querySelector("a"), param=type==="brands"?"brand":"genre";
+ target.href="cosme-scroll-preview.html?"+param+"="+encodeURIComponent(setting[2])+"&v=20261215-cosme-full-preview";
+}
 let filter="all", pool=[],cursor=0,observer;
 const matchFilter=p=>{
  if(!(normal(p.name).includes(normal(q.value))||normal(p.brand).includes(normal(q.value))))return false;
@@ -130,7 +135,9 @@ function appendBatch(){
 if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:rail,rootMargin:"0px 120px 0px 0px",threshold:.15});
 function render(){
  observer?.disconnect();rail.replaceChildren();rail.scrollLeft=0;cursor=0;
- pool=[...seen.values()].filter(p=>inScope(p)&&matchFilter(p));
+ const scoped=[...seen.values()].filter(inScope);
+ if(previewEntry)previewEntry.hidden=scoped.length>0||filter!=="all"||Boolean(normal(q.value))||order.value!=="new";
+ pool=scoped.filter(matchFilter);
  pool.sort(order.value==="popular"&&statsReady?(a,b)=>(counts.get(b.id)??0)-(counts.get(a.id)??0)||newest(a,b):newest);
  const popular=order.value==="popular"&&!statsReady;
  empty.hidden=pool.length!==0&& !popular;empty.textContent=popular?(statsFailed?"サイト全体のクリック集計を取得できませんでした。":endpoint?"クリック集計を読み込んでいます。":"サイト全体のクリック集計は未接続です。"):"現在掲載中の商品はありません。";
