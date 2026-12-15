@@ -168,6 +168,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',el===b))
   $('.picks').innerHTML=picks(+tab)
  }
+ if(cat==='0'){location.assign('characters.html');return}
  if(cat)openPanel(categories[cat],grid(items.filter(p=>p.category===+cat)))
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
