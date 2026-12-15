@@ -62,9 +62,15 @@ function show(title,products,choices=[]){
  else if(!choices.length){const msg=document.createElement("p");msg.textContent="現在掲載中の商品はありません。";list.append(msg);}
  if(!dialog.open)dialog.showModal();
 }
-document.addEventListener("click",e=>{const button=e.target.closest("[data-choice]");if(!button)return;const [code,num]=button.dataset.choice.split(":"),i=Number(num);
- if(code==="filter"){show(filters[i],library.filter(p=>[true,p.sale===true||/SALE|セール|割引/i.test(p.status),p.new===true||/NEW|新作|新着|本日発売/i.test(key(p)),p.collab===true||/コラボ/.test(key(p))][i]));return;}
- const [name,re]=sets[code][i];show(name,library.filter(p=>re?match(code==="brands"?p.brand||"":key(p),re):!sets[code].slice(0,-1).some(row=>match(code==="brands"?p.brand||"":key(p),row[1]))));
+document.addEventListener("click",e=>{const button=e.target.closest("[data-choice]");if(!button)return;
+ const [code,num]=button.dataset.choice.split(":"),i=Number(num);
+ if(!Number.isInteger(i)||i<0||!(code==="filter"?filters[i]:sets[code]?.[i]))return;
+ const target=new URL("genre-products.html",location.href);
+ target.searchParams.set("group","apparel");
+ if(code==="filter"){target.searchParams.set("filter",i);target.searchParams.set("from","brands");}
+ else target.searchParams.set(code==="brands"?"brand":"item",i);
+ target.searchParams.set("v","20261215-six-lists");
+ location.assign(target.href);
 });
 document.querySelector(".search").addEventListener("submit",e=>{e.preventDefault();const q=document.querySelector("#query").value.trim(),a=normal(q);if(!a){show("すべて",library);return;}const groups=Object.entries(sets).flatMap(([k,rows])=>rows.flatMap(([n,r],i)=>normal(n).includes(a)||(r&&normal(r).includes(a))?[[k,i,n]]:[]));show("「"+q+"」の検索結果",library.filter(p=>normal(key(p)).includes(a)),groups);});
 </script></body></html>
