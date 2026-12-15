@@ -74,6 +74,16 @@ main #soon .is-reference-fixture .soon-detail>span::after{
  font:700 clamp(8px,2.18cqw,19px)/1 Georgia,serif;
  color:#aa5c71;
 }
+/* Preserve the date and weekday letterforms from the approved artwork. */
+main #soon .dates button.soon-card.is-reference-fixture>.soon-copy .soon-date{
+ opacity:0;
+}
+main #soon .dates button.soon-card.is-reference-fixture::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:var(--reference-card) center/100% 100% no-repeat;
+ clip-path:inset(5.1% 8.5% 79.7% 43.7%);
+ transform:translate(-1.05%,4.5%);
+}
 </style>
 </head>
 <body id="top">
