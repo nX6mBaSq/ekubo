@@ -162,7 +162,7 @@ main #category h2{background-image:url("data:image/webp;base64,UklGRqqDAABXRUJQV
 </style>
 <style>
 /* Three release cards per screen, with native touch/trackpad scrolling. */
-main #soon .dates.soon-loop{
+main #soon #soon-track{
  --soon-gap:clamp(4px,1.6cqw,13px);
  display:grid;grid-template-columns:none;grid-template-rows:1fr;grid-auto-flow:column;
  grid-auto-columns:calc((100% - 2 * var(--soon-gap)) / 3);gap:var(--soon-gap);
@@ -172,21 +172,21 @@ main #soon .dates.soon-loop{
 }
 main #soon .soon-loop::-webkit-scrollbar{display:none}
 main #soon .soon-loop:focus-visible{outline:2px solid #a74a66;outline-offset:2px}
-main #soon .dates.soon-loop .soon-card{
+main #soon #soon-track .soon-card{
  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
  gap:clamp(3px,1cqw,9px);min-width:0;min-height:0;aspect-ratio:auto;
  margin:0;padding:clamp(4px,1.3cqw,11px);scroll-snap-align:start;transform:none;
 }
-main #soon .dates.soon-loop .soon-card::before{display:none}
-main #soon .dates.soon-loop .soon-card>.photo{
+main #soon #soon-track .soon-card::before{display:none}
+main #soon #soon-track .soon-card>.photo{
  position:relative;inset:auto;opacity:1;min-height:0;width:100%;height:auto;
  aspect-ratio:1/1;border-radius:clamp(4px,1.5cqw,13px);
 }
-main #soon .dates.soon-loop .soon-card>.soon-copy{
+main #soon #soon-track .soon-card>.soon-copy{
  position:static;display:flex;flex:1;align-self:stretch;align-items:stretch;
  opacity:1;pointer-events:none;min-width:0;text-align:center;gap:clamp(3px,.9cqw,8px);
 }
-main #soon .dates.soon-loop .soon-card>.soon-copy .soon-date{
+main #soon #soon-track .soon-card>.soon-copy .soon-date{
  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
  opacity:1;gap:2px;margin:0;
 }
