@@ -22,38 +22,57 @@ main #soon h2::after{
  transform:scale(.88);transform-origin:50% 67.8%;
 }
 main #soon .soon-copy .brand{display:none}
-main #soon .dates .soon-card.is-reference-fixture::before{
- content:"";position:absolute;inset:20.6% 28.6% 68.1% 43.8%;
- background:#fbf6f3;pointer-events:none;
+/* Lay out dates, product names and status tags as live, editable text. */
+main #soon .soon-sample-note{display:none}
+main #soon .dates:has(.is-reference-fixture){gap:2cqw}
+main #soon .dates button.soon-card.is-reference-fixture{
+ display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);
+ align-items:center;gap:2.55cqw;
+ min-height:0;aspect-ratio:auto;padding:2.1cqw;
+ border:1px solid #e7c7ca;border-radius:3.7cqw;
+ box-shadow:0 .4cqw 1.1cqw #91627415;background:#fffdfa9c;
 }
-main #soon .dates .soon-card.is-reference-fixture::after{
- content:"ad";position:absolute;inset:77% 5.35% 14.7% 88.75%;
- display:grid;place-items:center;
- background:#fff9f6;color:#aa5c71;pointer-events:none;
- font:700 clamp(8px,2.45cqw,21px)/1 Georgia,serif;
+main #soon .dates button.soon-card.is-reference-fixture>.photo{
+ position:relative;inset:auto;display:block;
+ width:100%;height:auto;min-height:0;aspect-ratio:1/1;
+ background:var(--schedule-photo,#e6dff4)!important;
 }
-/* Move the original name and status art into the space left by the brand. */
-main #soon .dates .soon-card.is-reference-fixture::before{
- inset:20.5% 4% 28% 43.65%;
- background:#fbf6f3;
+main #soon .dates button.soon-card[data-item="8"]{--schedule-photo:#d9e9fa}
+main #soon .dates button.soon-card[data-item="9"]{--schedule-photo:#f7dfed}
+main #soon .dates button.soon-card.is-reference-fixture>.soon-copy{
+ position:static;inset:auto;opacity:1;pointer-events:auto;
+ display:flex;align-self:center;gap:0;line-height:1.15;
 }
-main #soon .dates .soon-card.is-reference-fixture>.soon-copy{
- inset:0;opacity:1;
+main #soon .soon-date{
+ display:flex;align-items:baseline;gap:.7cqw;margin:0 0 1.15cqw;
+ font-variant-numeric:lining-nums tabular-nums;
 }
-main #soon .is-reference-fixture>.soon-copy>*{opacity:0}
-main #soon .is-reference-fixture>.soon-copy::before,
-main #soon .is-reference-fixture>.soon-copy::after{
- content:"";position:absolute;inset:0;
- background:var(--reference-card) center/100% 100% no-repeat;
- pointer-events:none;
+main #soon .soon-date b{
+ font:700 clamp(18px,5.65cqw,50px)/1 Georgia,"Times New Roman",serif;
 }
-main #soon .is-reference-fixture>.soon-copy::before{
- clip-path:inset(31.7% 6.2% 46.5% 43.7%);
- transform:translateY(-8%);
+main #soon .soon-date>span{
+ font:700 clamp(9px,3.05cqw,26px)/1.15 RefMincho,"Yu Mincho",serif;
 }
-main #soon .is-reference-fixture>.soon-copy::after{
- clip-path:inset(54.5% 28.6% 28.2% 43.7%);
- transform:translateY(-4%);
+main #soon .soon-date>span>span{margin-left:.34cqw}
+main #soon .soon-name{
+ font:700 clamp(11px,3.48cqw,30px)/1.16 RefMincho,"Yu Mincho",serif;
+ letter-spacing:.01em;
+}
+main #soon .soon-pill{
+ margin:1cqw 0 1.25cqw;padding:.62cqw 2.45cqw;
+ font:700 clamp(9px,2.65cqw,23px)/1.2 RefMincho,"Yu Mincho",serif;
+}
+main #soon .soon-detail{
+ min-height:5.9cqw;margin:0;gap:.9cqw;
+ padding:.7cqw 1.2cqw;
+ font:700 clamp(9px,2.55cqw,23px)/1.15 RefMincho,"Yu Mincho",serif;
+}
+main #soon .soon-detail svg{width:3.75cqw;height:3.75cqw;flex:none}
+main #soon .is-reference-fixture .soon-detail>span{font-size:0}
+main #soon .is-reference-fixture .soon-detail>span::after{
+ content:"↗  ｜  ad";
+ font:700 clamp(8px,2.18cqw,19px)/1 Georgia,serif;
+ color:#aa5c71;
 }
 </style>
 </head>
