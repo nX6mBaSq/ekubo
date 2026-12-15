@@ -68,7 +68,7 @@ const content = [
  `<div class="tabs">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div><div class="picks">${picks(0)}</div>`,
  `<div class="features">${banners(2)}</div>`
 ]
-$('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div class="wrap">${title(en,ja)}${content[i]}${label?`<button class="more" data-more="${i}">${id==='arrival'?`<span class="arrival-more-label">${label}をもっと見る<span aria-hidden="true">›</span></span>`:`${label}をもっと見る<i></i>`}</button>`:''}</div></section>`).join('')
+$('main').innerHTML=sections.map(([id,en,ja,label],i)=>`<section id="${id}"><div class="wrap">${title(en,ja)}${content[i]}${label?`<button class="more" data-more="${i}">${(id==='arrival'||id==='soon')?`<span class="arrival-more-label">${label}をもっと見る<span aria-hidden="true">›</span></span>`:`${label}をもっと見る<i></i>`}</button>`:''}</div></section>`).join('')
 if(document.querySelector('#soon .is-reference-fixture')){
  const note=document.createElement('p')
  note.className='soon-sample-note'
