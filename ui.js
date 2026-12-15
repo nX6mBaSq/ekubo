@@ -21,7 +21,7 @@ function card(p, japaneseNew=false){
  <button class="like" data-save="${p.id}" aria-label="${p.name}をお気に入り" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button></article>`
 }
 const grid = list=>list.length?`<div class="grid">${list.map(p=>card(p)).join('')}</div>`:'<p>該当する商品がありません。</p>'
-const tabs=['総合',...categories.slice(0,4),'その他']
+const tabs=['総合',...categories.slice(0,4),'ギフト']
 function picks(n){
  const list = [2,0,3,1,5,4,6,7,8,9,10,11].map(id=>items[id]).filter(p=>!n||(n===5?p.category>=4:p.category===n-1))
  const referenceBreaks={2:"くまさんの焼き<br>菓子缶",0:"ふわふわうさぎ<br>のマスコット",3:"リボン付きキル<br>ティングポーチ"}
