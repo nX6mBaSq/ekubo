@@ -42,6 +42,12 @@ function arrivalPhotoCard(p){
 const arrivalCards=items.map(arrivalPhotoCard).join('')
 const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
+function renderSoon(cards){
+ if(cards.length<3)return '<div class="dates">'+cards.join('')+'</div>'
+ const core=cards.join('')
+ const edge=core.replaceAll('<button ', '<button aria-hidden="true" tabindex="-1" data-loop-copy ')
+ return '<div class="dates soon-loop" id="soon-track" role="region" aria-label="発売予定の商品一覧（横にスクロール）" tabindex="0">'+edge.repeat(2)+core+edge.repeat(2)+'</div>'
+}
 const content = [
 `<div class="arrival-navigation">
  <p id="arrival-hint">横にスワイプして、もっと見る</p>
@@ -53,7 +59,7 @@ const content = [
 <button type="button" class="arrival-next-bottom" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
 <div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
- `<div class="dates">${schedule.map(([id,date,day,hour])=>{
+ renderSoon(schedule.map(([id,date,day,hour])=>{
  const p=items[id]
  const titleBreak={3:'キルティング',8:'の',9:'さくらんぼの'}[id]
  const breakAt=titleBreak?p.name.indexOf(titleBreak)+titleBreak.length:0
@@ -68,7 +74,7 @@ const content = [
   <span class="soon-pill ${presale?'is-presale':''}">${status}</span>
   <span class="soon-detail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg> ${referenceFixture?'楽天市場で見る':'詳細を見る'} <span aria-hidden="true">${referenceFixture?'↗ ｜ PR':'↗'}</span></span>
  </span></button>`
- }).join('')}</div>`,
+ })),
  `<div class="tabs">${tabs.map((name,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div><div class="picks">${picks(0)}</div>`,
  `<div class="features">${banners(2)}</div>`
 ]
@@ -81,6 +87,53 @@ if(document.querySelector('#soon .is-reference-fixture')){
  for(const button of document.querySelectorAll('#soon .is-reference-fixture')){
   button.setAttribute('aria-label',items[Number(button.dataset.item)].name+'のサンプル詳細を見る')
  }
+}
+const soonTrack=$('#soon-track')
+if(soonTrack){
+ const count=schedule.length
+ let period=0, step=0, idle=0
+ const modulo=(x,n)=>((x%n)+n)%n
+ function wrapSoon(){
+  if(!period)return
+  const left=soonTrack.scrollLeft
+  const start=2*period
+  if(left<start-1||left>=start+period-1){
+   const phase=modulo(left-start+1,period)-1
+   const dest=start+phase
+   if(Math.abs(left-dest)>1)soonTrack.scrollTo({left:dest,behavior:'instant'})
+  }
+ }
+ function sizeSoon(){
+  const first=soonTrack.children[0].getBoundingClientRect().left
+  const newStep=soonTrack.children[1].getBoundingClientRect().left-first
+  const newPeriod=soonTrack.children[count].getBoundingClientRect().left-first
+  if(newStep<=0||newPeriod<=0||Math.abs(newStep-step)<.1)return
+  const ix=step?Math.round(modulo(soonTrack.scrollLeft-2*period+1,period)/step)%count:0
+  step=newStep;period=newPeriod
+  soonTrack.scrollTo({left:2*period+ix*step,behavior:'instant'})
+ }
+ soonTrack.addEventListener('scroll',()=>{
+  clearTimeout(idle)
+  idle=setTimeout(wrapSoon,140)
+ },{passive:true})
+ soonTrack.addEventListener('scrollend',wrapSoon)
+ soonTrack.addEventListener('mousedown',e=>{
+  if(e.target.closest('[data-loop-copy]'))e.preventDefault()
+ })
+ soonTrack.addEventListener('keydown',e=>{
+  if(!step||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  if(e.target===soonTrack){
+   soonTrack.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step,behavior:'instant'})
+  }else{
+   const cards=Array.from(soonTrack.querySelectorAll('.soon-card:not([data-loop-copy])'))
+   const i=cards.indexOf(e.target)
+   if(i>=0)cards[modulo(i+(e.key==='ArrowRight'?1:-1),count)].focus()
+  }
+ })
+ sizeSoon()
+ if(typeof ResizeObserver==='function')new ResizeObserver(sizeSoon).observe(soonTrack)
+ else window.addEventListener('resize',sizeSoon)
 }
 const arrivalTrack=$('#arrival-track')
 const arrivalPrevious=$('[data-arrival-step="-1"]')
