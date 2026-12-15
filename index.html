@@ -22,69 +22,7 @@ main #soon h2::after{
  clip-path:inset(55.3% 7.4% 19.5%);
  transform:scale(.88);transform-origin:50% 67.8%;
 }
-main #soon .soon-copy .brand{display:none}
-/* Lay out dates, product names and status tags as live, editable text. */
 main #soon .soon-sample-note{display:none}
-main #soon .dates:has(.is-reference-fixture){gap:2cqw}
-main #soon .dates button.soon-card.is-reference-fixture{
- display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);
- align-items:center;gap:2.55cqw;
- min-height:0;aspect-ratio:auto;padding:2.1cqw;
- border:1px solid #e7c7ca;border-radius:3.7cqw;
- box-shadow:0 .4cqw 1.1cqw #91627415;background:#fffdfa9c;
-}
-main #soon .dates button.soon-card.is-reference-fixture>.photo{
- position:relative;inset:auto;display:block;opacity:1;
- width:100%;height:auto;min-height:0;aspect-ratio:1/1;
- background:var(--schedule-photo,#e6dff4)!important;
-}
-main #soon .dates button.soon-card[data-item="8"]{--schedule-photo:#d9e9fa}
-main #soon .dates button.soon-card[data-item="9"]{--schedule-photo:#f7dfed}
-main #soon .dates button.soon-card.is-reference-fixture>.soon-copy{
- position:static;inset:auto;opacity:1;pointer-events:auto;
- display:flex;align-self:center;gap:0;line-height:1.15;
-}
-main #soon .soon-date{
- display:flex;align-items:baseline;gap:.7cqw;margin:0 0 1.15cqw;
- font-variant-numeric:lining-nums tabular-nums;
-}
-main #soon .soon-date b{
- font:700 clamp(18px,5.65cqw,50px)/1 Georgia,"Times New Roman",serif;
-}
-main #soon .soon-date>span{
- font:700 clamp(9px,3.05cqw,26px)/1.15 RefMincho,"Yu Mincho",serif;
-}
-main #soon .soon-date>span>span{margin-left:.34cqw}
-main #soon .soon-name{
- font:700 clamp(11px,3.48cqw,30px)/1.16 RefMincho,"Yu Mincho",serif;
- letter-spacing:.01em;
-}
-main #soon .soon-pill{
- margin:1cqw 0 1.25cqw;padding:.62cqw 2.45cqw;
- font:700 clamp(9px,2.65cqw,23px)/1.2 RefMincho,"Yu Mincho",serif;
-}
-main #soon .soon-detail{
- min-height:5.9cqw;margin:0;gap:.9cqw;
- padding:.7cqw 1.2cqw;
- font:700 clamp(9px,2.55cqw,23px)/1.15 RefMincho,"Yu Mincho",serif;
-}
-main #soon .soon-detail svg{width:3.75cqw;height:3.75cqw;flex:none}
-main #soon .is-reference-fixture .soon-detail>span{font-size:0}
-main #soon .is-reference-fixture .soon-detail>span::after{
- content:"↗  ｜  ad";
- font:700 clamp(8px,2.18cqw,19px)/1 Georgia,serif;
- color:#aa5c71;
-}
-/* Preserve the date and weekday letterforms from the approved artwork. */
-main #soon .dates button.soon-card.is-reference-fixture>.soon-copy .soon-date{
- opacity:0;
-}
-main #soon .dates button.soon-card.is-reference-fixture::before{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:var(--reference-card) center/100% 100% no-repeat;
- clip-path:inset(5.1% 8.5% 79.7% 43.7%);
- transform:translate(-1.05%,4.5%);
-}
 /* Give the genre heading and the nine cards breathing room. */
 main #category{
  padding-block:clamp(7px,1.65cqw,15px) clamp(18px,4.9cqw,43px);
@@ -176,15 +114,15 @@ main #soon .soon-carousel #soon-track{
 }
 main #soon .soon-loop::-webkit-scrollbar{display:none}
 main #soon .soon-loop:focus-visible,main #soon .soon-next:focus-visible{outline:2px solid #a74a66;outline-offset:2px}
-main #soon .soon-carousel .dates .soon-card{
+main #soon .soon-carousel .dates button.soon-card{
  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
  gap:2.28cqw;min-width:0;min-height:0;aspect-ratio:auto;width:100%;
  margin:0;padding:2.64cqw 2.83cqw 2.39cqw;scroll-snap-align:start;transform:none;
  background:#fffdfd;border:1px solid #ecc6d7;border-radius:3.85cqw;
  box-shadow:none;text-align:center;
 }
-main #soon .soon-carousel .dates .soon-card::before{display:none}
-main #soon .soon-carousel .dates .soon-card>.photo{
+main #soon .soon-carousel .dates button.soon-card::before{display:none}
+main #soon .soon-carousel .dates button.soon-card>.photo{
  position:relative;inset:auto;display:block;opacity:1;min-height:0;
  width:100%;height:auto;aspect-ratio:1.046;border-radius:2.25cqw;flex:none;
 }
