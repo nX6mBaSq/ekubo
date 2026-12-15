@@ -40,3 +40,8 @@
 .search.localized input{background:#fff;color:#a5182e}
 .search.localized input::placeholder{color:#a5182e;opacity:1}
 .search.localized input:placeholder-shown{font-size:3.35cqw}
+
+.footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.4cqw;width:92%;margin:3.4cqw auto 0}
+.footer-nav .top{width:100%;margin:0}
+.footer-nav .prev{display:flex;align-items:center;justify-content:center;gap:1.1cqw;min-width:0;white-space:nowrap;color:#fff8ee;font-size:clamp(10px,3.4cqw,29px);line-height:1;font-weight:700;border:1px solid #ae5759;background:linear-gradient(#df9a9d,#d48688 21%,#ce7679 63%,#c7686c 92%,#aa464a);box-shadow:0 0 0 1px #f1b9b8 inset,0 2px 2px #8b364629;text-shadow:0 1px 1px #8a313d70}
+.footer-nav .prev span{font-family:system-ui,sans-serif;font-weight:400;font-size:1.17em}

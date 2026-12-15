@@ -28,6 +28,8 @@ if(!contactRoute&&setting?.[2]!=="lip"){
 document.title=heading.textContent+(preview?"（確認用）":"")+"｜えくぼの可愛いもの図鑑";
 const catalogBack=(type==="brands"?"cosme-brands.html":"cosme.html")+"?v=20261215-cosme-autopreview";
 document.querySelector("#back").href=preview&&params.get("source")!=="catalog"?"cosme-preview-index.html?v=20261215-cosme-full-preview#"+(type==="brands"?"brands":"genres"):catalogBack;
+const footerBack=document.querySelector("#footer-back");
+if(footerBack)footerBack.href=document.querySelector("#back").href;
 const rail=document.querySelector("#track"),order=document.querySelector("#order"),empty=document.querySelector("#empty"),status=document.querySelector("#result-status");
 const favoriteKey="ekubo.favorites.v1";
 function readFavorites(){try{const data=JSON.parse(localStorage.getItem(favoriteKey));return new Set(Array.isArray(data)?data.map(String):[])}catch{return new Set()}}
@@ -86,7 +88,7 @@ const inScope=p=>{
 if(!preview&&!contactRoute&&setting&&Array.isArray(config.products)&&![...seen.values()].some(inScope)){
  const param=type==="brands"?"brand":"genre";
  // The catalog stays real-only. A noindex layout preview is used until this list has real products.
- location.replace("cosme-scroll-preview.html?"+param+"="+encodeURIComponent(setting[2])+"&source=catalog&v=20261215-cosme-autopreview");
+ location.replace("cosme-scroll-preview.html?"+param+"="+encodeURIComponent(setting[2])+"&source=catalog&v=20261215-cosme-footer-nav");
  return;
 }
 const counts=new Map();
