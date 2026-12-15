@@ -169,8 +169,8 @@ document.addEventListener('click',e=>{
   $('.picks').innerHTML=picks(+tab)
  }
  if(cat==='0'){location.assign('characters.html');return}
- if(cat==='1'){location.assign('cosme.html');return}
- if(cat==='2'){location.assign('apparel.html');return}
+ if(cat==='1'){location.assign('cosme.html?v=20261215-footer');return}
+ if(cat==='2'){location.assign('apparel.html?v=20261215-footer');return}
  if(cat)openPanel(categories[cat],grid(items.filter(p=>p.category===+cat)))
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
