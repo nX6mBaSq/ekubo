@@ -48,12 +48,24 @@ h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.
 <button class="spot" style="left:50.390625%;top:74.67447916666667%;width:45.3125%;height:4.296875%" type="button" data-choice="19"><span class="sr">あひるのペックル</span></button>
 <button class="spot" style="left:4.296875%;top:79.55729166666667%;width:45.3125%;height:5.078125%" type="button" data-choice="20"><span class="sr">チャーミーキティ</span></button>
 <button class="spot" style="left:50.390625%;top:79.55729166666667%;width:45.3125%;height:5.078125%" type="button" data-choice="21"><span class="sr">その他のキャラクター</span></button></nav><nav aria-label="戻る"><a class="spot" style="left:6.119791666666667%;top:89.6484375%;width:42.708333333333336%;height:3.7109375%" href="characters.html?v=20261215-character-paper"><span class="sr">グループ一覧に戻る</span></a><a class="spot" style="left:51.302083333333336%;top:89.6484375%;width:42.578125%;height:3.7109375%" href="./?v=20261215-sanrio#top"><span class="sr">トップに戻る</span></a></nav></main><dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
-<script src="data.js"></script><script>const rows=[["ハローキティ","ハローキティ|キティ|hello kitty"],["マイメロディ","マイメロディ|マイメロ|my melody"],["クロミ","クロミ|kuromi"],["シナモロール","シナモロール|シナモン|cinnamoroll"],["ポムポムプリン","ポムポムプリン|プリン|pompompurin"],["ウサハナ","ウサハナ|usahana"],["リトルツインスターズ","リトルツインスターズ|キキララ|little twin stars"],["シュガーバニーズ","シュガーバニーズ|しろうさ|くろうさ|はなうさ|ももうさ|ストロベリーうさ|ブルーベリーうさ|ぶちうさ|ミントうさ"],["ニャニィニュニェニョン","ニャニィニュニェニョン"],["サンリオキャラクターズ","サンリオキャラクターズ"],["はなうさ","はなうさ"],["しろうさ","しろうさ"],["くろうさ","くろうさ"],["ももうさ","ももうさ"],["ストロベリーうさ","ストロベリーうさ"],["ブルーベリーうさ","ブルーベリーうさ"],["ぶちうさ","ぶちうさ"],["ミントうさ","ミントうさ"],["ポチャッコ","ポチャッコ|pochacco"],["あひるのペックル","あひるのペックル|ペックル"],["チャーミーキティ","チャーミーキティ|charmmy kitty"],["その他のキャラクター",""]], labels=["すべて","ガチャガチャ","SALEのみ"];
+<script src="data.js"></script><script src="character-registry.js"></script><script>const rows=window.ekuboCharacterRegistry.characters.sanrio, labels=["すべて","ガチャガチャ","SALEのみ"];
 const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 const itemKey=p=>[p.name,p.brand,p.kind,...(Array.isArray(p.characters)?p.characters:[])].filter(Boolean).join(" ");
 const matches=(text,words)=>words.split("|").some(w=>normalize(text).includes(normalize(w)));
 const sanrioNames=rows.slice(0,-1).map(x=>x[1]).join("|");
 const catalogue=(typeof items==="undefined"?[]:items).filter(p=>p.sample!==true&&(p.url||p.affiliateUrl)&&(p.group==="sanrio"||matches(itemKey(p),"サンリオ|sanrio|"+sanrioNames)));
+const extra=rows.map(([name],index)=>({name,index})).filter(({index})=>index>=22);
+if(extra.length){
+ const extraNav=document.createElement("nav");
+ extraNav.setAttribute("aria-label","追加のキャラクター");
+ extraNav.style.cssText="width:min(100%,864px);margin:0 auto;padding:8px 16px 20px;display:flex;gap:8px;flex-wrap:wrap";
+ for(const {name,index} of extra){
+  const b=document.createElement("button");b.type="button";b.dataset.choice=index;b.textContent=name;
+  b.style.cssText="background:#fff9f3;color:#8b2438;border:1px solid #b57a8d;border-radius:16px;padding:10px 16px";
+  extraNav.append(b);
+ }
+ document.querySelector(".directory").after(extraNav);
+}
 let mode=0;
 const restrict=p=>mode===0||(mode===1?(p.gacha===true||/ガチャ|ガシャ|カプセル/.test(itemKey(p))):(p.sale===true||/SALE|セール|割引/i.test(p.status||"")));
 const d=document.querySelector("#results"), list=document.querySelector("#result-list");
@@ -66,7 +78,9 @@ function show(title,itemsToShow,choices=[]){
 }
 document.addEventListener("click",e=>{
  const f=e.target.closest("[data-filter]");if(f){mode=Number(f.dataset.filter);document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));show(labels[mode],catalogue.filter(restrict));return;}
- const b=e.target.closest("[data-choice]");if(!b)return;const [name,words]=rows[Number(b.dataset.choice)];
- show(mode?name+"｜"+labels[mode]:name,catalogue.filter(p=>restrict(p)&&(words?matches(itemKey(p),words):!matches(itemKey(p),sanrioNames))));
+ const b=e.target.closest("[data-choice]");if(!b)return;const row=rows[Number(b.dataset.choice)];if(!row)return;
+ const params=new URLSearchParams({group:"sanrio",character:row[0],v:"20261216-character-products"});
+ if(mode===1)params.set("q","ガチャ");if(mode===2)params.set("sale","1");
+ location.assign("character-products.html?"+params);
 });
 document.querySelector(".search").addEventListener("submit",e=>{e.preventDefault();const q=document.querySelector("#query").value.trim(),n=normalize(q);if(!q){show(labels[mode],catalogue.filter(restrict));return;}show("「"+q+"」の検索結果",catalogue.filter(p=>restrict(p)&&normalize(itemKey(p)).includes(n)),rows.flatMap(([name,words],i)=>normalize(name+words).includes(n)?[i]:[]));});</script></body></html>
