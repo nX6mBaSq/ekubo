@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
+<link rel="stylesheet" href="character-products.css?v=20261216-mobile">
+<script defer src="character-registry.js"></script>
+<script>
+/* Isolated visual preview. None of these example records enter the real catalogue. */
+(() => {
+  const url = new URL(location.href);
+  url.searchParams.set("group", "sanrio");
+  url.searchParams.set("character", "ハローキティ");
+  if(url.href!==location.href) history.replaceState(null,"",url.href);
+  window.ekuboCharacterCatalog = {products: [{"id": "kitty-preview-1", "name": "フラグメントケース", "kind": "財布 小物", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-16T09:00:00+09:00", "popularity": 0, "relatedIds": ["kitty-preview-7", "kitty-preview-8"]}, {"id": "kitty-preview-2", "name": "ボディバッグ", "kind": "バッグ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-15T09:00:00+09:00", "popularity": 8, "relatedIds": []}, {"id": "kitty-preview-3", "name": "スパンコールポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": true, "addedAt": "2026-12-14T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-4", "name": "リボンチャーム", "kind": "アクセサリー", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-13T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-5", "name": "巾着ポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-12T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-6", "name": "コンパクトミラー", "kind": "ミラー 小物", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-11T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-7", "name": "マグカップ", "kind": "食器", "characterGroup": "sanrio", "characters": ["その他のキャラクター"], "sale": false, "addedAt": "2026-12-10T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-8", "name": "ふわふわポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["その他のキャラクター"], "sale": false, "addedAt": "2026-12-09T09:00:00+09:00", "popularity": 0, "relatedIds": []}]};
+  const redirectPreviewLinks = () => {
+    if(!document.querySelector("#title")) return;
+    for(const link of document.querySelectorAll('a[href^="character-products.html?"]')){
+      const target = new URL(link.href);
+      link.href = location.pathname + target.search + target.hash;
+    }
+    if (!document.title.includes("表示見本")) document.title += "（表示見本）";
+  };
+  new MutationObserver(redirectPreviewLinks).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener("DOMContentLoaded",redirectPreviewLinks);
+})();
+</script>
+<script defer src="character-products.js?v=20261216-mobile"></script>
+</head>
+<body>
+<main class="catalog">
+  <header class="catalog-header">
+    <div class="lace" aria-hidden="true"></div>
+    <div class="plaque" id="plaque"><h1 id="title">キャラクターから探す</h1></div>
+    <nav class="navigation" aria-label="戻る">
+      <a id="back-link" href="characters.html">← キャラクター一覧</a>
+      <span aria-hidden="true" class="ribbon-divider"></span>
+      <a href="./#top">トップに戻る</a>
+    </nav>
+  </header>
+  <div id="catalogue-view" class="catalogue-view" hidden>
+    <div class="catalogue-pages">
+      <form class="product-search" role="search">
+        <label class="sr" for="product-query">商品を検索（例：バッグ、ポーチ）</label>
+        <div class="search-field"><input id="product-query" type="search" autocomplete="off" placeholder="商品を検索（例：バッグ、ポーチ）"></div>
+        <button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="m15 15 5 5"/></svg></button>
+      </form>
+      <div class="filters">
+        <button type="button" class="sale" id="sale-only" aria-pressed="false">SALEのみ</button>
+        <div class="sort" role="group" aria-label="並び替え">
+          <button type="button" aria-pressed="true" data-order="new">新着順</button>
+          <button type="button" aria-pressed="false" data-order="popular">人気順</button>
+        </div>
+      </div>
+      <p id="result-note" class="note" role="status" hidden></p>
+      <p id="sort-note" class="note" role="status" hidden></p>
+      <div id="product-grid" class="product-grid" aria-label="商品一覧"></div>
+      <div id="load-sentinel" aria-hidden="true" hidden></div>
+      <section class="related" id="related" aria-labelledby="related-title" hidden>
+        <h2 id="related-title" class="related-title"><span class="sr">関連商品</span></h2>
+        <div class="related-layout">
+          <div id="related-rail" class="related-rail" role="region" aria-label="関連商品を横にスクロール" tabindex="0"></div>
+          <button type="button" class="related-next" id="related-next" aria-label="次の関連商品">›</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="detail-view" class="detail" aria-labelledby="detail-name" hidden></section>
+  <noscript><p class="note">商品一覧を表示するには JavaScript を有効にしてください。</p></noscript>
+</main>
+</body>
+</html>
