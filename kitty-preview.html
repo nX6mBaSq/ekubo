@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
-<link rel="stylesheet" href="character-products.css?v=20261216-mobile">
+<link rel="stylesheet" href="character-products.css?v=20261216-clear-cards">
 <script defer src="character-registry.js"></script>
 <script>
 /* Isolated visual preview. None of these example records enter the real catalogue. */
@@ -15,6 +15,20 @@
   url.searchParams.set("character", "ハローキティ");
   if(url.href!==location.href) history.replaceState(null,"",url.href);
   window.ekuboCharacterCatalog = {products: [{"id": "kitty-preview-1", "name": "フラグメントケース", "kind": "財布 小物", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-16T09:00:00+09:00", "popularity": 0, "relatedIds": ["kitty-preview-7", "kitty-preview-8"]}, {"id": "kitty-preview-2", "name": "ボディバッグ", "kind": "バッグ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-15T09:00:00+09:00", "popularity": 8, "relatedIds": []}, {"id": "kitty-preview-3", "name": "スパンコールポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": true, "addedAt": "2026-12-14T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-4", "name": "リボンチャーム", "kind": "アクセサリー", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-13T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-5", "name": "巾着ポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-12T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-6", "name": "コンパクトミラー", "kind": "ミラー 小物", "characterGroup": "sanrio", "characters": ["ハローキティ"], "sale": false, "addedAt": "2026-12-11T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-7", "name": "マグカップ", "kind": "食器", "characterGroup": "sanrio", "characters": ["その他のキャラクター"], "sale": false, "addedAt": "2026-12-10T09:00:00+09:00", "popularity": 0, "relatedIds": []}, {"id": "kitty-preview-8", "name": "ふわふわポーチ", "kind": "ポーチ", "characterGroup": "sanrio", "characters": ["その他のキャラクター"], "sale": false, "addedAt": "2026-12-09T09:00:00+09:00", "popularity": 0, "relatedIds": []}]};
+  const more = [
+    ["マットな質感の持ち手付きハローキティアクセサリーケース","小物 ケース"],
+    ["ハローキティの刺しゅうが入った持ち運び用フラットポーチ","ポーチ"],
+    ["トートバッグ","バッグ"], ["ミニタオル","タオル"],
+    ["シールセット","文房具"], ["ヘアクリップ","アクセサリー"],
+    ["カードケース","財布 小物"], ["ふわふわの小物入れ","ポーチ"],
+    ["ミニクッション","インテリア"], ["リボン付きタオル","タオル"],
+    ["ランチバッグ","バッグ"], ["マスコットチャーム","アクセサリー"],
+  ];
+  window.ekuboCharacterCatalog.products.push(...more.map(([name,kind], i) => ({
+    id: "kitty-preview-" + (i+9), name, kind, characterGroup: "sanrio",
+    characters: [i < 8 ? "ハローキティ" : "その他のキャラクター"],
+    addedAt: new Date(Date.UTC(2026, 10, 30-i)).toISOString(),
+  })));
   const redirectPreviewLinks = () => {
     if(!document.querySelector("#title")) return;
     for(const link of document.querySelectorAll('a[href^="character-products.html?"]')){
@@ -27,7 +41,7 @@
   window.addEventListener("DOMContentLoaded",redirectPreviewLinks);
 })();
 </script>
-<script defer src="character-products.js?v=20261216-mobile"></script>
+<script defer src="character-products.js?v=20261216-clear-cards"></script>
 </head>
 <body>
 <main class="catalog">
@@ -59,7 +73,7 @@
       <div id="product-grid" class="product-grid" aria-label="商品一覧"></div>
       <div id="load-sentinel" aria-hidden="true" hidden></div>
       <section class="related" id="related" aria-labelledby="related-title" hidden>
-        <h2 id="related-title" class="related-title"><span class="sr">関連商品</span></h2>
+        <h2 id="related-title" class="related-title">関連商品</h2>
         <div class="related-layout">
           <div id="related-rail" class="related-rail" role="region" aria-label="関連商品を横にスクロール" tabindex="0"></div>
           <button type="button" class="related-next" id="related-next" aria-label="次の関連商品">›</button>

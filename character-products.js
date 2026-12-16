@@ -226,7 +226,7 @@
   let current=[],cursor=0,railPool=[],railCursor=0,saleOnly=params.get("sale")==="1",sort="new",relatedBuilt=false,loopStart=null;
   query.value=params.get("q")?.slice(0,150) || "";
   query.maxLength=150;
-  const mainBatch=8, relatedBatch=6;
+  const mainBatch=6, relatedBatch=6;
   function appendRelated() {
     if(railCursor>=railPool.length)return;
     const f=document.createDocumentFragment();
@@ -273,8 +273,8 @@
     if(entries.some(e=>e.isIntersecting)){
       io.unobserve(sentinel);appendBatch();if(!sentinel.hidden)io.observe(sentinel);
     }
-  },{rootMargin:"0px 0px 280px 0px"});
-  const nextIfClose = ()=>{if(!sentinel.hidden && sentinel.getBoundingClientRect().top < innerHeight+280)appendBatch();};
+  },{rootMargin:"0px 0px 80px 0px"});
+  const nextIfClose = ()=>{if(!sentinel.hidden && sentinel.getBoundingClientRect().top < innerHeight+80)appendBatch();};
   if(!io)window.addEventListener("scroll",nextIfClose,{passive:true});
   rail.addEventListener("scroll",()=>{
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-120)appendRelated();

@@ -13,8 +13,8 @@ a{color:inherit}
 .catalog{width:min(100%,512px);margin-inline:auto;min-height:100vh;container-type:inline-size;padding-block-end:25cqw}
 .lace{height:6.4453cqw;background:url(assets/character-list/lace.webp) center top/100% 100% no-repeat}
 .plaque{width:64.26cqw;height:20.51cqw;margin:-.59cqw auto 0;display:grid;place-items:center;padding:8.7cqw 7.2cqw 1.8cqw;background:url(assets/character-list/plaque.webp) center/100% 100% no-repeat;text-align:center}
-.plaque.kitty{background-image:url(assets/character-list/kitty-plaque.webp)}
-.plaque.kitty h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.plaque.kitty{padding:7.9cqw 7.2cqw 1.8cqw}
+.plaque.kitty h1{font-size:4.55cqw;white-space:nowrap;overflow-wrap:normal}
 .plaque h1{font-size:var(--title-size,4.88cqw);font-weight:700;line-height:1.10;overflow-wrap:anywhere;margin:0;min-width:0}
 .navigation{min-height:8.3cqw;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:1.6cqw;align-items:center;padding:0 4.15cqw;margin-top:-1.35cqw;font-size:clamp(9px,2.95cqw,15px);line-height:1.15}
 .navigation a{display:flex;align-items:center;min-height:8.2cqw;text-underline-offset:.19em;white-space:nowrap}
@@ -44,20 +44,20 @@ a{color:inherit}
 .note{font-size:clamp(13px,3.25cqw,16px);margin:3cqw 0;text-align:center;overflow-wrap:anywhere}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw 1.65cqw}
 .product-card{min-width:0;position:relative;border:1px solid var(--gold);border-radius:2.25cqw;background:#fffefa;overflow:hidden;isolation:isolate}
-.product-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url(assets/character-list/corner-tl.webp) left top/4.45cqw 4.6cqw no-repeat,url(assets/character-list/corner-tr.webp) right top/4.45cqw 4.6cqw no-repeat,url(assets/character-list/corner-bl.webp) left bottom/4.45cqw 4.5cqw no-repeat,url(assets/character-list/corner-br.webp) right bottom/4.45cqw 4.5cqw no-repeat}
 .product-card > a{display:flex;min-height:100%;flex-direction:column;text-decoration:none;color:inherit}
 .product-card > a:hover .product-name{text-decoration:underline;text-underline-offset:.15em}
 .product-card > a:focus-visible{outline-offset:-3px}
 .product-photo{width:100%;aspect-ratio:1;position:relative;display:block;min-width:0;background:white}
 .product-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.product-name{flex:1;display:flex;align-items:center;padding:0 3.45cqw 1.5cqw;min-height:5.75cqw;font-size:clamp(12px,3.55cqw,18px);line-height:1.25;overflow-wrap:anywhere}
+.product-name{flex:1;display:flex;align-items:center;padding:.65cqw 3.45cqw 1.15cqw;min-height:6.25cqw;min-width:0;font-size:clamp(12px,3.55cqw,18px);line-height:1.25;overflow-wrap:anywhere}
 .favorite{position:absolute;z-index:3;right:.8cqw;top:.9cqw;width:8.45cqw;height:8.45cqw;min-width:29px;min-height:29px;border:0;border-radius:50%;padding:0;background:#fff url(assets/character-list/heart.webp) center/100% 100% no-repeat;box-shadow:0 1px 3px #4225}
 .favorite[aria-pressed=true]{background-image:none}
 .favorite svg{display:none;position:absolute;inset:23%;width:54%;height:54%;fill:#b31937;stroke:#b31937}
 .favorite[aria-pressed=true] svg{display:block}
 #load-sentinel{height:1px}
 .related{margin-top:4.65cqw}
-.related-title{height:13.1cqw;margin:0 auto 2.4cqw;width:75cqw;background:url(assets/character-list/related-heading.webp) center/contain no-repeat}
+.related-title{position:relative;isolation:isolate;display:grid;place-items:center;height:13.1cqw;margin:0 auto 2.4cqw;width:75cqw;padding-top:6.6cqw;font-size:5.35cqw;line-height:1.05;text-align:center}
+.related-title::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/character-list/related-heading.webp) center/contain no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 52%,32% 52%,32% 100%,0 100%)}
 .related-layout{display:grid;grid-template-columns:minmax(0,1fr) 4cqw;gap:1cqw;align-items:center}
 .related-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 1.65cqw)/2);gap:1.65cqw;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .related-rail::-webkit-scrollbar{display:none}
