@@ -50,11 +50,13 @@ a{color:inherit}
 .product-photo{width:100%;aspect-ratio:1;position:relative;display:block;min-width:0;background:white}
 .product-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .product-name{flex:1;display:flex;align-items:center;padding:.65cqw 3.45cqw 1.15cqw;min-height:6.25cqw;min-width:0;font-size:clamp(12px,3.55cqw,18px);line-height:1.25;overflow-wrap:anywhere}
-.favorite{position:absolute;z-index:3;right:.8cqw;top:.9cqw;width:8.45cqw;height:8.45cqw;min-width:29px;min-height:29px;border:0;border-radius:50%;padding:0;background:#fff url(assets/character-list/heart.webp) center/100% 100% no-repeat;box-shadow:0 1px 3px #4225}
-.favorite[aria-pressed=true]{background-image:none}
-.favorite svg{display:none;position:absolute;inset:23%;width:54%;height:54%;fill:#b31937;stroke:#b31937}
-.favorite[aria-pressed=true] svg{display:block}
+.favorite{position:absolute;z-index:3;right:.8cqw;top:.9cqw;width:8.45cqw;height:8.45cqw;min-width:29px;min-height:29px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:#fff;color:#b31937;box-shadow:0 1px 3px #4225}
+.favorite svg{display:block;width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linejoin:round;stroke-linecap:round}
+.favorite[aria-pressed=true] svg{fill:currentColor}
 #load-sentinel{height:1px}
+/* Even when the first three rows fit entirely on a tall screen, allow a
+   first scroll gesture before requesting the next page. */
+.catalog:has(#load-sentinel:not([hidden])){min-height:calc(100svh + 2px)}
 .related{margin-top:4.65cqw}
 .related-title{position:relative;isolation:isolate;display:grid;place-items:center;height:13.1cqw;margin:0 auto 2.4cqw;width:75cqw;padding-top:6.6cqw;font-size:5.35cqw;line-height:1.05;text-align:center}
 .related-title::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/character-list/related-heading.webp) center/contain no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 52%,32% 52%,32% 100%,0 100%)}

@@ -268,14 +268,20 @@
     sentinel.hidden=cursor>=current.length;
     if(sentinel.hidden)drawRelated();
   }
-  let io;
+  let io, continued=false;
   if("IntersectionObserver" in window)io=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){
+    if(continued && entries.some(e=>e.isIntersecting)){
       io.unobserve(sentinel);appendBatch();if(!sentinel.hidden)io.observe(sentinel);
     }
-  },{rootMargin:"0px 0px 80px 0px"});
-  const nextIfClose = ()=>{if(!sentinel.hidden && sentinel.getBoundingClientRect().top < innerHeight+80)appendBatch();};
-  if(!io)window.addEventListener("scroll",nextIfClose,{passive:true});
+  },{rootMargin:"0px 0px 24px 0px"});
+  window.addEventListener("scroll",()=>{
+    if(sentinel.hidden || window.scrollY<=0)return;
+    if(!continued){
+      continued=true;
+      io?.observe(sentinel);
+    }
+    if(!io && sentinel.getBoundingClientRect().top < innerHeight+24)appendBatch();
+  },{passive:true});
   rail.addEventListener("scroll",()=>{
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-120)appendRelated();
     if(loopStart){
@@ -295,6 +301,7 @@
     io?.unobserve(sentinel);
     grid.replaceChildren();
     rail.replaceChildren();rail.scrollLeft=0;
+    continued=window.scrollY>0;
     current=[];cursor=0;railPool=[];railCursor=0;relatedBuilt=false;loopStart=null;related.hidden=true;
     saleButton.setAttribute("aria-pressed",String(saleOnly));
     sortButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===sort)));
@@ -309,7 +316,7 @@
     sortNote.textContent="人気データがまだないため、新着順で表示しています。";
     sentinel.hidden=!current.length;
     appendBatch();
-    if(!sentinel.hidden)io?.observe(sentinel);
+    if(continued&&!sentinel.hidden)io?.observe(sentinel);
   }
   const syncQuery=()=>{
     if(saleOnly)params.set("sale","1");else params.delete("sale");
