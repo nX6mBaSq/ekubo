@@ -55,6 +55,16 @@ dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762
 .genre-home-nav.directory-top-actions>a:hover,.genre-home-nav.directory-top-actions>button:hover{background:transparent}
 .genre-home-nav.directory-top-actions>a:hover::before,.genre-home-nav.directory-top-actions>button:hover::before{background:#fbeaf0}
 </style>
+
+<style id="directory-lace-sticky">
+/* Only the existing top shortcuts stay visible; the page content never moves. */
+.genre-home-nav.directory-top-actions{position:sticky;top:0;z-index:10}
+.genre-home-nav.directory-top-actions.is-pinned{background-color:var(--character-paper,#fef4e8)}
+.genre-home-nav.directory-top-actions.is-pinned::after{
+ content:"";position:absolute;inset:100% 0 auto;height:8cqw;pointer-events:none;
+ background:#fbf2e6 url("assets/character-directory-label-paper.webp?v=20261216") center top/100% 200cqw no-repeat
+}
+</style>
 </head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="search-paper-white" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.00000 0.01563 0.03125 0.04688 0.06250 0.07813 0.09375 0.10938 0.12500 0.14063 0.15625 0.17188 0.18750 0.20313 0.21875 0.23438 0.25000 0.26563 0.28125 0.29688 0.31250 0.32813 0.34375 0.35938 0.37500 0.39063 0.40625 0.42188 0.43750 0.45313 0.46875 0.48438 0.50000 0.51563 0.53125 0.54688 0.56250 0.57813 0.59375 0.60938 0.62500 0.64063 0.65625 0.67188 0.68750 0.70313 0.72862 0.75998 0.78942 0.81695 0.84256 0.86626 0.88804 0.90791 0.92586 0.94189 0.95601 0.96821 0.97850 0.98687 0.99333 0.99787 1.00000 1.00000 1.00000"/><feFuncG type="table" tableValues="0.00000 0.01563 0.03125 0.04688 0.06250 0.07813 0.09375 0.10938 0.12500 0.14063 0.15625 0.17188 0.18750 0.20313 0.21875 0.23438 0.25000 0.26563 0.28125 0.29688 0.31250 0.32813 0.34375 0.35938 0.37500 0.39063 0.40625 0.42188 0.43750 0.45313 0.46875 0.48438 0.50000 0.51563 0.53125 0.54688 0.56250 0.57813 0.59375 0.60938 0.62500 0.65694 0.69036 0.72211 0.75216 0.78054 0.80723 0.83225 0.85557 0.87722 0.89718 0.91546 0.93206 0.94698 0.96021 0.97176 0.98163 0.98982 0.99632 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000"/><feFuncB type="table" tableValues="0.00000 0.01563 0.03125 0.04688 0.06250 0.07813 0.09375 0.10938 0.12500 0.14063 0.15625 0.17188 0.18750 0.20313 0.21875 0.23438 0.25000 0.26563 0.28125 0.29688 0.31250 0.32813 0.34375 0.35938 0.37500 0.39063 0.40625 0.42188 0.43750 0.45313 0.46875 0.48438 0.50000 0.51563 0.53125 0.54688 0.56250 0.57813 0.59598 0.63255 0.66744 0.70065 0.73217 0.76201 0.79017 0.81665 0.84144 0.86455 0.88598 0.90573 0.92379 0.94017 0.95487 0.96788 0.97922 0.98887 0.99683 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000"/></feComponentTransfer></filter></defs></svg><div class="shell"><nav class="genre-home-nav directory-top-actions" aria-label="キャラクターのショートカット"><a href="./#top"><span aria-hidden="true">‹</span>トップに戻る</a><button type="button" data-group="sale" data-title="SALEのみ">SALEのみ</button><button type="button" data-group="gacha" data-title="ガチャガチャまとめ">ガチャガチャまとめ</button></nav>
 <main class="directory">
 <h1>キャラクターから探す</h1><p class="directory-intro">グループを選ぶと、キャラクター別に商品を探せます。</p>
@@ -116,4 +126,14 @@ document.querySelector('.search').addEventListener('submit',e=>{e.preventDefault
  const found=new Set(catalogue.filter(p=>normalize(itemKey(p)).includes(n)));for(const g of matched) for(const p of fromGroup(g.id))found.add(p);
  openResults('「'+q+'」の検索結果',[...found],matched);
 });
-</script></body></html>
+</script>
+<script>
+{
+  const shortcuts = document.querySelector('.directory-top-actions');
+  const updatePinned = () => shortcuts.classList.toggle('is-pinned', window.scrollY > 0);
+  addEventListener('scroll', updatePinned, {passive:true});
+  addEventListener('pageshow', updatePinned);
+  updatePinned();
+}
+</script>
+</body></html>
