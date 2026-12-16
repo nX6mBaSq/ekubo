@@ -1,0 +1,25 @@
+/* Top shortcut for the nine genre landing pages. The original footer stays intact. */
+.genre-home-nav {
+  box-sizing: border-box;
+  width: min(100%, 864px);
+  margin-inline: auto;
+  padding: 8px 12px 4px;
+}
+.genre-home-nav > a {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 44px;
+  align-items: center;
+  gap: .38em;
+  padding: 5px 13px;
+  border: 1px solid #b98291;
+  border-radius: 999px;
+  background-color: #fff8f3;
+  color: #713743;
+  font-size: .875rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.genre-home-nav > a:hover { background-color: #fbeaf0; }
+.genre-home-nav > a:focus-visible { outline: 2px solid #713743; outline-offset: 2px; }
+.genre-home-nav > a > span { font-size: 1.35em; line-height: 1; }
