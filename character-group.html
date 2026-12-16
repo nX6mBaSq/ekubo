@@ -35,7 +35,7 @@ dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762
 <footer class="piece"><a class="groups" href="characters.html?v=20261215-character-paper"><span class="sr">グループ一覧に戻る</span></a><a class="home" href="./?v=20261215-character-paper#top"><span class="sr">トップに戻る</span></a></footer>
 </main><dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
 <script src="data.js"></script><script src="character-registry.js"></script><script>
-const map=Object.fromEntries(Object.entries(window.ekuboCharacterRegistry.characters).map(([id,rows])=>[id,rows.map(row=>row[1])]));
+const map=Object.fromEntries(Object.entries(window.ekuboCharacterRegistry.characters).map(([id,rows])=>[id,rows.map(([name,aliases])=>aliases || name)]));
 const groups=window.ekuboCharacterRegistry.groups;
 const id=new URLSearchParams(location.search).get('group');
 const selected=groups.find(g=>g[0]===id&&g[0]!=="sanrio")||groups.find(g=>g[0]==="other");
@@ -44,7 +44,7 @@ document.querySelector("h1").textContent=title;
 document.querySelector("h1").style.setProperty("--title-size",Math.min(5.25,43/title.length)+"cqw");
 document.querySelector("h1").classList.toggle("long",title.length>9);
 document.title=title+"｜えくぼの可愛いもの図鑑";
-const rows=names.map(n=>{const box=n.split("|");return [box[0],n]});
+const rows=window.ekuboCharacterRegistry.characters[selected[0]].map(([name,aliases])=>[name,aliases||name]);
 if(selected[0]==="other")rows.push(["その他",""]);
 rows.push(["その他のキャラクター",""]);
 const grid=document.querySelector(".grid");
@@ -86,7 +86,7 @@ document.addEventListener("click",e=>{
  if(f){mode=Number(f.dataset.filter);document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));show(labels[mode],catalogue.filter(restrict));return}
  const b=e.target.closest("[data-choice]");if(!b)return;
  const row=rows[Number(b.dataset.choice)];if(!row)return;
- const params=new URLSearchParams({group:selected[0],character:row[0],v:"20261216-character-products"});
+ const params=new URLSearchParams({group:selected[0],character:row[0],v:"20261216-character-mobile"});
  if(mode===1)params.set("q","ガチャ");if(mode===2)params.set("sale","1");
  location.assign("character-products.html?"+params);
 });

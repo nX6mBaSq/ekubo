@@ -10,7 +10,7 @@
   const groups = new Map(registry.groups.map(g => [g[0],g]));
   const group = groups.has(params.get("group")) ? params.get("group") : "other";
   const choices = Object.fromEntries(Object.entries(registry.characters).map(([slug,rows]) => [
-    slug, rows.filter(([name,aliases])=>name!==special && name!=="その他" && aliases).map(([name,aliases])=>({name,terms:aliases.split("|").map(normalize).filter(Boolean)}))
+    slug, rows.filter(([name])=>name!==special && name!=="その他").map(([name,aliases])=>({name,terms:[...new Set([name,...(aliases || "").split("|")].map(normalize).filter(Boolean))]}))
   ]));
   const known = choices[group] ?? [];
   const requested = params.get("character");
@@ -18,9 +18,10 @@
   const missingCharacter = Boolean(requested && requested!==special && requested!=="その他" && !selected);
   const label = selected?.name || (requested===special ? special : group==="other" ? "その他" : special);
   const showAggregate = group==="other" && requested!==special && !selected;
+  const backLabel = group==="other" ? "その他" : groups.get(group)?.[1] || "キャラクター";
   const back = group==="sanrio" ? "sanrio.html?v=20261215-character-paper" : "character-group.html?"+new URLSearchParams({group,v:"20261215-character-paper"});
   const pageURL = (id = "") => {
-    const query = new URLSearchParams({group,character:label,v:"20261216-character-products"});
+    const query = new URLSearchParams({group,character:label,v:"20261216-character-mobile"});
     if(id) query.set("product",id);
     if(params.get("sale")==="1") query.set("sale","1");
     if(params.get("q")) query.set("q",params.get("q"));
@@ -74,7 +75,10 @@
     hits.sort((a,b)=>b.length-a.length || a.start-b.start);
     const kept=[];
     for(const hit of hits) {
-      if(!kept.some(other=>hit.start<other.end && other.start<hit.end))kept.push(hit);
+      // Equal spans can intentionally identify both a family and an individual,
+      // e.g. しろうさ belongs to both しろうさ and シュガーバニーズ.
+      if(!kept.some(other=>hit.start<other.end && other.start<hit.end &&
+        !(hit.start===other.start && hit.end===other.end && hit.name!==other.name)))kept.push(hit);
     }
     return kept;
   }
@@ -116,7 +120,7 @@
     const media=imageUrl(raw.image || raw.imageUrl || raw.images?.[0]);
     const possible=[raw.rakutenAffiliateUrl,raw.rakutenUrl,raw.rakuten,raw.affiliateUrl,raw.amazonAffiliateUrl,raw.amazonUrl,raw.amazon,raw.url].map(safeHttp).filter(Boolean);
     // data.js includes placeholder cards; only show the real registered records.
-    if(!fromCatalogue && !possible.length && !raw.characterGroup && !raw.group && !strings(raw.characters).length)return null;
+    if(!fromCatalogue && !possible.length && !raw.characterGroup && !raw.group && !strings(raw.characters).length && !strings(raw.character).length)return null;
     const classification=classify(raw,name);
     if(!classification)return null;
     const tags=[...strings(raw.tags),...strings(raw.genres),...strings(raw.genre),...strings(raw.kind),...strings(raw.categoryLabel)];
@@ -154,7 +158,7 @@
   $("plaque").classList.toggle("kitty",group==="sanrio"&&label==="ハローキティ");
   $("plaque").style.setProperty("--title-size",Math.min(4.88,48/[...fullTitle].length)+"cqw");
   $("back-link").href=back;
-  $("back-link").textContent="← "+(groups.get(group)?.[1] || "キャラクター")+"一覧";
+  $("back-link").textContent="← "+backLabel+"一覧";
   const query=$("product-query"),grid=$("product-grid"),sentinel=$("load-sentinel"),related=$("related"),rail=$("related-rail"),saleButton=$("sale-only"),sortButtons=[...document.querySelectorAll("[data-order]")];
   const newest=(a,b)=>b.added-a.added || a.index-b.index;
   const score=p=>p.popularity+(Number(clicks[p.id])||0);
@@ -219,7 +223,7 @@
   }
   if(params.has("product")){detail();return;}
   $("catalogue-view").hidden=false;
-  let current=[],cursor=0,railPool=[],railCursor=0,saleOnly=params.get("sale")==="1",sort="new",relatedBuilt=false;
+  let current=[],cursor=0,railPool=[],railCursor=0,saleOnly=params.get("sale")==="1",sort="new",relatedBuilt=false,loopStart=null;
   query.value=params.get("q")?.slice(0,150) || "";
   query.maxLength=150;
   const mainBatch=8, relatedBatch=6;
@@ -229,6 +233,16 @@
     for(const p of railPool.slice(railCursor,railCursor+relatedBatch))f.append(card(p));
     railCursor=Math.min(railPool.length,railCursor+relatedBatch);
     rail.append(f);
+    if(railCursor===railPool.length && railPool.length>2){
+      // Two visual clones let touch/swipe cross the end and reset to the same view.
+      const repeats=railPool.slice(0,2).map(p=>{
+        const el=card(p);el.classList.add("related-repeat");
+        el.setAttribute("aria-hidden","true");el.setAttribute("inert","");
+        el.querySelectorAll("a,button").forEach(c=>c.tabIndex=-1);
+        return el;
+      });
+      rail.append(...repeats);loopStart=repeats[0];
+    }
   }
   function drawRelated() {
     if(relatedBuilt)return;
@@ -264,18 +278,24 @@
   if(!io)window.addEventListener("scroll",nextIfClose,{passive:true});
   rail.addEventListener("scroll",()=>{
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-120)appendRelated();
+    if(loopStart){
+      const first=rail.firstElementChild;
+      const cycle=loopStart.getBoundingClientRect().left-first.getBoundingClientRect().left;
+      if(cycle>0 && rail.scrollLeft>=cycle-1)rail.scrollLeft=Math.max(0,rail.scrollLeft-cycle);
+    }
   },{passive:true});
   $("related-next").addEventListener("click",()=>{
-    const canAppend=railCursor<railPool.length;appendRelated();
+    appendRelated();
     const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(!canAppend && rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4)rail.scrollTo({left:0,behavior:reduced?"auto":"smooth"});
+    if(!loopStart && rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4)rail.scrollTo({left:0,behavior:reduced?"auto":"smooth"});
     else rail.scrollBy({left:rail.clientWidth,behavior:reduced?"auto":"smooth"});
+
   });
   function render() {
     io?.unobserve(sentinel);
     grid.replaceChildren();
     rail.replaceChildren();rail.scrollLeft=0;
-    current=[];cursor=0;railPool=[];railCursor=0;relatedBuilt=false;related.hidden=true;
+    current=[];cursor=0;railPool=[];railCursor=0;relatedBuilt=false;loopStart=null;related.hidden=true;
     saleButton.setAttribute("aria-pressed",String(saleOnly));
     sortButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===sort)));
     const terms=query.value.trim().normalize("NFKC").split(/\s+/).filter(Boolean).map(normalize);

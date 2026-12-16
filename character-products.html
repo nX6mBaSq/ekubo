@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
-<link rel="stylesheet" href="character-products.css">
+<link rel="stylesheet" href="character-products.css?v=20261216-mobile">
 <script defer src="data.js"></script>
 <script defer src="genre-catalog.js"></script>
 <script defer src="character-registry.js"></script>
 <script defer src="character-catalog.js"></script>
-<script defer src="character-products.js"></script>
+<script defer src="character-products.js?v=20261216-mobile"></script>
 </head>
 <body>
 <main class="catalog">
@@ -27,7 +27,7 @@
     <div class="catalogue-pages">
       <form class="product-search" role="search">
         <label class="sr" for="product-query">商品を検索（例：バッグ、ポーチ）</label>
-        <input id="product-query" type="search" autocomplete="off" placeholder="商品を検索（例：バッグ、ポーチ）">
+        <div class="search-field"><input id="product-query" type="search" autocomplete="off" placeholder="商品を検索（例：バッグ、ポーチ）"></div>
         <button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="m15 15 5 5"/></svg></button>
       </form>
       <div class="filters">

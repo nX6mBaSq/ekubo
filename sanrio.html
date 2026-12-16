@@ -52,7 +52,7 @@ h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.
 const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 const itemKey=p=>[p.name,p.brand,p.kind,...(Array.isArray(p.characters)?p.characters:[])].filter(Boolean).join(" ");
 const matches=(text,words)=>words.split("|").some(w=>normalize(text).includes(normalize(w)));
-const sanrioNames=rows.slice(0,-1).map(x=>x[1]).join("|");
+const sanrioNames=rows.filter(([name])=>name!=="その他のキャラクター").map(([name,aliases])=>aliases||name).join("|");
 const catalogue=(typeof items==="undefined"?[]:items).filter(p=>p.sample!==true&&(p.url||p.affiliateUrl)&&(p.group==="sanrio"||matches(itemKey(p),"サンリオ|sanrio|"+sanrioNames)));
 const extra=rows.map(([name],index)=>({name,index})).filter(({index})=>index>=22);
 if(extra.length){
@@ -79,7 +79,7 @@ function show(title,itemsToShow,choices=[]){
 document.addEventListener("click",e=>{
  const f=e.target.closest("[data-filter]");if(f){mode=Number(f.dataset.filter);document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));show(labels[mode],catalogue.filter(restrict));return;}
  const b=e.target.closest("[data-choice]");if(!b)return;const row=rows[Number(b.dataset.choice)];if(!row)return;
- const params=new URLSearchParams({group:"sanrio",character:row[0],v:"20261216-character-products"});
+ const params=new URLSearchParams({group:"sanrio",character:row[0],v:"20261216-character-mobile"});
  if(mode===1)params.set("q","ガチャ");if(mode===2)params.set("sale","1");
  location.assign("character-products.html?"+params);
 });
