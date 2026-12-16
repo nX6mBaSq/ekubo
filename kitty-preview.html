@@ -49,18 +49,14 @@
   window.addEventListener("DOMContentLoaded",redirectPreviewLinks);
 })();
 </script>
-<script defer src="character-products.js?v=20261216-scroll-batches"></script>
-</head>
+<script defer src="character-products.js?v=20261216-back-nav"></script>
+<link rel="stylesheet" href="character-back-nav.css?v=20261216-back-nav"></head>
 <body>
 <main class="catalog">
   <header class="catalog-header">
     <div class="lace" aria-hidden="true"></div>
     <div class="plaque" id="plaque"><h1 id="title">キャラクターから探す</h1></div>
-    <nav class="navigation" aria-label="戻る">
-      <a id="back-link" href="characters.html">← キャラクター一覧</a>
-      <span aria-hidden="true" class="ribbon-divider"></span>
-      <a href="./#top">トップに戻る</a>
-    </nav>
+    <nav class="character-back-bar" aria-label="上部のナビゲーション"><a href="./#top">トップに戻る</a><a data-parent-back href="characters.html?v=20261215-character-paper">グループ一覧に戻る</a></nav>
   </header>
   <div id="catalogue-view" class="catalogue-view" hidden>
     <div class="catalogue-pages">
@@ -90,6 +86,7 @@
     </div>
   </div>
   <section id="detail-view" class="detail" aria-labelledby="detail-name" hidden></section>
+  <nav class="character-back-bar" aria-label="下部のナビゲーション"><a href="./#top">トップに戻る</a><a data-parent-back href="characters.html?v=20261215-character-paper">グループ一覧に戻る</a></nav>
   <noscript><p class="note">商品一覧を表示するには JavaScript を有効にしてください。</p></noscript>
 </main>
 </body>

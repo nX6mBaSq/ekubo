@@ -18,7 +18,6 @@
   const missingCharacter = Boolean(requested && requested!==special && requested!=="その他" && !selected);
   const label = selected?.name || (requested===special ? special : group==="other" ? "その他" : special);
   const showAggregate = group==="other" && requested!==special && !selected;
-  const backLabel = group==="other" ? "その他" : groups.get(group)?.[1] || "キャラクター";
   const back = group==="sanrio" ? "sanrio.html?v=20261215-character-paper" : "character-group.html?"+new URLSearchParams({group,v:"20261215-character-paper"});
   const pageURL = (id = "") => {
     const query = new URLSearchParams({group,character:label,v:"20261216-character-mobile"});
@@ -157,8 +156,8 @@
   document.title=fullTitle+"｜えくぼの可愛いもの図鑑";
   $("plaque").classList.toggle("kitty",group==="sanrio"&&label==="ハローキティ");
   $("plaque").style.setProperty("--title-size",Math.min(4.88,48/[...fullTitle].length)+"cqw");
-  $("back-link").href=back;
-  $("back-link").textContent="← "+backLabel+"一覧";
+  const backLinks=[...document.querySelectorAll("[data-parent-back]")];
+  for(const link of backLinks)link.href=back;
   const query=$("product-query"),grid=$("product-grid"),sentinel=$("load-sentinel"),related=$("related"),rail=$("related-rail"),saleButton=$("sale-only"),sortButtons=[...document.querySelectorAll("[data-order]")];
   const newest=(a,b)=>b.added-a.added || a.index-b.index;
   const score=p=>p.popularity+(Number(clicks[p.id])||0);
@@ -200,8 +199,7 @@
   }
   function detail() {
     $("detail-view").hidden=false;
-    $("back-link").href=pageURL();
-    $("back-link").textContent="← 商品一覧";
+    for(const link of backLinks){link.href=pageURL();link.textContent="商品一覧に戻る";}
     const p=catalog.get(params.get("product"));
     if(!p) {
       const h=document.createElement("h2");h.id="detail-name";h.textContent="商品が見つかりません。";$("detail-view").append(h);return;
