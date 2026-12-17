@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const rail = document.getElementById("cd-rail");
+  if(!rail) return;
   const safeLink = (value, media=false) => {
     if(typeof value !== "string" || !value.trim()) return "";
     try {
@@ -18,7 +19,7 @@
     (String(p.category) === "0" || keys.has(p.characterGroup || p.group) ||
      regex.test([p.name,p.title,p.brand,p.character,p.characters,p.characterGroup,p.categoryLabel].flat().join(" "))));
   const seen = new Set();
-  const rows = [...primary,...secondary].flatMap((p,originalIndex) => {
+  const rows = (window.ekuboScopedGroupProducts || [...primary,...secondary]).flatMap((p,originalIndex) => {
     if(!p || p.id == null || !String(p.id).trim() || !(p.name || p.title) || p.sample===true || p.preview===true || p.published===false) return [];
     const src = safeLink(p.image || p.imageUrl || p.images?.[0],true);
     const href = [p.rakutenAffiliateUrl,p.affiliateUrl,p.amazonAffiliateUrl,p.productUrl,p.link,p.rakutenUrl,p.rakuten,p.amazonUrl,p.amazon,p.url].map(u=>safeLink(u)).find(Boolean);

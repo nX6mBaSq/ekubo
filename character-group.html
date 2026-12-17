@@ -1,96 +1,13 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
-<style>
-@font-face{font-family:RefMincho;src:url(assets/Mincho-JP-subset.otf);font-weight:700;font-display:swap}
-:root{color:#831724;background:#fcf7ed;font-family:RefMincho,"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}*{box-sizing:border-box}body{margin:0}button,input,a{font:inherit;color:inherit}button{cursor:pointer}main{width:min(100%,864px);margin-inline:auto;container-type:inline-size}.piece,.tile{background-image:url(sanrio-reference.jpg?v=20261215-sanrio);background-repeat:no-repeat}
-header{position:relative;aspect-ratio:768/374;background-size:100% 410.695%;background-position:left top}
-h1{position:absolute;left:26.5%;right:26.5%;top:39.8%;height:13%;margin:0;display:grid;place-items:center;text-align:center;line-height:1.13;font-size:min(var(--title-size,5.25cqw),44px);white-space:nowrap;color:#8c1528;letter-spacing:.025em;background:linear-gradient(90deg,#fdf6eb,#fef8ed 50%,#fdf6eb)}
-h1.long{letter-spacing:0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.search{position:absolute;display:flex;left:9.2%;right:8%;top:83%;height:12%;margin:0}
-.search input{flex:1;min-width:0;border:0;background:transparent;padding:0 1.6cqw;font-size:clamp(12px,3.35cqw,26px)}.search input:not(:placeholder-shown){background:#fff}.search button{width:12%;padding:0;border:0;background:transparent}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9cqw;margin:.75cqw 5.45cqw 2.8cqw}
-.filters button{height:7cqw;min-height:29px;padding:0 .2em;border:1px solid #d5a54b;border-radius:999px;background:linear-gradient(#fffcf1,#f9efdb);box-shadow:inset 0 0 0 1px #fff8e6;font-size:clamp(10px,3.6cqw,29px);white-space:nowrap;color:#861727}
-.filters button[aria-pressed=true]{color:#fff9ed;border-color:#a84949;background:linear-gradient(#e6a199,#bc5c58);box-shadow:inset 0 0 0 1px #ffd9be,0 .24cqw .35cqw #7f45395c}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05cqw .8cqw;padding:0 4.25cqw}
-.tile{position:relative;display:block;width:100%;aspect-ratio:348/71;min-height:33px;border:0;border-radius:2.15cqw;background-color:var(--paper);padding:0;overflow:hidden;background-size:220.69% var(--sprite-h);background-position:var(--sprite-x) var(--sprite-y);text-align:left}
-.tile span{position:absolute;inset:12% 5% 12% 25%;display:flex;align-items:center;background:var(--paper);padding-left:1.05cqw;color:#8a1425;font-size:clamp(11px,3.68cqw,29px);line-height:1.1;overflow-wrap:anywhere}
-.tile.small span{font-size:clamp(9px,3.12cqw,25px)}
-footer{position:relative;aspect-ratio:768/226;background-size:100% 679.646%;background-position:left bottom;margin-top:1.42cqw}
-footer a{display:block;position:absolute;top:29.5%;height:25.3%;width:42.65%;border-radius:999px}footer .groups{left:6.1%}footer .home{left:51.3%}
-:focus-visible{outline:2px solid #9d3c55;outline-offset:2px}
-dialog{border:1px solid #cf9ba8;box-shadow:0 14px 50px #6d334443;background:#fff8ee;color:#762437;border-radius:22px;padding:22px;width:min(92vw,570px);font:inherit}
-dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762437;background:#fff8ee;border-radius:50%;width:38px;height:38px;font:inherit;float:right}h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.4em}li+li{margin-top:.5em}.result-group{font:inherit;color:inherit;border:1px solid #d6a5ad;background:transparent;border-radius:10px;padding:.35em .75em}
-</style><link rel="stylesheet" href="character-paper.css?v=20261215-character-paper"><link rel="stylesheet" href="character-back-nav.css?v=20261216-back-nav"><link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217"><script src="ekubo-fixed-menu.js?v=20261217" defer></script><link rel="stylesheet" href="ekubo-middle.css?v=20261217a">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>キャラクターグループ｜えくぼの可愛いもの図鑑</title>
+<link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217">
+<script src="ekubo-fixed-menu.js?v=20261217" defer></script>
 <link rel="stylesheet" href="ekubo-typography.css?v=20261217-mincho">
-</head><body data-ek-middle="group" class="character-group-paper"><svg class="character-paper-filter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="character-paper-color" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  31.875 0 0 0 -30" result="redLight"/>
-<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 42.5 0 0 -39.8333333" result="greenFloor"/>
-<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -85 0 0 84.3333333" result="greenCeil"/>
-<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 25.5 0 -22.2" result="blueFloor"/>
-<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 -31.875 0 30.875" result="blueCeil"/>
-<feComposite in="redLight" in2="greenFloor" operator="in" result="paper1"/><feComposite in="paper1" in2="greenCeil" operator="in" result="paper2"/><feComposite in="paper2" in2="blueFloor" operator="in" result="paper3"/><feComposite in="paper3" in2="blueCeil" operator="in" result="paper4"/><feComposite in="paper4" in2="SourceAlpha" operator="in" result="paperMask"/>
-<feFlood flood-color="#fef4e8" result="sharedPaper"/><feComposite in="sharedPaper" in2="paperMask" operator="in" result="tintedPaper"/><feComposite in="tintedPaper" in2="SourceGraphic" operator="over"/>
-</filter></defs></svg><nav class="character-back-bar" aria-label="上部のナビゲーション"><a href="./#top">トップに戻る</a><a href="characters.html?v=20261215-character-paper">グループ一覧に戻る</a></nav><main>
-<header class="piece"><h1></h1><p class="sr">お気に入りのキャラクターを探せます。</p><form role="search" class="search"><label class="sr" for="query">キャラクターを検索</label><input type="search" id="query" placeholder=" " autocomplete="off"><button aria-label="検索"></button></form></header>
-<nav class="filters" aria-label="絞り込み"><button type="button" data-filter="0" aria-pressed="true">すべて</button><button type="button" data-filter="1" aria-pressed="false">ガチャガチャ</button><button type="button" data-filter="2" aria-pressed="false">SALEのみ</button></nav>
-<nav class="grid" aria-label="キャラクター一覧"></nav>
-<footer class="piece character-group-footer"><div class="character-back-cover"><nav class="character-back-bar" aria-label="下部のナビゲーション"><a href="./#top">トップに戻る</a><a href="characters.html?v=20261215-character-paper">グループ一覧に戻る</a></nav></div></footer>
-</main><dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
-<script src="data.js"></script><script src="character-registry.js"></script><script>
-const map=Object.fromEntries(Object.entries(window.ekuboCharacterRegistry.characters).map(([id,rows])=>[id,rows.map(([name,aliases])=>aliases || name)]));
-const groups=window.ekuboCharacterRegistry.groups;
-const id=new URLSearchParams(location.search).get('group');
-const selected=groups.find(g=>g[0]===id&&g[0]!=="sanrio")||groups.find(g=>g[0]==="other");
-const title=selected[1]+"から探す", names=map[selected[0]];
-document.querySelector("h1").textContent=title;
-document.querySelector("h1").style.setProperty("--title-size",Math.min(5.25,43/title.length)+"cqw");
-document.querySelector("h1").classList.toggle("long",title.length>9);
-document.title=title+"｜えくぼの可愛いもの図鑑";
-const rows=window.ekuboCharacterRegistry.characters[selected[0]].map(([name,aliases])=>[name,aliases||name]);
-if(selected[0]==="other")rows.push(["その他",""]);
-rows.push(["その他のキャラクター",""]);
-const grid=document.querySelector(".grid");
-for (const [i,[label]] of rows.entries()){
- const button=document.createElement("button"), span=document.createElement("span");
- const blue=(i>>1)%2===1,x=i%2?387:33,y=blue?534:456;
- button.type="button";button.className=label.length>9?"tile small":"tile";button.dataset.choice=i;
- button.style.setProperty("--paper",blue?"#e8f1f6":"#feeae9");
- button.style.setProperty("--sprite-h",(1536/(blue?72:73)*100)+"%");
- button.style.setProperty("--sprite-x",(x/420*100)+"%");
- button.style.setProperty("--sprite-y",(y/(1536-(blue?72:73))*100)+"%");
- span.textContent=label;button.append(span);grid.append(button);
-}
-const labels=["すべて","ガチャガチャ","SALEのみ"];
-const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
-const words=(s,r)=>r&&r.split("|").some(w=>normalize(s).includes(normalize(w)));
-const key=p=>[p.name,p.brand,p.kind,...(Array.isArray(p.characters)?p.characters:[])].filter(Boolean).join(" ");
-const mapLookups=Object.entries(map).filter(([g])=>g!=="other").map(([,a])=>a.join("|"));
-const groupRe=selected[3]?new RegExp(selected[3],"i"):null;
-const catalogue=(typeof items==="undefined"?[]:items).filter(p=>{
- if(p.sample===true||!(p.url||p.affiliateUrl))return false;
- const main=key(p);
- if(p.group===selected[0])return true;
- if(selected[0]==="other")return words(main,names.join("|"))||(Number(p.category)===0&&!groups.some(g=>g[3]&&new RegExp(g[3],"i").test(main))&&!mapLookups.some(r=>words(main,r)));
- return (!p.group&&groupRe?.test(main))||(!p.group&&(Number(p.category)===0)&&words(main,names.join("|")));
-});
-let mode=0;
-const restrict=p=>mode===0||(mode===1?(p.gacha===true||/ガチャ|ガシャ|カプセル/.test(key(p))):(p.sale===true||/SALE|セール|割引/i.test(p.status||"")));
-const d=document.querySelector("#results"),list=document.querySelector("#result-list");
-function show(t,products,choices=[]){
- document.querySelector("#result-title").textContent=t;list.replaceChildren();
- if(choices.length){const ul=document.createElement("ul");for(const i of choices){const li=document.createElement("li"), b=document.createElement("button");b.type="button";b.dataset.choice=i;b.className="result-group";b.textContent=rows[i][0];li.append(b);ul.append(li)}list.append(ul)}
- if(products.length){const ul=document.createElement("ul");for(const it of products){const li=document.createElement("li");li.textContent=it.name;try{const target=new URL(it.affiliateUrl||it.url,location.href);if(target.protocol==="https:"){const a=document.createElement("a");a.href=target.href;a.textContent=it.name;li.replaceChildren(a)}}catch{}ul.append(li)}list.append(ul)}
- else if(!choices.length){const p=document.createElement("p");p.textContent="現在掲載中の商品はありません。";list.append(p)}
- if(!d.open)d.showModal();
-}
-document.addEventListener("click",e=>{
- const f=e.target.closest("[data-filter]");
- if(f){mode=Number(f.dataset.filter);document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));show(labels[mode],catalogue.filter(restrict));return}
- const b=e.target.closest("[data-choice]");if(!b)return;
- const row=rows[Number(b.dataset.choice)];if(!row)return;
- const params=new URLSearchParams({group:selected[0],character:row[0],v:"20261216-character-mobile"});
- if(mode===1)params.set("q","ガチャ");if(mode===2)params.set("sale","1");
- location.assign("character-products.html?"+params);
-});
-document.querySelector(".search").addEventListener("submit",e=>{e.preventDefault();const q=document.querySelector("#query").value.trim(),n=normalize(q);if(!q){show(labels[mode],catalogue.filter(restrict));return}show("「"+q+"」の検索結果",catalogue.filter(p=>restrict(p)&&normalize(key(p)).includes(n)),rows.flatMap(([n1,w],i)=>normalize(n1+w).includes(n)?[i]:[]));});
-</script></body></html>
+<link rel="stylesheet" href="character-group-list.css?v=final-2141">
+</head><body class="character-group-final">
+<main></main>
+<dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
+<script src="data.js"></script><script src="character-registry.js"></script><script src="character-catalog.js"></script><script src="genre-catalog.js"></script>
+<script src="character-group-list.js?v=final-2141"></script><script src="character-directory.js?v=final-2141"></script>
+</body></html>
