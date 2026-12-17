@@ -134,7 +134,7 @@ function card(p){
  else if(p.amazon){actions.classList.add("dynamic");for(const k of ["rakuten","amazon"]){if(!p[k])continue;const a=link(p,k,"retailer");a.textContent=(k==="rakuten"?"楽天市場":"Amazon")+"で見る ↗ ad";actions.append(a);}}
  else if(preview){const label=document.createElement("span");label.className="sr";label.textContent="楽天市場で見る（確認用・リンクなし）";actions.append(label);}
  else actions.classList.add("unlinked");
- art.append(photo,favorite,info,actions);return art;
+ art.append(photo,favorite,info,actions);if(!actions.matches(".dynamic,.none,.unlinked")){const lettering=document.createElement("div");lettering.className="ek-art-type ek-type-shop-link";lettering.setAttribute("aria-hidden","true");lettering.innerHTML="<ek-paper class=\"ek-type-paper\" style=\"left:29.76190%;top:85.22727%;width:52.67857%;height:7.95455%;background:linear-gradient(#c35152,#c25354,#b35656,#bf5253,#c34b4f)\"></ek-paper><ek-label class=\"ek-type-label\" style=\"left:56.69643%;top:89.20455%;font-size:5.24777cqw;color:#ffeae1\">楽天市場で見る ↗ ad</ek-label>";art.append(lettering);}return art;
 }
 const newest=(a,b)=>b.added-a.added||a.index-b.index;
 function appendBatch(){

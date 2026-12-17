@@ -138,7 +138,7 @@ function card(p){
  else if(p.amazon){actions.classList.add("dynamic");for(const k of ["rakuten","amazon"]){if(!p[k])continue;const a=link(p,k,"buy");a.textContent=(k==="rakuten"?"楽天市場":"Amazon")+"で見る ↗ ad";actions.append(a);}}
  else if(isPreview){actions.append(sr("楽天市場で見る（確認用・リンクなし）"));}
  else actions.classList.add("none");
- art.append(photo,heart,label,actions);return art;
+ art.append(photo,heart,label,actions);if(!actions.matches(".dynamic,.none,.unlinked")){const lettering=document.createElement("div");lettering.className="ek-art-type ek-type-shop-link";lettering.setAttribute("aria-hidden","true");lettering.innerHTML="<ek-paper class=\"ek-type-paper\" style=\"left:19.35484%;top:83.05785%;width:61.29032%;height:10.33058%;background:linear-gradient(#d36f6d,#d26c6a,#d06a68,#cf6869,#cc6963)\"></ek-paper><ek-label class=\"ek-type-label\" style=\"left:50.80645%;top:88.63636%;font-size:6.07042cqw;color:#ffdbd1\">楽天市場で見る ↗ ad</ek-label>";art.append(lettering);}return art;
 }
 let pool=[],position=0,observer;
 function sizeNext(){for(const a of next)a.hidden=true;}

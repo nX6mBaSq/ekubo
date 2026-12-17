@@ -1,0 +1,79 @@
+/* Shared site lettering. Sizes, spacing, colours, art, and layout stay in the page styles. */
+@font-face{
+  font-family:EkuboSiteMincho;
+  src:url("assets/ekubo-site-mincho-regular.woff") format("woff");
+  font-style:normal;font-weight:400;font-display:swap;
+}
+html{--ekubo-site-type:EkuboSiteMincho,"Hiragino Mincho ProN","Yu Mincho",serif}
+body,body :not(:where(svg,svg *,i[aria-hidden="true"],[data-ekubo-original-type],[data-ekubo-original-type] *)){
+  font-family:var(--ekubo-site-type)!important;
+  font-weight:400!important;
+}
+body :is(input,textarea)::placeholder{
+  font-family:var(--ekubo-site-type);
+  font-weight:400;
+}
+body :where(h1,h2,h3,h4,h5,h6,.price,.banner small):not([data-ekubo-original-type]){
+  -webkit-text-stroke-width:0!important;
+}
+/* This footer line used the original 700-weight RefMincho; keep it exactly. */
+body [data-ekubo-original-type="tagline"]{
+  font-family:RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-weight:700;
+}
+
+/* Only the old baked lettering is covered; the original artwork and live controls stay in place. */
+.ek-art-type{position:absolute;inset:0;pointer-events:none}
+.ek-type-paper{position:absolute;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 min(1.5px,4%),#000 max(calc(100% - 1.5px),96%),transparent),linear-gradient(to bottom,transparent,#000 min(1.5px,12%),#000 max(calc(100% - 1.5px),88%),transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.ek-type-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;text-shadow:none;pointer-events:none}
+.ek-type-search{display:contents}
+.directory:has(.search input:not(:placeholder-shown)) .ek-type-search,.directory:has(.search input:focus) .ek-type-search>.ek-type-label{display:none}
+.directory .search{z-index:1}
+.character-art-paper .ek-art-type{filter:url(#character-paper-color)}
+.ek-art-type{container-type:inline-size}
+.ek-art-type :is(.ek-legacy-type,.ek-type-ranking){display:contents}
+.ek-art-type ek-label.ek-type-label{position:absolute;width:auto;height:auto;overflow:visible;clip-path:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;letter-spacing:normal;opacity:1;line-height:1;text-align:center}
+.ek-type-home-search{z-index:0}
+header .bar:has(input:focus,input:not(:placeholder-shown)) .ek-type-home-search{display:none}
+main #soon h2:has(>.ek-type-soon)::before,main #soon h2:has(>.ek-type-soon)::after{display:none}
+main #ranking:not(:has(.tabs button:first-child[aria-pressed=true])) :is(.ek-type-ranking-2,.ek-type-ranking-3,.ek-type-ranking-4,.ek-type-ranking-5,.ek-type-ranking-6,.ek-type-ranking-8,.ek-type-ranking-9,.ek-type-ranking-10,.ek-type-ranking-11,.ek-type-ranking-12,.ek-type-ranking-13,.ek-type-ranking-14,.ek-type-ranking-15,.ek-type-ranking-16){display:none}
+main #ranking:not(:has(.picks button[data-item="2"]:first-child):has(.picks button[data-item="0"]:nth-child(2)):has(.picks button[data-item="3"]:nth-child(3))) .ek-type-ranking:is(.ek-type-ranking-8,.ek-type-ranking-9,.ek-type-ranking-10,.ek-type-ranking-11,.ek-type-ranking-12,.ek-type-ranking-13,.ek-type-ranking-14,.ek-type-ranking-15,.ek-type-ranking-16),
+main #ranking:has(.picks img) .ek-type-ranking:is(.ek-type-ranking-8,.ek-type-ranking-9,.ek-type-ranking-10,.ek-type-ranking-11,.ek-type-ranking-12,.ek-type-ranking-13,.ek-type-ranking-14,.ek-type-ranking-15,.ek-type-ranking-16){display:none}
+main #ranking .ek-type-ranking :is(.ek-type-label,.ek-type-paper){z-index:1}
+.lens-hero:has(.sort.changed) .ek-type-legacy :is(.l-31,.l-32){display:none}
+.lens-hero:has([data-value=all][aria-pressed=false]) .ek-type-legacy .l-2{display:none}
+.hero:has(.filter[aria-pressed=true]:not([data-f=all])) .ek-type-legacy .l-1,
+.hero:has(.order[data-order=popular]) .ek-type-legacy .l-6{display:none}
+.ek-type-paper,.ek-type-label{display:block}
+body .ek-art-type b:is(.ek-type-search,.ek-legacy-type,.ek-type-ranking){pointer-events:none}
+.ek-art-type{z-index:2}
+header .bar>.ek-type-home-search{z-index:0}
+.ek-art-type ek-label::before,.ek-art-type ek-label::after,.ek-art-type ek-paper::before,.ek-art-type ek-paper::after{content:none!important}
+.lens-hero:has(.lens-title) .ek-type-legacy .l-33{display:none}
+.ek-type-shop-link{z-index:0}
+.lens-hero:has([data-group=category][data-value=sale][aria-pressed=true]) .ek-type-legacy .l-3,
+.lens-hero:has([data-group=category][data-value=one-day][aria-pressed=true]) .ek-type-legacy .l-4,
+.lens-hero:has([data-group=category][data-value=monthly][aria-pressed=true]) .ek-type-legacy .l-5,
+.lens-hero:has([data-group=category][data-value=solution][aria-pressed=true]) .ek-type-legacy .l-6,
+.lens-hero:has([data-group=category][data-value=case][aria-pressed=true]) .ek-type-legacy .l-7,
+.lens-hero:has([data-group=diameter][data-value=d0][aria-pressed=true]) .ek-type-legacy .l-18,
+.lens-hero:has([data-group=diameter][data-value=d1][aria-pressed=true]) .ek-type-legacy .l-19,
+.lens-hero:has([data-group=diameter][data-value=d2][aria-pressed=true]) .ek-type-legacy .l-20,
+.lens-hero:has([data-group=diameter][data-value=d3][aria-pressed=true]) .ek-type-legacy .l-21,
+.lens-hero:has([data-group=diameter][data-value=d4][aria-pressed=true]) .ek-type-legacy .l-22,
+.lens-hero:has([data-group=diameter][data-value=d5][aria-pressed=true]) .ek-type-legacy .l-23,
+.lens-hero:has([data-group=design][data-value=natural][aria-pressed=true]) .ek-type-legacy .l-25,
+.lens-hero:has([data-group=design][data-value=no-rim][aria-pressed=true]) .ek-type-legacy .l-26,
+.lens-hero:has([data-group=design][data-value=soft-rim][aria-pressed=true]) .ek-type-legacy .l-27,
+.lens-hero:has([data-group=design][data-value=thin-rim][aria-pressed=true]) .ek-type-legacy .l-28,
+.lens-hero:has([data-group=design][data-value=thick-rim][aria-pressed=true]) .ek-type-legacy .l-29,
+.lens-hero:has([data-group=design][data-value=clear][aria-pressed=true]) .ek-type-legacy .l-30{display:none}
+
+main :is(.ek-type-soon,.ek-type-special) .ek-type-label:first-of-type{letter-spacing:.18em}
+main .ek-type-ranking-0 .ek-type-label{letter-spacing:.14em}
+
+/* The Sanrio directory illustration stays intact: only the old ink is covered. */
+.ek-sanrio-paper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ek-art-type ek-label.ek-sanrio-name{transform:translateY(-50%);text-align:left}
