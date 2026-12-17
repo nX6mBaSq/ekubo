@@ -3,15 +3,28 @@ body#top main #category{padding-block-start:1.45cqw;padding-block-end:2.25cqw}
 body#top main #category h2{
   display:block;position:relative;width:83.4cqw;aspect-ratio:593/140;
   margin:0 auto 1.1cqw;padding:0;border:0;box-shadow:none;
-  background:transparent url(assets/home-genre-glass/heading.webp) center/100% 100% no-repeat;
+  isolation:isolate;background:none;
+}
+body#top main #category h2::before,body#top main #category h2::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+body#top main #category h2::before{
+  background:url(assets/home-genre-glass/heading.webp) center/100% 100% no-repeat;
+  mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent);
+}
+body#top main #category h2::after{
+  /* Cover the artwork seam below the pearl, not either edge of the glass frame. */
+  inset:47% 16% 39%;
+  background:linear-gradient(to bottom,transparent 0%,#fceddf 23%,#fbeee1 72%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);
 }
 body#top main #category h2>svg,body#top main #category h2 small,
 body#top main #category h2>.ek-art-type{display:none}
 body#top main #category h2>span{
-  display:block;position:absolute;inset:45% 0 20%;width:auto;height:auto;
+  display:grid;place-items:center;position:absolute;z-index:1;inset:45% 0 16%;width:auto;height:auto;
   clip-path:none;overflow:visible;white-space:nowrap;text-align:center;
   color:#a00c38;
-  font:700 clamp(11px,4.47cqw,39px)/1.24 RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif;
+  font:700 clamp(10px,3.85cqw,33.5px)/1.24 RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif;
   letter-spacing:.015em;text-shadow:none;-webkit-text-stroke:0;
 }
 body#top main #category .genres{
