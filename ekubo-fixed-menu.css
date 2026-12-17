@@ -1,6 +1,6 @@
 /* Only the added fixed menus. The artwork is taken from the two approved reference bands. */
 @font-face{font-family:EkuboMenuMincho;src:url("assets/Mincho-JP-subset.otf");font-weight:700;font-display:swap}
-@font-face{font-family:EkuboMenuRegular;src:url("assets/character-directory-mincho.otf?v=refinement-1217");font-weight:400;font-display:swap}
+@font-face{font-family:EkuboMenuRegular;src:url("assets/character-directory-mincho-navigation.otf");font-weight:400;font-display:swap}
 html.ek-fixed-menu{--ek-safe-l:env(safe-area-inset-left,0px);--ek-safe-r:env(safe-area-inset-right,0px);--ek-frame:min(calc(100vw - var(--ek-safe-l) - var(--ek-safe-r)),640px);--ek-search-h:clamp(44px,11.5vw,48px);--ek-lace-h:calc(var(--ek-frame)*.037109375);--ek-upper:calc(var(--ek-search-h) + 56px + var(--ek-lace-h));--ek-lower:calc(var(--ek-frame)*.1484375);--ek-safe-t:env(safe-area-inset-top,0px);--ek-safe-b:env(safe-area-inset-bottom,0px);--ek-paper:#fef8ec;scroll-padding-top:calc(var(--ek-upper) + var(--ek-safe-t));scroll-padding-bottom:calc(var(--ek-lower) + var(--ek-safe-b))}
 .ek-fixed-spacer-top,.ek-fixed-spacer-bottom{display:block;flex:none;width:100%;pointer-events:none}
 .ek-fixed-spacer-top{height:calc(var(--ek-upper) + var(--ek-safe-t))}
@@ -42,3 +42,18 @@ html.ek-fixed-menu body .genre-home-nav.directory-top-actions{top:calc(var(--ek-
 .ek-fixed-dialog .ek-fixed-panel-list li{list-style:none;margin:0;padding:0}
 .ek-fixed-dialog .ek-fixed-result{display:block;width:100%;padding:.55em .75em;text-align:left;border:1px solid #e1c3c6;border-radius:9px;color:inherit;background:#fffcf7;cursor:pointer;text-decoration:none;font:inherit}
 .ek-fixed-dialog .ek-fixed-photo{width:100%;height:min(40dvh,280px);object-fit:contain;margin:.3em 0}
+
+/* Replace the baked-in words only; retain the original icon, lace, and pill artwork. */
+.ek-fixed-bottom-link{--ek-label-x:50%;--ek-label-cover:61%}
+.ek-fixed-bottom-link.ek-fixed-slot-0{--ek-label-x:52%;--ek-label-cover:34%;--ek-label-paper:#f6dbd3}
+.ek-fixed-bottom-link.ek-fixed-slot-2{--ek-label-x:51%;--ek-label-cover:62%}
+.ek-fixed-bottom-link.ek-fixed-slot-3{--ek-label-x:49%;--ek-label-cover:60%}
+.ek-fixed-bottom-link:has(.ek-fixed-bottom-label)::before{
+  content:"";position:absolute;pointer-events:none;left:var(--ek-label-x);top:69%;width:var(--ek-label-cover);height:24%;
+  transform:translate(-50%,-50%);background:var(--ek-label-paper,var(--ek-paper));
+}
+.ek-fixed-bottom-label{
+  position:absolute;pointer-events:none;left:var(--ek-label-x);top:69%;transform:translate(-50%,-50%);
+  font:400 clamp(10px,2.9vw,17px)/1 EkuboMenuRegular,"Hiragino Mincho ProN","Yu Mincho",serif;
+  white-space:nowrap;color:#793849;
+}

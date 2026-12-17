@@ -51,10 +51,16 @@
   const allButton=upperLink("全商品",null,()=>openProducts("全商品"));
   allButton.setAttribute("aria-haspopup","dialog");
   upperLink("ランキング",home+"#ranking");
-  slot(lower,"ek-fixed-bottom-link",0,"ホーム",home);
-  slot(lower,"ek-fixed-bottom-link",1,"探す",null,()=>input.focus());
-  slot(lower,"ek-fixed-bottom-link",2,"お気に入り",null,()=>openProducts("お気に入り","",true));
-  slot(lower,"ek-fixed-bottom-link",3,"もっと見る",null,openMore);
+  const lowerSlot=(index,label,href,callback)=>{
+    const link=slot(lower,"ek-fixed-bottom-link",index,label,href,callback);
+    const text=make("span","ek-fixed-bottom-label");
+    text.setAttribute("aria-hidden","true");
+    text.textContent=label;link.append(text);
+  };
+  lowerSlot(0,"ホーム",home);
+  lowerSlot(1,"探す",null,()=>input.focus());
+  lowerSlot(2,"お気に入り",null,()=>openProducts("お気に入り","",true));
+  lowerSlot(3,"もっと見る",null,openMore);
   const dialog=make("dialog","ek-fixed-dialog"),title=make("h2"),content=make("div"),close=make("button","ek-fixed-dialog-close","閉じる");
   title.id="ek-fixed-dialog-title";dialog.setAttribute("aria-labelledby",title.id);
   close.type="button";close.textContent="閉じる";close.addEventListener("click",()=>dialog.close());
