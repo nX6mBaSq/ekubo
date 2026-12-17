@@ -86,3 +86,33 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
 }
 .character-directory .cd-ribbon-sticky .cd-ribbon{margin:0 auto}
 .character-directory .cd-product-grid .cd-card{scroll-margin-block-start:calc(86cqw * 49 / 579 + 4.45cqw + 4px)}
+
+/* This finish is intentionally scoped to the character directory. */
+.cd-glass .character-directory{--gutter:5.3cqw;--rail-gap:4.45cqw;--glass-corner:clamp(11px,3.75cqw,24px)}
+.cd-glass .cd-title{width:92%;margin:1.2cqw auto .6cqw;aspect-ratio:654/139;--cd-title-art:url("assets/directory-glass/title.webp")}
+.cd-glass .cd-title::before{clip-path:none;filter:none}
+.cd-glass .cd-title::after,.cd-glass .cd-title-gold{display:none}
+.cd-glass .cd-groups{grid-auto-rows:max(38px,10.55cqw);gap:1.55cqw 3.1cqw}
+.cd-glass .cd-frame::after{
+  border:var(--glass-corner) solid transparent;
+  border-image:url("assets/directory-glass/frame.webp") 25 27 stretch;
+  filter:none;
+}
+.cd-glass .cd-group{grid-template-columns:31% minmax(0,1fr);padding-inline:1.15cqw}
+.cd-glass .cd-icon{
+  width:min(13.3cqw,100%);aspect-ratio:94/72;background:var(--glass-icon) center/contain no-repeat;
+  mask-image:none;
+}
+.cd-glass .cd-label{
+  display:block;min-width:0;width:100%;padding-inline:.5cqw;box-sizing:border-box;
+  font-size:clamp(11px,3.66cqw,23.5px);line-height:1.12;text-align:center;
+}
+.cd-glass .cd-ribbon-sticky{padding:1.75cqw 0 4.5cqw}
+.cd-glass .cd-ribbon-sticky::after{
+  content:"";position:absolute;inset-inline:0;inset-block-end:0;height:4.36cqw;
+  background:url("assets/directory-glass/lace.webp") center/100% 100% no-repeat;
+}
+.cd-glass .cd-ribbon-sticky .cd-ribbon{width:90.3%;margin:0 auto .8cqw}
+.cd-glass .cd-product-grid{gap:4cqw 4.75cqw}
+.cd-glass .cd-product-grid .cd-card{scroll-margin-block-start:15cqw}
+.cd-glass .cd-products{padding-block-start:3.5cqw}
