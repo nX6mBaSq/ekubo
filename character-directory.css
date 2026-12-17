@@ -1,0 +1,17 @@
+@font-face{font-family:EkuboDirectoryMincho;src:url("assets/Mincho-JP-subset.otf");font-weight:700;font-display:swap}
+html{background:#fdf6f0}
+body.character-directory-page{margin:0;color:#981b36;font:700 16px/1.25 EkuboDirectoryMincho,"Hiragino Mincho ProN","Yu Mincho",serif}
+.character-directory{--frame:1px solid #a76f7c;--radius:clamp(9px,2.75cqw,17px);--gutter:2.35cqw;--gap:2.55cqw;box-sizing:border-box;width:min(100%,640px);margin:auto;container-type:inline-size}
+.cd-title{position:relative;margin:0 0 1.9cqw;aspect-ratio:614 / 145;display:grid;place-items:center;background:url("assets/character-directory-title.webp") center/contain no-repeat}
+.cd-title h1{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;margin:0;padding:4.2cqw 0 0;font:inherit;font-size:clamp(16px,5.1cqw,34px);letter-spacing:.015em;line-height:1.1;white-space:nowrap;color:#9b1734}
+.cd-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.95cqw 2.9cqw;padding-inline:var(--gutter)}
+.cd-frame{box-sizing:border-box;border:var(--frame);border-radius:var(--radius);background:#fdf6f0;box-shadow:none;filter:none;opacity:1}
+.cd-group{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;justify-items:center;padding-inline:2.2cqw 1.6cqw;min-width:0;min-height:max(44px,14.7cqw);color:inherit;text-decoration:none}
+.cd-icon{width:min(12.9cqw,100%);aspect-ratio:88 / 80;background:url("assets/character-directory-icons.webp") var(--ix) var(--iy)/400% 400% no-repeat}
+.cd-label{text-align:center;min-width:0;font-size:clamp(13px,4.15cqw,28px);line-height:1.12;overflow-wrap:normal;white-space:nowrap}
+.cd-frame:focus-visible,.cd-rail:focus-visible{outline:2px solid #762437;outline-offset:-3px}
+.cd-ribbon{display:block;width:90.55%;height:auto;margin:2.4cqw auto 1.6cqw;pointer-events:none}
+.cd-rail{display:flex;align-items:stretch;gap:var(--gap);padding:0 var(--gutter) 3.2cqw;overflow-x:auto;overscroll-behavior-inline:contain;overflow-anchor:none;scrollbar-width:none}
+.cd-rail[hidden],.cd-rail::-webkit-scrollbar{display:none}
+.cd-card{display:block;flex:0 0 45%;min-width:0;aspect-ratio:1;overflow:hidden;color:inherit}
+.cd-card img{display:block;width:100%;height:100%;object-fit:contain}
