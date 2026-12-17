@@ -25,21 +25,29 @@
     if(!src || !href || seen.has(href)) return [];
     seen.add(href);return [{p,src,href,originalIndex}];
   }).sort((a,b) => date(b.p)-date(a.p) || a.originalIndex-b.originalIndex);
-  if(!rows.length) return;
-  const repeat = rows.length > 1;
-  for(const cycle of repeat ? [-2,-1,0,1,2] : [0]){
-    for(const {p,src,href} of rows){
+  const empty = rows.length === 0;
+  if(empty) rail.setAttribute("aria-label","新着商品の表示枠（現在登録なし・横にスクロール）");
+  // Placeholders exist only in the visual rail, never in any catalogue.
+  const tiles = empty ? [null,null,null,null] : rows.length === 1 ? [rows[0],rows[0],rows[0]] : rows;
+  for(const cycle of [-2,-1,0,1,2]){
+    for(const [index,tile] of tiles.entries()){
+      if(!tile){
+        const blank=document.createElement("div");
+        blank.className="cd-card cd-frame cd-placeholder";
+        blank.setAttribute("aria-hidden","true");
+        rail.append(blank);
+        continue;
+      }
+      const {p,src,href}=tile;
       const link=document.createElement("a");
       link.className="cd-card cd-frame";
       link.href=href;
       link.rel="sponsored";
-      if(cycle !== 0){link.tabIndex=-1;link.setAttribute("aria-hidden","true");}
+      if(cycle !== 0 || rows.length === 1 && index !== 0){link.tabIndex=-1;link.setAttribute("aria-hidden","true");}
       const img=new Image();img.src=src;img.alt=p.name||p.title;img.loading="lazy";img.decoding="async";img.draggable=false;
       link.append(img);rail.append(link);
     }
   }
-  rail.hidden=false;
-  if(!repeat) return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const hover=matchMedia("(hover: hover)");
   let period=0,start=0,position=0,stamp=0,last=0,pausedUntil=0,held=false,visible=false,expected=0,raf=0;
@@ -47,8 +55,8 @@
   const normalized = x => start + ((((x-start)%period)+period)%period);
   function measure(){
     const phase=period?(normalized(rail.scrollLeft)-start)/period:0;
-    period=rail.children[rows.length].offsetLeft-rail.children[0].offsetLeft;
-    start=rail.children[rows.length*2].offsetLeft-rail.children[0].offsetLeft;
+    period=rail.children[tiles.length].offsetLeft-rail.children[0].offsetLeft;
+    start=rail.children[tiles.length*2].offsetLeft-rail.children[0].offsetLeft;
     position=start+phase*period;rail.scrollLeft=position;expected=rail.scrollLeft;
   }
   function endScroll(){
