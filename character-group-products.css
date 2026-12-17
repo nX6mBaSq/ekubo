@@ -27,3 +27,17 @@ body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75c
 #group-products-sentinel{height:1px}
 /* Product names have the same type size across cards, with a two-line maximum. */
 .gp-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+
+/* The title and ribbon scroll away. Both control rows pin together below
+   the existing fixed header, which already accounts for the iPhone inset. */
+.group-products-page .gp-controls{
+ position:sticky;inset-block-start:calc(var(--ek-upper,0px) + var(--ek-safe-t,0px));z-index:2;
+ display:flow-root;background:var(--group-bg);
+}
+.group-products-page .gp-controls .gp-toolbar{margin-inline:3.85cqw}
+.group-products-page .gp-list{
+ display:flow-root;
+ min-block-size:max(0px,calc(100vh - var(--ek-upper,0px) - var(--ek-safe-t,0px) - var(--ek-lower,0px) - var(--ek-safe-b,0px) - var(--gp-controls-h,90px) + 1px));
+ min-block-size:max(0px,calc(100dvh - var(--ek-upper,0px) - var(--ek-safe-t,0px) - var(--ek-lower,0px) - var(--ek-safe-b,0px) - var(--gp-controls-h,90px) + 1px));
+}
+.group-products-page :is(.gp-photo,.gp-favorite){scroll-margin-block-start:calc(var(--gp-controls-h,90px) + 8px)}

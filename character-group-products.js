@@ -110,6 +110,10 @@
     sync();card.append(b,name);return card;
   }
   const grid=$("group-products-grid"), tail=$("group-products-sentinel"), sort=$("group-sort"), filter=$("group-sale");
+  const controls=document.querySelector(".gp-controls");
+  if(controls&&"ResizeObserver" in window){
+    new ResizeObserver(()=>document.body.style.setProperty("--gp-controls-h",controls.offsetHeight+"px")).observe(controls);
+  }
   let pool=[],cursor=0;
   const batch=12;
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
