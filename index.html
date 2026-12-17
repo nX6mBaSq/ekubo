@@ -166,19 +166,20 @@ main #soon .soon-next svg{width:3.1cqw;height:3.8cqw;display:block}
 </style>
 <link rel="stylesheet" href="ekubo-typography.css?v=20261217-mincho">
 <style id="home-type-balance">
-/* Homepage-only lettering. Existing dimensions, links, decorations, and colours are unchanged. */
-main #arrival h2{background-image:url("assets/home-type/arrival-title.webp")}
-main #category h2{background-image:url("assets/home-type/genre-title.webp")}
+/* Same Source Han Serif JP family, genuine Medium and SemiBold in the approved homepage only. */
+@font-face{font-family:EkuboSiteMincho;src:url("assets/home-type/home-mincho-650.woff") format("woff");font-style:normal;font-weight:650;font-display:swap}
+@font-face{font-family:EkuboSiteMincho;src:url("assets/home-type/home-mincho-700.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+main #arrival h2{background-image:url("assets/home-type/arrival-title.webp?v=bolder-1217")}
+main #category h2{background-image:url("assets/home-type/genre-title.webp?v=bolder-1217")}
 main #soon h2{background-image:url("assets/home-type/soon-clean-paper.webp")}
 main #soon h2 .ek-type-soon>.ek-type-paper{display:none}
 header .bar>.ek-type-home-search .ek-type-label,
-header .bar input::placeholder{-webkit-text-stroke:.19px currentColor}
-main #category .genres button:nth-child(n){-webkit-text-stroke:.18px currentColor}
-main #arrival .more .arrival-more-label{text-shadow:none}
+header .bar input::placeholder{font-weight:700!important}
+main #category .genres button:nth-child(n){font-weight:700!important}
+main #arrival .more .arrival-more-label{font-weight:650!important;text-shadow:none}
 main #arrival .more .arrival-more-label span{text-shadow:0 1px #703248}
-main #soon .soon-carousel .soon-date b{-webkit-text-stroke:.30px currentColor}
-main #soon .soon-carousel .soon-date>span{-webkit-text-stroke:.24px currentColor}
-main #soon .soon-carousel .soon-name{-webkit-text-stroke:.19px currentColor}
+main #soon .soon-carousel .soon-date :is(b,span){font-weight:700!important}
+main #soon .soon-carousel .soon-name{font-weight:700!important}
 </style>
 </head>
 <body id="top">
