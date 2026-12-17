@@ -115,18 +115,22 @@
     new ResizeObserver(()=>document.body.style.setProperty("--gp-controls-h",controls.offsetHeight+"px")).observe(controls);
   }
   let pool=[],cursor=0;
-  const batch=12;
+  const batch=12, emptyCatalogue=rows.length===0;
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     if(entries.some(e=>e.isIntersecting))append();
   },{rootMargin:"0px 0px 240px 0px"}):null;
   function append(){
     const f=document.createDocumentFragment();
-    const end=Math.min(cursor+batch,pool.length);
-    while(cursor<end)f.append(tile(pool[cursor++]));
+    if(emptyCatalogue){
+      for(let i=0;i<batch;i++)f.append(tile(null));
+    }else{
+      const end=Math.min(cursor+batch,pool.length);
+      while(cursor<end)f.append(tile(pool[cursor++]));
+    }
     grid.append(f);
     if(observer){
       observer.unobserve(tail);
-      if(cursor<pool.length)observer.observe(tail);
+      if(emptyCatalogue||cursor<pool.length)observer.observe(tail);
     }
   }
   function render(){
@@ -137,14 +141,16 @@
     pool.sort((a,b)=>(sort.value==="popular"?popular(b)-popular(a):0)||b.added-a.added||a.index-b.index);
     cursor=0;grid.replaceChildren();
     $("group-count").textContent=pool.length?pool.length+"件の商品":saleOnly?"現在掲載中のSALE商品はありません。":"現在掲載中の商品はありません。";
-    if(!pool.length){ for(let i=0;i<6;i++)grid.append(tile(null));return; }
+    if(!pool.length&&!emptyCatalogue){ for(let i=0;i<6;i++)grid.append(tile(null));return; }
     append();
-    if(!observer)while(cursor<pool.length)append();
+    if(!observer&&!emptyCatalogue)while(cursor<pool.length)append();
   }
   filter.addEventListener("click",()=>{
     const isOn=filter.getAttribute("aria-pressed")==="true";
-    filter.setAttribute("aria-pressed",String(!isOn));render();
+    filter.setAttribute("aria-pressed",String(!isOn));
+    if(!emptyCatalogue)render();
   });
-  sort.addEventListener("change",render);
+  sort.addEventListener("change",()=>{if(!emptyCatalogue)render();});
+  if(!observer&&emptyCatalogue)addEventListener("scroll",()=>{if(tail.getBoundingClientRect().top<=innerHeight+240)append();},{passive:true});
   render();
 })();

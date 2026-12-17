@@ -1,7 +1,7 @@
 /* Only this new group-product route; the shared chrome and selection grid stay untouched. */
 body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75cqw,12px);--shop-control:clamp(13px,3.72cqw,24px);padding-bottom:3cqw}
 .group-products-page .group-final-heading{width:44%;margin-top:1.8cqw}
-.group-products-page .group-divider{width:54.4%;margin:1.7cqw auto 3cqw}
+.group-products-page .group-divider{width:54.4%;margin:1.7cqw auto 0}
 .group-products-page .group-final-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65cqw;margin:0 3.85cqw 3.05cqw}
 .group-products-page .group-final-actions :is(a,button){height:auto;min-height:clamp(34px,7.1cqw,47px);font-size:var(--shop-control);border-color:var(--shop-gold);background:var(--group-bg)}
 .group-products-page .group-final-actions button[aria-pressed=true]{background:#f8e9e5}
@@ -32,7 +32,7 @@ body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75c
    the existing fixed header, which already accounts for the iPhone inset. */
 .group-products-page .gp-controls{
  position:sticky;inset-block-start:calc(var(--ek-upper,0px) + var(--ek-safe-t,0px));z-index:2;
- display:flow-root;background:var(--group-bg);
+ display:flow-root;padding-block-start:clamp(11px,3.65cqw,23px);background:var(--group-bg);
 }
 .group-products-page .gp-controls .gp-toolbar{margin-inline:3.85cqw}
 .group-products-page .gp-list{
@@ -41,3 +41,5 @@ body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75c
  min-block-size:max(0px,calc(100dvh - var(--ek-upper,0px) - var(--ek-safe-t,0px) - var(--ek-lower,0px) - var(--ek-safe-b,0px) - var(--gp-controls-h,90px) + 1px));
 }
 .group-products-page :is(.gp-photo,.gp-favorite){scroll-margin-block-start:calc(var(--gp-controls-h,90px) + 8px)}
+
+.group-products-page .gp-character-caption{letter-spacing:-.045em}
