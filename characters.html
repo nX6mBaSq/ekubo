@@ -5,30 +5,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>キャラクターから探す｜えくぼの可愛いもの図鑑</title>
-<link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217">
-<link rel="stylesheet" href="character-directory.css?v=safe-1217">
+<link rel="stylesheet" href="ekubo-fixed-menu.css?v=refinement-final-1217">
+<link rel="stylesheet" href="character-directory.css?v=refinement-final-1217">
 <script src="ekubo-fixed-menu.js?v=20261217" defer></script>
 </head>
 <body class="character-directory-page">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="cd-filter-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="cd-title-detail" x="-5%" y="-8%" width="110%" height="116%" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -.15 0 -.15 1.60 -.15 0 -.15 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/>
+    </filter>
+    <filter id="cd-gold-detail" x="-5%" y="-8%" width="110%" height="116%" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -.29 0 -.29 2.16 -.29 0 -.29 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/>
+      <feColorMatrix type="saturate" values="1.10"/>
+    </filter>
+  </defs>
+</svg>
 <main class="character-directory">
-  <header class="cd-title"><h1>キャラクターから探す</h1></header>
+  <header class="cd-title"><span class="cd-title-gold" aria-hidden="true"></span><h1>キャラクターから探す</h1></header>
   <nav class="cd-groups" aria-label="キャラクターのグループ">
-    <a class="cd-group cd-frame" href="sanrio.html?v=20261215-character-paper" aria-label="サンリオ"><span class="cd-icon" aria-hidden="true" style="--ix:0%;--iy:0%"></span><span class="cd-label">サンリオ</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=disney&amp;v=20261215-character-paper" aria-label="ディズニー"><span class="cd-icon" aria-hidden="true" style="--ix:33.333333333333336%;--iy:0%"></span><span class="cd-label">ディズニー</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=narumiya-characters&amp;v=20261215-character-paper" aria-label="ナルミヤキャラクターズ"><span class="cd-icon" aria-hidden="true" style="--ix:66.66666666666667%;--iy:0%"></span><span class="cd-label">ナルミヤ<br>キャラクターズ</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=lil&amp;v=20261215-character-paper" aria-label="リルアラモード"><span class="cd-icon" aria-hidden="true" style="--ix:100%;--iy:0%"></span><span class="cd-label">リルアラモード</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=sanx&amp;v=20261215-character-paper" aria-label="サンエックス"><span class="cd-icon" aria-hidden="true" style="--ix:0%;--iy:33.333333333333336%"></span><span class="cd-label">サンエックス</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=chiikawa&amp;v=20261215-character-paper" aria-label="ちいかわ"><span class="cd-icon" aria-hidden="true" style="--ix:33.333333333333336%;--iy:33.333333333333336%"></span><span class="cd-label">ちいかわ</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=hamunigiri&amp;v=20261215-character-paper" aria-label="はむにぎり"><span class="cd-icon" aria-hidden="true" style="--ix:66.66666666666667%;--iy:33.333333333333336%"></span><span class="cd-label">はむにぎり</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=usamaru&amp;v=20261215-character-paper" aria-label="うさまる"><span class="cd-icon" aria-hidden="true" style="--ix:100%;--iy:33.333333333333336%"></span><span class="cd-label">うさまる</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=kamio&amp;v=20261215-character-paper" aria-label="カミオジャパン"><span class="cd-icon" aria-hidden="true" style="--ix:0%;--iy:66.66666666666667%"></span><span class="cd-label">カミオ<br>ジャパン</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=tamagotchi&amp;v=20261215-character-paper" aria-label="たまごっち"><span class="cd-icon" aria-hidden="true" style="--ix:33.333333333333336%;--iy:66.66666666666667%"></span><span class="cd-label">たまごっち</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=ghibli&amp;v=20261215-character-paper" aria-label="ジブリ"><span class="cd-icon" aria-hidden="true" style="--ix:66.66666666666667%;--iy:66.66666666666667%"></span><span class="cd-label">ジブリ</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=snoopy&amp;v=20261215-character-paper" aria-label="スヌーピー"><span class="cd-icon" aria-hidden="true" style="--ix:100%;--iy:66.66666666666667%"></span><span class="cd-label">スヌーピー</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=miffy&amp;v=20261215-character-paper" aria-label="ミッフィー"><span class="cd-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span><span class="cd-label">ミッフィー</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=moomin&amp;v=20261215-character-paper" aria-label="ムーミン"><span class="cd-icon" aria-hidden="true" style="--ix:33.333333333333336%;--iy:100%"></span><span class="cd-label">ムーミン</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=monchhichi&amp;v=20261215-character-paper" aria-label="モンチッチ"><span class="cd-icon" aria-hidden="true" style="--ix:66.66666666666667%;--iy:100%"></span><span class="cd-label">モンチッチ</span></a>
-    <a class="cd-group cd-frame" href="character-group.html?group=other&amp;v=20261215-character-paper" aria-label="その他"><span class="cd-icon" aria-hidden="true" style="--ix:100%;--iy:100%"></span><span class="cd-label">その他</span></a>
+    <a class="cd-group cd-frame" href="sanrio.html?v=20261215-character-paper" aria-label="サンリオ"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:30.8481532%"></span><span class="cd-label">サンリオ</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=disney&amp;v=20261215-character-paper" aria-label="ディズニー"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:30.8481532%"></span><span class="cd-label">ディズニー</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=narumiya-characters&amp;v=20261215-character-paper" aria-label="ナルミヤキャラクターズ"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:37.0725034%"></span><span class="cd-label">ナルミヤ<br>キャラクターズ</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=lil&amp;v=20261215-character-paper" aria-label="リルアラモード"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:37.0725034%"></span><span class="cd-label">リルアラモード</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=sanx&amp;v=20261215-character-paper" aria-label="サンエックス"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:43.3652531%"></span><span class="cd-label">サンエックス</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=chiikawa&amp;v=20261215-character-paper" aria-label="ちいかわ"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:43.3652531%"></span><span class="cd-label">ちいかわ</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=hamunigiri&amp;v=20261215-character-paper" aria-label="はむにぎり"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:49.5896033%"></span><span class="cd-label">はむにぎり</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=usamaru&amp;v=20261215-character-paper" aria-label="うさまる"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:49.5896033%"></span><span class="cd-label">うさまる</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=kamio&amp;v=20261215-character-paper" aria-label="カミオジャパン"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:55.8139535%"></span><span class="cd-label">カミオ<br>ジャパン</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=tamagotchi&amp;v=20261215-character-paper" aria-label="たまごっち"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:55.8139535%"></span><span class="cd-label">たまごっち</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=ghibli&amp;v=20261215-character-paper" aria-label="ジブリ"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:62.0383037%"></span><span class="cd-label">ジブリ</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=snoopy&amp;v=20261215-character-paper" aria-label="スヌーピー"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:62.0383037%"></span><span class="cd-label">スヌーピー</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=miffy&amp;v=20261215-character-paper" aria-label="ミッフィー"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:68.2626539%"></span><span class="cd-label">ミッフィー</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=moomin&amp;v=20261215-character-paper" aria-label="ムーミン"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:68.2626539%"></span><span class="cd-label">ムーミン</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=monchhichi&amp;v=20261215-character-paper" aria-label="モンチッチ"><span class="cd-icon" aria-hidden="true" style="--ix:9.9186992%;--iy:74.4870041%"></span><span class="cd-label">モンチッチ</span></a>
+    <a class="cd-group cd-frame" href="character-group.html?group=other&amp;v=20261215-character-paper" aria-label="その他"><span class="cd-icon" aria-hidden="true" style="--ix:61.3008130%;--iy:74.4870041%"></span><span class="cd-label">その他</span></a>
   </nav>
   <img class="cd-ribbon" src="assets/character-directory-ribbon.webp?v=safe-1217" width="579" height="49" alt="">
   <div class="cd-rail" id="cd-rail" role="region" aria-label="キャラクターの新着商品（横にスクロール）" tabindex="0"></div>

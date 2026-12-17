@@ -3,6 +3,17 @@
   if(document.querySelector(".ek-fixed-top"))return;
   const make=(tag,cls,label)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(label)el.setAttribute("aria-label",label);return el};
   const home="./";
+  const base=new URL(home, document.currentScript?.src || location.href);
+  if(location.pathname===base.pathname||location.pathname===base.pathname+"index.html")return;
+  let viewport=document.querySelector('meta[name="viewport"]');
+  if(!viewport){
+    viewport=make("meta");
+    viewport.name="viewport";
+    viewport.content="width=device-width, initial-scale=1";
+    document.head.append(viewport);
+  }
+  const viewportParts=viewport.content.split(",").map(part=>part.trim()).filter(part=>part&&!/^viewport-fit\s*=/i.test(part));
+  viewport.content=[...viewportParts,"viewport-fit=cover"].join(", ");
   const top=make("nav","ek-fixed-bar ek-fixed-top","上部メニュー");
   const bottom=make("nav","ek-fixed-bar ek-fixed-bottom","下部メニュー");
   const upper=make("div","ek-fixed-face ek-fixed-face-top");
@@ -14,25 +25,32 @@
     else{el.type="button";el.addEventListener("click",callback);}
     root.append(el);return el;
   };
-  control(upper,"閉じる","ek-fixed-close",null,()=>{
+  const quick=make("div","ek-fixed-quick"),links=make("div","ek-fixed-links");
+  upper.append(quick,links);
+  const svg=(body)=>{const t=make("template");t.innerHTML='<svg class="ek-fixed-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';return t.content.firstChild;};
+  const closeTop=control(quick,"閉じる","ek-fixed-top-control ek-fixed-close",null,()=>{
     try{
       const ref=new URL(document.referrer);
       if(history.length>1&&ref.origin===location.origin&&ref.pathname.startsWith(new URL(home,location.href).pathname)){history.back();return}
     }catch{}
     location.assign(home);
   });
+  closeTop.append(svg('<circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7m0-7l-7 7"/>'),document.createTextNode("閉じる"));
   const form=make("form","ek-fixed-form","商品を検索"),input=make("input","ek-fixed-field","可愛いものを探す");
   form.setAttribute("role","search");input.type="search";input.placeholder="可愛いものを探す";input.autocomplete="off";input.enterKeyHint="search";
-  const submit=make("button","ek-fixed-hit ek-fixed-submit","検索");submit.type="submit";
-  form.append(submit,input);upper.append(form);
+  const submit=make("button","ek-fixed-hit ek-fixed-top-control ek-fixed-submit","検索");submit.type="submit";
+  submit.append(svg('<circle cx="10.7" cy="10.7" r="6"/><path d="M15 15l4.5 4.5"/>'));
+  form.append(submit,input);quick.append(form);
   form.addEventListener("submit",event=>{event.preventDefault();openProducts("検索結果",input.value.trim());});
-  control(upper,"お気に入り","ek-fixed-heart",null,()=>openProducts("お気に入り","",true));
+  const heart=control(quick,"お気に入り","ek-fixed-top-control ek-fixed-heart",null,()=>openProducts("お気に入り","",true));
+  heart.append(svg('<path d="M12 20.7l-8.1-7.8A4.8 4.8 0 0 1 10.7 6L12 7.3 13.3 6a4.8 4.8 0 0 1 6.8 6.9Z"/>'));
   const slot=(root,prefix,index,...args)=>control(root,args[0],prefix+" ek-fixed-slot-"+index,args[1],args[2]);
-  slot(upper,"ek-fixed-top-link",0,"トップ",home);
-  slot(upper,"ek-fixed-top-link",1,"カテゴリー",home+"#category");
-  const allButton=slot(upper,"ek-fixed-top-link",2,"全商品",null,()=>openProducts("全商品"));
+  const upperLink=(label,href,callback)=>{const el=control(links,label,"ek-fixed-top-control ek-fixed-top-link",href,callback);el.textContent=label;return el;};
+  upperLink("トップ",home);
+  upperLink("カテゴリー",home+"#category");
+  const allButton=upperLink("全商品",null,()=>openProducts("全商品"));
   allButton.setAttribute("aria-haspopup","dialog");
-  slot(upper,"ek-fixed-top-link",3,"ランキング",home+"#ranking");
+  upperLink("ランキング",home+"#ranking");
   slot(lower,"ek-fixed-bottom-link",0,"ホーム",home);
   slot(lower,"ek-fixed-bottom-link",1,"探す",null,()=>input.focus());
   slot(lower,"ek-fixed-bottom-link",2,"お気に入り",null,()=>openProducts("お気に入り","",true));

@@ -1,28 +1,34 @@
 /* Only the added fixed menus. The artwork is taken from the two approved reference bands. */
 @font-face{font-family:EkuboMenuMincho;src:url("assets/Mincho-JP-subset.otf");font-weight:700;font-display:swap}
-html.ek-fixed-menu{--ek-frame:min(100vw,640px);--ek-upper:min(18.9453125vw,121.25px);--ek-lower:min(14.84375vw,95px);--ek-safe-t:env(safe-area-inset-top,0px);--ek-safe-b:env(safe-area-inset-bottom,0px);--ek-paper:#fef8ec;scroll-padding-top:calc(var(--ek-upper) + var(--ek-safe-t));scroll-padding-bottom:calc(var(--ek-lower) + var(--ek-safe-b))}
+@font-face{font-family:EkuboMenuRegular;src:url("assets/character-directory-mincho.otf?v=refinement-1217");font-weight:400;font-display:swap}
+html.ek-fixed-menu{--ek-safe-l:env(safe-area-inset-left,0px);--ek-safe-r:env(safe-area-inset-right,0px);--ek-frame:min(calc(100vw - var(--ek-safe-l) - var(--ek-safe-r)),640px);--ek-search-h:clamp(44px,11.5vw,48px);--ek-lace-h:calc(var(--ek-frame)*.037109375);--ek-upper:calc(var(--ek-search-h) + 56px + var(--ek-lace-h));--ek-lower:calc(var(--ek-frame)*.1484375);--ek-safe-t:env(safe-area-inset-top,0px);--ek-safe-b:env(safe-area-inset-bottom,0px);--ek-paper:#fef8ec;scroll-padding-top:calc(var(--ek-upper) + var(--ek-safe-t));scroll-padding-bottom:calc(var(--ek-lower) + var(--ek-safe-b))}
 .ek-fixed-spacer-top,.ek-fixed-spacer-bottom{display:block;flex:none;width:100%;pointer-events:none}
 .ek-fixed-spacer-top{height:calc(var(--ek-upper) + var(--ek-safe-t))}
 .ek-fixed-spacer-bottom{height:calc(var(--ek-lower) + var(--ek-safe-b))}
-.ek-fixed-bar{position:fixed;inset-inline:0;z-index:9000;pointer-events:none}
+.ek-fixed-bar{position:fixed;inset-inline:0;box-sizing:border-box;padding-inline:var(--ek-safe-l) var(--ek-safe-r);z-index:9000;pointer-events:none}
 .ek-fixed-bar::before{content:"";position:absolute;inset-inline:0;background:var(--ek-paper);z-index:-1}
 .ek-fixed-top{top:0;padding-top:var(--ek-safe-t)}
-.ek-fixed-top::before{top:0;bottom:min(3.7109375vw,23.75px)}
+.ek-fixed-top::before{top:0;bottom:var(--ek-lace-h)}
 .ek-fixed-bottom{bottom:0;padding-bottom:var(--ek-safe-b)}
 .ek-fixed-bottom::before{top:min(3.02734375vw,19.375px);bottom:0}
 .ek-fixed-face{position:relative;width:var(--ek-frame);margin:auto;pointer-events:auto;background-size:100% 100%;background-repeat:no-repeat;isolation:isolate}
-.ek-fixed-face-top{height:var(--ek-upper);background-image:url("assets/ekubo-fixed-top.jpg")}
+.ek-fixed-face-top{height:var(--ek-upper);box-sizing:border-box;padding-bottom:var(--ek-lace-h);color:#793849}
+.ek-fixed-face-top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:var(--ek-lace-h);background:url("assets/ekubo-fixed-top.jpg") center bottom/100% calc(var(--ek-frame)*.189453125) no-repeat;pointer-events:none}
+.ek-fixed-quick{height:calc(var(--ek-search-h) + 16px);display:grid;grid-template-columns:minmax(61px,16.5%) minmax(0,1fr) clamp(36px,10vw,60px);gap:clamp(4px,2vw,12px);align-items:center;padding:0 clamp(8px,3vw,24px);padding-inline-start:clamp(11px,3.8vw,24px);box-sizing:border-box}
+.ek-fixed-face-top .ek-fixed-top-control{position:static;display:flex;justify-content:center;align-items:center;gap:.3em;color:inherit;font:400 clamp(13px,3.6vw,17px)/1 EkuboMenuRegular,"Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap;height:36px}
+.ek-fixed-glyph{display:block;width:1.15em;height:1.15em;flex:none}
+.ek-fixed-face-top .ek-fixed-heart .ek-fixed-glyph{width:25px;height:25px}
+.ek-fixed-links{height:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:clamp(2px,1.5vw,12px);padding:0 clamp(8px,3vw,24px);box-sizing:border-box}
+.ek-fixed-links .ek-fixed-top-link{height:32px;width:100%}
+.ek-fixed-links .ek-fixed-top-link:nth-child(3){border-radius:999px!important;background:#f5e6e5!important}
 .ek-fixed-face-bottom{height:var(--ek-lower);background-image:url("assets/ekubo-fixed-bottom.jpg")}
 .ek-fixed-hit{position:absolute;display:block;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;transform:none!important;min-width:0;min-height:0;appearance:none;cursor:pointer;text-decoration:none}
 .ek-fixed-hit:focus-visible,.ek-fixed-field:focus-visible{outline:2px solid #87243b;outline-offset:-2px;border-radius:5px}
-.ek-fixed-close{left:1%;top:1%;width:17.5%;height:42%}
-.ek-fixed-heart{right:1%;top:1%;width:10%;height:42%}
-.ek-fixed-form{position:absolute;left:21.5%;width:66%;top:8.2%;height:29%;padding:0!important;margin:0!important;display:block!important;border:0!important;background:none!important}
-.ek-fixed-submit{left:0;top:0;width:11%;height:100%}
-.ek-fixed-field{position:absolute;left:11%;top:12%;width:83%;height:76%;box-sizing:border-box;background:none;border:0;box-shadow:none;color:transparent;appearance:none;margin:0;padding:0 .02em;font:700 16px/1.12 EkuboMenuMincho,"Hiragino Mincho ProN","Yu Mincho",serif;min-width:0;min-height:0}
-.ek-fixed-field::placeholder{color:transparent}
-.ek-fixed-field:focus,.ek-fixed-field:not(:placeholder-shown){background:#fff;color:#69333c}
-.ek-fixed-top-link{top:44%;height:36%;width:25%}
+.ek-fixed-face-top .ek-fixed-form{display:flex;align-items:center;height:var(--ek-search-h);box-sizing:border-box;min-width:0;margin:0;padding:0;border:1px solid #d2a8b0;border-radius:999px;background:#fffdf9}
+.ek-fixed-face-top .ek-fixed-submit{width:clamp(29px,8.05vw,40px);height:100%;font-size:16px;flex:none}
+.ek-fixed-face-top .ek-fixed-submit .ek-fixed-glyph{width:16px;height:16px;stroke-width:1.3}
+.ek-fixed-face-top .ek-fixed-field{display:block;flex:1;box-sizing:border-box;width:0;height:100%;min-width:0;border:0;border-radius:999px;background:transparent;box-shadow:none;color:inherit;appearance:none;margin:0;padding:0 .45em 0 0;font:400 16px/1 EkuboMenuRegular,"Hiragino Mincho ProN","Yu Mincho",serif}
+.ek-fixed-face-top .ek-fixed-field::placeholder{color:#925366;opacity:1}
 .ek-fixed-bottom-link{top:18%;height:82%;width:25%}
 .ek-fixed-slot-0{left:0}.ek-fixed-slot-1{left:25%}.ek-fixed-slot-2{left:50%}.ek-fixed-slot-3{left:75%}
 /* Keep the already-fixed directory shortcuts below the new header. */
