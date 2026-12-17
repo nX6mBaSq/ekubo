@@ -181,6 +181,31 @@ main #arrival .more .arrival-more-label span{text-shadow:0 1px #703248}
 main #soon .soon-carousel .soon-date :is(b,span){font-weight:800!important}
 main #soon .soon-carousel .soon-name{font-weight:800!important}
 </style>
+<style id="home-ranking-type">
+/* Homepage only: retain the approved artwork, positioning, and Mincho family. */
+@font-face{font-family:EkuboSiteMincho;src:url("assets/home-type/home-mincho-550.woff") format("woff");font-style:normal;font-weight:550;font-display:swap}
+@font-face{font-family:EkuboSiteMincho;src:url("assets/home-type/home-mincho-650.woff") format("woff");font-style:normal;font-weight:650;font-display:swap}
+main #arrival .more .arrival-more-label{
+ font-weight:650!important;
+ font-size:clamp(12px,3.30cqw,28px);
+}
+main #arrival .more .arrival-more-label span{
+ font-size:clamp(15.95px,4.4225cqw,37.7px);
+}
+main #soon .ek-type-soon>.ek-type-label:nth-child(4),
+main #soon .ek-type-soon-more>.ek-type-label,
+main #ranking .ek-type-ranking:not(.ek-type-ranking-0)>.ek-type-label,
+main #ranking :is(.tabs button,.picks button .rank-name){
+ font-weight:550!important;
+}
+/* Individual medal backgrounds used outside the full weekly illustration.
+   These lossless variants strengthen only the existing rank ink at its original size. */
+main #ranking{
+ --ek-rank-card-1:url("assets/home-type/rank-medal-1-ink.png");
+ --ek-rank-card-2:url("assets/home-type/rank-medal-2-ink.png");
+ --ek-rank-card-3:url("assets/home-type/rank-medal-3-ink.png");
+}
+</style>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
