@@ -1,0 +1,45 @@
+/* Homepage only: artwork reconstructed from the approved visual, with live labels and controls. */
+body#top main #category{padding-block-start:1.45cqw;padding-block-end:2.25cqw}
+body#top main #category h2{
+  display:block;position:relative;width:83.4cqw;aspect-ratio:593/140;
+  margin:0 auto 1.1cqw;padding:0;border:0;box-shadow:none;
+  background:transparent url(assets/home-genre-glass/heading.webp) center/100% 100% no-repeat;
+}
+body#top main #category h2>svg,body#top main #category h2 small,
+body#top main #category h2>.ek-art-type{display:none}
+body#top main #category h2>span{
+  display:block;position:absolute;inset:45% 0 20%;width:auto;height:auto;
+  clip-path:none;overflow:visible;white-space:nowrap;text-align:center;
+  color:#a00c38;
+  font:700 clamp(11px,4.47cqw,39px)/1.24 RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif;
+  letter-spacing:.015em;text-shadow:none;-webkit-text-stroke:0;
+}
+body#top main #category .genres{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:.55cqw;
+  margin-inline:-.95cqw;
+}
+body#top main #category .genres>button[data-cat]{
+  position:relative;display:flex;flex-direction:column;
+  justify-content:flex-start;align-items:center;min-width:0;aspect-ratio:205/190;overflow:visible;
+  gap:.35cqw;padding:4.1cqw 0 0;margin:0;border:0;border-radius:4.6cqw;
+  box-shadow:none;background:transparent url(assets/home-genre-glass/frame.webp) center/100% 100% no-repeat;
+  color:#9d143e;font:700 clamp(8.5px,2.64cqw,22.8px)/1.2 RefMincho,"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-weight:700!important;white-space:nowrap;text-shadow:none;
+}
+body#top main #category .genres>button[data-cat]::before,
+body#top main #category .genres>button[data-cat]::after{content:none}
+body#top main #category .genres>button[data-cat]>span{
+  width:55%;height:12.6cqw;max-width:none;flex:none;margin:0 0 .75cqw;filter:none;
+  mask-image:none;border-radius:0;background-image:var(--genre-glass-icon)!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+}
+body#top main #category .genres>button[data-cat]:focus-visible{outline:2px solid #a00c38;outline-offset:-2px}
+body#top main #category [data-cat="0"]{--genre-glass-icon:url(assets/home-genre-glass/character.webp)}
+body#top main #category [data-cat="1"]{--genre-glass-icon:url(assets/home-genre-glass/cosme.webp)}
+body#top main #category [data-cat="2"]{--genre-glass-icon:url(assets/home-genre-glass/apparel.webp)}
+body#top main #category [data-cat="3"]{--genre-glass-icon:url(assets/home-genre-glass/interior.webp)}
+body#top main #category [data-cat="4"]{--genre-glass-icon:url(assets/home-genre-glass/accessories.webp)}
+body#top main #category [data-cat="5"]{--genre-glass-icon:url(assets/home-genre-glass/food.webp)}
+body#top main #category [data-cat="6"]{--genre-glass-icon:url(assets/home-genre-glass/stationery.webp)}
+body#top main #category [data-cat="7"]{--genre-glass-icon:url(assets/home-genre-glass/bags.webp)}
+body#top main #category [data-cat="8"]{--genre-glass-icon:url(assets/home-genre-glass/misc.webp)}
