@@ -1,5 +1,5 @@
 /* Only this new group-product route; the shared chrome and selection grid stay untouched. */
-body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75cqw,12px);--shop-control:clamp(13px,3.72cqw,24px);padding-bottom:3cqw}
+body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75cqw,12px);--shop-control:clamp(13px,3.6vw,17px);padding-bottom:3cqw}
 .group-products-page .group-final-heading{width:44%;margin-top:1.8cqw}
 .group-products-page .group-divider{width:54.4%;margin:1.7cqw auto 0}
 .group-products-page .group-final-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65cqw;margin:0 3.85cqw 3.05cqw}
