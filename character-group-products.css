@@ -1,0 +1,29 @@
+/* Only this new group-product route; the shared chrome and selection grid stay untouched. */
+body.group-products-page main{--shop-gold:#b69a58;--shop-chamfer:clamp(7px,1.75cqw,12px);--shop-control:clamp(13px,3.72cqw,24px);padding-bottom:3cqw}
+.group-products-page .group-final-heading{width:44%;margin-top:1.8cqw}
+.group-products-page .group-divider{width:54.4%;margin:1.7cqw auto 3cqw}
+.group-products-page .group-final-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65cqw;margin:0 3.85cqw 3.05cqw}
+.group-products-page .group-final-actions :is(a,button){height:auto;min-height:clamp(34px,7.1cqw,47px);font-size:var(--shop-control);border-color:var(--shop-gold);background:var(--group-bg)}
+.group-products-page .group-final-actions button[aria-pressed=true]{background:#f8e9e5}
+.group-products-page .gp-chevron{display:inline-block;width:.43em;height:.43em;box-sizing:border-box;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);vertical-align:.18em;margin-inline-start:.38em}
+.gp-list{margin-inline:3.85cqw}
+.gp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:33px;padding:0 .7cqw .4cqw;border-bottom:1px solid var(--shop-gold)}
+.gp-toolbar h2{margin:0;font-size:var(--shop-control);line-height:1.2;font-weight:550!important}
+.gp-sort{position:relative;display:flex;align-items:center}
+.gp-sort select{box-sizing:border-box;min-height:38px;padding:0 1.08em 0 .12em;border:0;background:transparent;appearance:none;color:inherit;font-size:var(--shop-control);font-weight:550!important;cursor:pointer}
+.gp-sort>.gp-chevron{font-size:var(--shop-control);position:absolute;right:.17em;pointer-events:none}
+.gp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.95cqw 4.22cqw;margin:3.03cqw 1.35cqw 0}
+.gp-item{min-width:0;position:relative;display:flex;flex-direction:column;align-items:stretch}
+.gp-photo{width:100%;aspect-ratio:1 / 1;position:relative;box-sizing:border-box;display:block;background:var(--group-bg);overflow:hidden;text-decoration:none}
+.gp-photo::after{content:"";position:absolute;inset:0;border:clamp(11px,3.05cqw,20px) solid transparent;border-image:url("assets/character-directory-antique-frame.png") 84 stretch;filter:contrast(1.12) saturate(1.11);box-sizing:border-box;pointer-events:none}
+.gp-photo img{display:block;width:100%;height:100%;object-fit:contain;clip-path:polygon(var(--shop-chamfer) 0,calc(100% - var(--shop-chamfer)) 0,100% var(--shop-chamfer),100% calc(100% - var(--shop-chamfer)),calc(100% - var(--shop-chamfer)) 100%,var(--shop-chamfer) 100%,0 calc(100% - var(--shop-chamfer)),0 var(--shop-chamfer))}
+.gp-name{margin:.85cqw 0 0;text-align:center;font-size:clamp(13px,3.48cqw,22px);line-height:1.38;font-weight:550!important;overflow-wrap:anywhere}
+.gp-favorite{position:absolute;top:1.4cqw;right:1.4cqw;box-sizing:border-box;width:clamp(27px,6.25cqw,40px);aspect-ratio:1;border:0;border-radius:50%;background:#fffdf9;color:#821b2b;padding:clamp(4px,1.02cqw,7px);cursor:pointer;display:grid;place-items:center}
+.gp-favorite svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gp-favorite[aria-pressed=true] svg{fill:#e3a9bb}
+.gp-favorite::after{content:"";position:absolute;inset:-4px}
+.group-products-page :is(.gp-photo,.gp-favorite,.gp-sort select):focus-visible{outline:2px solid #8e3c54;outline-offset:-2px}
+.gp-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#group-products-sentinel{height:1px}
+/* Product names have the same type size across cards, with a two-line maximum. */
+.gp-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
