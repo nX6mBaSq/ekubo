@@ -23,8 +23,10 @@ if(!contactRoute&&setting?.[2]!=="lip"){
  const hint=name+(type==="items"?"・ブランドを検索":"の商品を検索");
  document.querySelector(".search").classList.add("localized");
  document.querySelector('label[for="query"]').textContent=hint+"（商品名・ブランド名）";
- q.placeholder=hint;
+ q.placeholder="この一覧の商品を検索";
 }
+document.querySelector(".search").classList.add("localized");
+q.placeholder="この一覧の商品を検索";
 document.title=heading.textContent+(preview?"（確認用）":"")+"｜えくぼの可愛いもの図鑑";
 const catalogBack=(type==="brands"?"cosme-brands.html":"cosme.html")+"?v=20261215-cosme-autopreview";
 document.querySelector("#back").href=preview&&params.get("source")!=="catalog"?"cosme-preview-index.html?v=20261215-cosme-full-preview#"+(type==="brands"?"brands":"genres"):catalogBack;
@@ -141,7 +143,11 @@ function appendBatch(){
  cursor=Math.min(pool.length,cursor+6);rail.append(batch);
  if(cursor<pool.length&&rail.lastElementChild)observer?.observe(rail.lastElementChild);
 }
-if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:rail,rootMargin:"0px 120px 0px 0px",threshold:.15});
+if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:null,rootMargin:"0px 0px 160px 0px",threshold:.15});
+// Keep viewport-based loading active even if the observer callback is delayed.
+window.addEventListener("scroll",()=>{
+ if(!rail.hidden&&cursor<pool.length&&rail.lastElementChild?.getBoundingClientRect().top<=window.innerHeight+160)appendBatch();
+},{passive:true});
 function render(){
  observer?.disconnect();rail.replaceChildren();rail.scrollLeft=0;cursor=0;
  const scoped=[...seen.values()].filter(inScope);
@@ -153,8 +159,6 @@ function render(){
  rail.hidden=pool.length===0||popular; if(!rail.hidden)appendBatch();
  status.textContent=empty.hidden?"表示を更新しました。":empty.textContent;
 }
-rail.addEventListener("scroll",()=>{if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-100)appendBatch();},{passive:true});
-rail.addEventListener("keydown",e=>{if(e.target!==rail||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const c=rail.firstElementChild;if(c)rail.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(c.getBoundingClientRect().width+10),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 for(const b of document.querySelectorAll("[data-f]"))b.addEventListener("click",()=>{filter=b.dataset.f;for(const f of document.querySelectorAll("[data-f]"))f.setAttribute("aria-pressed",String(f===b));render()});
 q.addEventListener("input",render);document.querySelector("form.search").addEventListener("submit",e=>{e.preventDefault();render()});
 order.addEventListener("change",()=>{order.dataset.order=order.value;render()});render();

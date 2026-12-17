@@ -141,14 +141,18 @@ function card(p){
  art.append(photo,heart,label,actions);return art;
 }
 let pool=[],position=0,observer;
-function sizeNext(){const show=!rail.hidden&&(position<pool.length||rail.scrollLeft+rail.clientWidth+3<rail.scrollWidth);for(const a of next)a.hidden=!show;}
+function sizeNext(){for(const a of next)a.hidden=true;}
 function append(){
  if(position>=pool.length){sizeNext();return;}observer?.disconnect();
  const frag=document.createDocumentFragment();for(const p of pool.slice(position,position+6))frag.append(card(p));
  position=Math.min(pool.length,position+6);rail.append(frag);
  if(position<pool.length&&rail.lastElementChild)observer?.observe(rail.lastElementChild);sizeNext();
 }
-if("IntersectionObserver" in window)observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))append()},{root:rail,rootMargin:"0px 85px 0px 0px",threshold:.15});
+if("IntersectionObserver" in window)observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))append()},{root:null,rootMargin:"0px 0px 160px 0px",threshold:.15});
+// Keep viewport-based loading active even if the observer callback is delayed.
+window.addEventListener("scroll",()=>{
+ if(!rail.hidden&&position<pool.length&&rail.lastElementChild?.getBoundingClientRect().top<=window.innerHeight+160)append();
+},{passive:true});
 function render(){
  const t=headingText();title.textContent=t;title.className=t==="新着カラコン"?"sr":"lens-title";
  if(isResult)document.title=t+"｜えくぼの可愛いもの図鑑";
@@ -172,15 +176,7 @@ for(const b of buttons)b.addEventListener("click",()=>{
  navigate(chosen,q.value);
 });
 q.addEventListener("input",render);document.querySelector(".lens-search").addEventListener("submit",e=>{e.preventDefault();navigate(state,q.value);});
-function step(n){const c=rail.firstElementChild;if(!c)return;const dx=c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollBy({left:n*dx,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
-for(const b of next)b.addEventListener("click",()=>step(1));
-rail.addEventListener("keydown",e=>{if(e.target===rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();step(e.key==="ArrowRight"?1:-1);}});
-let gesture=null,blocked=false;
-rail.addEventListener("pointerdown",e=>{gesture={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:rail.scrollLeft};blocked=false;},{capture:true,passive:true});
-rail.addEventListener("pointermove",e=>{if(gesture?.id===e.pointerId&&(Math.abs(e.clientX-gesture.x)>8||Math.abs(e.clientY-gesture.y)>8))blocked=true;},{capture:true,passive:true});
-rail.addEventListener("pointercancel",()=>{blocked=true;gesture=null;},{capture:true,passive:true});
-rail.addEventListener("click",e=>{if(e.detail!==0&&blocked&&e.target.closest("a.photo,a.buy")){e.preventDefault();e.stopImmediatePropagation();}gesture=null;},{capture:true});
-rail.addEventListener("scroll",()=>{if(gesture&&Math.abs(rail.scrollLeft-gesture.scroll)>8)blocked=true;if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-90)append();else sizeNext();},{passive:true});
+
 render();
 if(!isPreview&&endpoint)fetch(endpoint+"/counts",{credentials:"omit",cache:"no-store",headers:{Accept:"application/json"}}).then(r=>{if(!r.ok)throw Error("counts unavailable");return r.json();}).then(d=>{readCounts(d.counts??d);countState="ready";if(state.sort==="popular")render();}).catch(()=>{countState="off";if(state.sort==="popular")render();});
 })();

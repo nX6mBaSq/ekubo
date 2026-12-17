@@ -7,7 +7,7 @@ const rows=config?.[type]||[], current=rows[index], byBrand=type==="brands"||par
 const name=current?.[0]||config?.label||"商品一覧", heading=document.querySelector("#title"), q=document.querySelector("#query");
 heading.textContent=config?name+"から探す":name;
 const hint=name+(type==="brands"?"の商品を検索":"・ブランドを検索");
-q.placeholder=hint;document.querySelector('label[for="query"]').textContent=hint;
+q.placeholder="この一覧の商品を検索";document.querySelector('label[for="query"]').textContent=hint;
 const units=[...heading.textContent].reduce((n,c)=>n+(/[\u0020-\u007e]/.test(c)?(c===" "?.34:.64):1),0);
 heading.style.setProperty("--title-size",Math.min(5.65,44/units)+"cqw");
 document.title=heading.textContent+"｜えくぼの可愛いもの図鑑";
@@ -80,8 +80,12 @@ function appendBatch(){
  cursor=Math.min(pool.length,cursor+6);rail.append(batch);
  if(cursor<pool.length&&rail.lastElementChild)observer?.observe(rail.lastElementChild);
 }
-if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:rail,rootMargin:"0px 120px 0px 0px",threshold:.15});
+if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},{root:null,rootMargin:"0px 0px 160px 0px",threshold:.15});
 
+// Keep viewport-based loading active even if the observer callback is delayed.
+window.addEventListener("scroll",()=>{
+ if(!rail.hidden&&cursor<pool.length&&rail.lastElementChild?.getBoundingClientRect().top<=window.innerHeight+160)appendBatch();
+},{passive:true});
 function render(){
  observer?.disconnect();rail.replaceChildren();rail.scrollLeft=0;cursor=0;pool=currentData.filter(matchFilter);
  pool.sort(order.value==="popular"?(a,b)=>(preview?(b.index*11%23)-(a.index*11%23):(Number(counts[b.id])||0)-(Number(counts[a.id])||0))||newest(a,b):newest);
@@ -89,8 +93,6 @@ function render(){
  rail.hidden=!pool.length;if(!rail.hidden)appendBatch();
  status.textContent=empty.hidden?(order.value==="popular"&&!preview?"この端末のクリックで並び替えました。":"表示を更新しました。"):empty.textContent;
 }
-rail.addEventListener("scroll",()=>{if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-100)appendBatch();},{passive:true});
-rail.addEventListener("keydown",e=>{if(e.target!==rail||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const c=rail.firstElementChild;if(c)rail.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(c.getBoundingClientRect().width+10),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 for(const b of document.querySelectorAll("[data-f]"))b.addEventListener("click",()=>{filter=b.dataset.f;for(const f of document.querySelectorAll("[data-f]"))f.setAttribute("aria-pressed",String(f===b));render()});
 q.addEventListener("input",render);document.querySelector("form.search").addEventListener("submit",e=>{e.preventDefault();render()});
 order.addEventListener("change",()=>{order.dataset.order=order.value;render()});render();

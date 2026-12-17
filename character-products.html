@@ -11,8 +11,9 @@
 <script defer src="character-registry.js"></script>
 <script defer src="character-catalog.js"></script>
 <script defer src="character-products.js?v=20261216-back-nav"></script>
-<link rel="stylesheet" href="character-back-nav.css?v=20261216-back-nav"></head>
-<body>
+<link rel="stylesheet" href="character-back-nav.css?v=20261216-back-nav"><link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217"><script src="ekubo-fixed-menu.js?v=20261217" defer></script><link rel="stylesheet" href="ekubo-middle.css?v=20261217a">
+</head>
+<body data-ek-middle="character-products">
 <main class="catalog">
   <header class="catalog-header">
     <div class="lace" aria-hidden="true"></div>
@@ -21,9 +22,9 @@
   </header>
   <div id="catalogue-view" class="catalogue-view" hidden>
     <div class="catalogue-pages">
-      <form class="product-search" role="search">
-        <label class="sr" for="product-query">商品を検索（例：バッグ、ポーチ）</label>
-        <div class="search-field"><input id="product-query" type="search" autocomplete="off" placeholder="商品を検索（例：バッグ、ポーチ）"></div>
+      <form class="product-search" role="search" aria-label="このキャラクターの商品を検索">
+        <label class="sr" for="product-query">このキャラクターの商品を検索</label>
+        <div class="search-field"><input id="product-query" type="search" autocomplete="off" placeholder="このキャラクターの商品を検索"></div>
         <button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="m15 15 5 5"/></svg></button>
       </form>
       <div class="filters">

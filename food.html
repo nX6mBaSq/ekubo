@@ -13,7 +13,8 @@ dialog{border:1px solid #cf9ba8;box-shadow:0 14px 50px #6d334443;background:#fff
 dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762437;background:#fff8ee;border-radius:50%;width:38px;height:38px;font:inherit;float:right;cursor:pointer}
 h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.4em}li+li{margin-top:.5em}.result-group{font:inherit;color:inherit;border:1px solid #d6a5ad;background:transparent;border-radius:10px;padding:.35em .75em;cursor:pointer}
 </style><link rel="stylesheet" href="genre-home-nav.css">
-</head><body><nav class="genre-home-nav" aria-label="サイトのトップ"><a href="./#top"><span aria-hidden="true">‹</span> トップに戻る</a></nav>
+<link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217"><script src="ekubo-fixed-menu.js?v=20261217" defer></script><link rel="stylesheet" href="ekubo-middle.css?v=20261217a">
+</head><body data-ek-middle="directory"><nav class="genre-home-nav" aria-label="サイトのトップ"><a href="./#top"><span aria-hidden="true">‹</span> トップに戻る</a></nav>
 <main class="directory">
 <img class="art" src="food-items-reference.jpg?v=20261215-food" width="768" height="1536" alt="" fetchpriority="high">
 <h1 class="sr">お菓子・食品から探す</h1><p class="sr">お気に入りのお菓子や食品を探せます。</p>
@@ -35,7 +36,7 @@ h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.
 <button class="spot" type="button" style="left:50.78125%;top:83.07291666666667%;width:42.447916666666664%;height:3.125%" data-choice="filter:1"><span class="sr">SALEのみ</span></button>
 <button class="spot" type="button" style="left:6.770833333333333%;top:87.04427083333333%;width:42.447916666666664%;height:3.125%" data-choice="filter:2"><span class="sr">新作お菓子・食品</span></button>
 <button class="spot" type="button" style="left:50.78125%;top:87.04427083333333%;width:42.447916666666664%;height:3.125%" data-choice="filter:3"><span class="sr">ギフト</span></button></nav>
-<nav aria-label="戻る"><a class="spot" style="left:25.78125%;top:91.47135416666667%;width:48.307291666666664%;height:3.5807291666666665%" href="./?v=20261215-food#top"><span class="sr">トップに戻る</span></a></nav></main>
+<nav aria-label="戻る"><a data-ek-art-cover aria-hidden="true" tabindex="-1" class="spot" style="left:25.78125%;top:91.47135416666667%;width:48.307291666666664%;height:3.5807291666666665%" href="./?v=20261215-food#top"><span class="sr">トップに戻る</span></a></nav></main>
 <dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
 <script src="data.js"></script><script>
 const sets={"items":[["クッキー・焼き菓子","クッキー|焼き菓子|フィナンシェ|マドレーヌ"],["チョコレート","チョコ|ショコラ"],["キャンディ・グミ","キャンディ|グミ|飴"],["ケーキ・スイーツ","ケーキ|プリン|スイーツ|マカロン"],["缶入りお菓子","缶入り|クッキー缶|お菓子缶"],["和菓子","和菓子|最中|まんじゅう|羊羹|大福"],["紅茶・コーヒー","紅茶|コーヒー|珈琲"],["ドリンク","ドリンク|ジュース|飲料"],["パン・ジャム","パン|ジャム"],["食品・調味料","食品|調味料|餅"],["お菓子ギフト","ギフト|詰め合わせ|贈り物"],["その他",""]],"collabs":[["サンリオ","サンリオ|キティ|マイメロ|シナモロール|キキララ|クロミ|ポムポムプリン|シュガーバニーズ"],["ディズニー","ディズニー|ミッキー|ミニー|プーさん"],["ちいかわ","ちいかわ|ハチワレ|モモンガ"],["サンエックス","サンエックス|サンX|san-x|リラックマ|すみっコぐらし"],["ナルミヤキャラクターズ","ナルミヤ|ベリエ|ナカムラくん|エンジェルブルー"],["スヌーピー","スヌーピー|snoopy|peanuts"],["ミッフィー","ミッフィー|miffy"],["ジブリ","ジブリ|トトロ|ポニョ"],["ムーミン","ムーミン|moomin"],["モンチッチ","モンチッチ|monchhichi"],["食玩・おまけ付き","食玩|おまけ|付録"],["その他のコラボ",""]]};

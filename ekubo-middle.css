@@ -1,0 +1,49 @@
+/* Spacing and overlapping controls inside the existing subpages only. */
+body[data-ek-middle]{--ek-lace-trim:min(8.48vw,73.27px)}
+body[data-ek-middle] [data-ek-hide],body[data-ek-middle] nav[aria-label="下部のナビゲーション"].character-back-bar{display:none!important}
+body[data-ek-middle] .character-back-bar{justify-content:flex-end}
+body[data-ek-middle] .character-back-bar>a[href="./#top"]{display:none}
+body[data-ek-middle] .character-back-cover .character-back-bar{display:none}
+body[data-ek-middle] a[data-ek-art-cover]{pointer-events:none}
+body[data-ek-middle] a[data-ek-art-cover]::before{content:"";position:absolute;inset:-.8cqw -1.6cqw;z-index:4;background:var(--character-paper,#fef4e8)}
+body[data-ek-middle] .genre-home-nav:not(.directory-top-actions){display:none}
+body[data-ek-middle] .genre-home-nav.directory-top-actions>a{display:none}
+body[data-ek-middle] .genre-home-nav.directory-top-actions{padding-inline:4.25cqw}
+body[data-ek-middle] .genre-home-nav.directory-top-actions::after{display:none!important}
+body[data-ek-middle] .genre-home-nav.directory-top-actions.is-pinned{margin-block-end:0!important}
+body[data-ek-middle="directory"] .directory,
+body[data-ek-middle="group"] main>header.piece,
+body[data-ek-middle="products"] .list-page>.hero,
+body[data-ek-middle="lenses"] .lens-page>.lens-hero{
+  margin-top:calc(-1 * var(--ek-lace-trim));
+  clip-path:inset(var(--ek-lace-trim) 0 0);
+}
+body[data-ek-middle="directory"] .shell>.directory{
+  clip-path:inset(var(--ek-lace-trim) 0 var(--unused-bottom,0%));
+}
+body[data-ek-middle="group"] .character-back-bar:not(footer *){position:relative;z-index:1;padding-block:6px}
+body[data-ek-middle="character-products"] .catalog-header>.lace{display:none}
+body[data-ek-middle="character-products"] .catalog-header{padding:3cqw 4.1cqw 0}
+body[data-ek-middle="character-products"] .plaque{margin:0 auto 2cqw}
+body[data-ek-middle="character-products"] .catalog-header .character-back-bar{padding:0;min-height:28px}
+body[data-ek-middle="character-products"] .catalogue-pages{margin-top:3cqw}
+body[data-ek-middle="character-products"] .product-search{margin-inline:0}
+body[data-ek-middle="character-products"] .filters{margin:2.7cqw 0 3cqw}
+body[data-ek-middle="products"] .footer-nav,body[data-ek-middle="lenses"] .lens-page>.footer{display:none}
+body[data-ek-middle="products"] .search.localized input:placeholder-shown{font-size:min(3.15cqw,17px)}
+body[data-ek-middle="lenses"] .lens-search input{background:#fff;color:inherit}
+body[data-ek-middle="lenses"] .lens-search input::placeholder{color:inherit;opacity:1;font-size:3.15cqw}
+body[data-ek-middle="products"] .list-view>.track:not([hidden]),
+body[data-ek-middle="lenses"] .lens-page .rail:not([hidden]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;
+  grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;overscroll-behavior:auto;
+}
+body[data-ek-middle="products"] .list-view>.track>.card{aspect-ratio:4/5}
+body[data-ek-middle="products"] .track .photo{top:5.1%;height:auto;aspect-ratio:1}
+body[data-ek-middle="products"] .track .label{top:66%;height:17%;overflow:visible}
+body[data-ek-middle="products"] .track .label p,body[data-ek-middle="lenses"] .rail .card-label p{white-space:normal;overflow-wrap:anywhere}
+body[data-ek-middle="products"] .track .photo img,body[data-ek-middle="lenses"] .rail .photo img{object-fit:contain}
+body[data-ek-middle="lenses"] .rail>.card{aspect-ratio:5/8}
+body[data-ek-middle="lenses"] .rail .photo{height:auto;aspect-ratio:1}
+body[data-ek-middle="lenses"] .rail .card-label{top:64.7%;height:15%}
+body[data-ek-middle="lenses"] .rail-wrap .next,body[data-ek-middle="lenses"] .lens-page .next{display:none!important}

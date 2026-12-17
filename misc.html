@@ -13,7 +13,8 @@ dialog{border:1px solid #cf9ba8;box-shadow:0 14px 50px #6d334443;background:#fff
 dialog::backdrop{background:#6f3b4d44}.close{border:1px solid #d6a5ad;color:#762437;background:#fff8ee;border-radius:50%;width:38px;height:38px;font:inherit;float:right;cursor:pointer}
 h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.4em}li+li{margin-top:.5em}.result-group{font:inherit;color:inherit;border:1px solid #d6a5ad;background:transparent;border-radius:10px;padding:.35em .75em;cursor:pointer}
 </style><link rel="stylesheet" href="genre-home-nav.css">
-</head><body><nav class="genre-home-nav" aria-label="サイトのトップ"><a href="./#top"><span aria-hidden="true">‹</span> トップに戻る</a></nav>
+<link rel="stylesheet" href="ekubo-fixed-menu.css?v=20261217"><script src="ekubo-fixed-menu.js?v=20261217" defer></script><link rel="stylesheet" href="ekubo-middle.css?v=20261217a">
+</head><body data-ek-middle="directory"><nav class="genre-home-nav" aria-label="サイトのトップ"><a href="./#top"><span aria-hidden="true">‹</span> トップに戻る</a></nav>
 <main class="directory">
 <img class="art" src="misc-reference.jpg?v=20261215-misc" width="768" height="1536" alt="" fetchpriority="high">
 <h1 class="sr">その他雑貨から探す</h1><p class="sr">お気に入りの可愛い雑貨を探せます。</p>
@@ -32,7 +33,7 @@ h2{font-size:clamp(18px,5vw,24px);margin:.35rem 2rem .85rem 0}ul{padding-left:1.
 <button class="spot" style="left:50.520833333333336%;top:68.42447916666667%;width:45.052083333333336%;height:7.877604166666667%" type="button" data-choice="items:11"><span class="sr">その他</span></button></nav><nav aria-label="絞り込み"><button class="spot" style="left:6.770833333333334%;top:81.38020833333334%;width:42.317708333333336%;height:3.2552083333333335%" type="button" data-choice="filter:0"><span class="sr">すべて</span></button>
 <button class="spot" style="left:51.04166666666667%;top:81.38020833333334%;width:42.317708333333336%;height:3.2552083333333335%" type="button" data-choice="filter:1"><span class="sr">SALEのみ</span></button>
 <button class="spot" style="left:6.770833333333334%;top:85.41666666666667%;width:42.317708333333336%;height:3.2552083333333335%" type="button" data-choice="filter:2"><span class="sr">新作アイテム</span></button>
-<button class="spot" style="left:51.04166666666667%;top:85.41666666666667%;width:42.317708333333336%;height:3.2552083333333335%" type="button" data-choice="filter:3"><span class="sr">コラボ商品</span></button></nav><nav aria-label="戻る"><a class="spot" style="left:25.520833333333336%;top:89.97395833333334%;width:48.567708333333336%;height:3.580729166666667%" href="./?v=20261215-misc#top"><span class="sr">トップに戻る</span></a></nav></main>
+<button class="spot" style="left:51.04166666666667%;top:85.41666666666667%;width:42.317708333333336%;height:3.2552083333333335%" type="button" data-choice="filter:3"><span class="sr">コラボ商品</span></button></nav><nav aria-label="戻る"><a data-ek-art-cover aria-hidden="true" tabindex="-1" class="spot" style="left:25.520833333333336%;top:89.97395833333334%;width:48.567708333333336%;height:3.580729166666667%" href="./?v=20261215-misc#top"><span class="sr">トップに戻る</span></a></nav></main>
 <dialog id="results" aria-labelledby="result-title"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="result-title"></h2><div id="result-list"></div></dialog>
 <script src="data.js"></script><script>
 const sets={"items":[["ぬいぐるみ・マスコット","ぬいぐるみ|マスコット"],["ガチャガチャ","ガチャ|カプセルトイ"],["スクイーズ","スクイーズ|ぷにっこ|プニッコ"],["フィギュア","フィギュア"],["スマホ・PC周辺雑貨","スマホ|キーボード|マウス|ケーブル|PC周辺"],["旅行グッズ","旅行|トラベル|スーツケース"],["推し活グッズ","推し活|ぬい活|ぬい撮り|アクスタ"],["ハンドメイド雑貨","ハンドメイド|手芸"],["ペット用品","ペット|猫用|犬用|鳥用"],["生活便利グッズ","便利|収納|掃除|モップ"],["季節限定雑貨","季節限定|クリスマス|ハロウィン|正月"],["その他",""]]};
