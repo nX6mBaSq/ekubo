@@ -39,8 +39,16 @@ function arrivalPhotoCard(p){
  const label=p.name.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  return `<article><button class="product" data-item="${p.id}" aria-label="${label}の詳細">${photo(p)}</button></article>`
 }
-const arrivalCards=items.map(arrivalPhotoCard).join('')
-const arrivalCycle=arrivalCards+(items.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
+// These four editorial photos belong only to the home arrivals gallery.
+const arrivalListings=[
+ ['ミルモでポン！フィンガーパペット','milmo-puppets.jpg'],
+ ['エンジェルブルー クリスタルめじるしアクセサリー','angel-blue-crystal.jpg'],
+ ['はむにぎり ヘアクリップ','hamunigiri-hair-clips.jpg'],
+ ['サンリオキャラクターズ カードケースシリーズ','sanrio-card-cases.jpg']
+].map(([name,file],i)=>({id:1000+i,name,image:'assets/home-arrivals/'+file,color:'#fffdfb',category:0,brand:'',status:'NEW',date:''}))
+const homeProduct=id=>items[id]??arrivalListings.find(p=>p.id===id)
+const arrivalCards=arrivalListings.map(arrivalPhotoCard).join('')
+const arrivalCycle=arrivalCards+(arrivalListings.length%2?'<span class="arrival-spacer" aria-hidden="true"></span>':'')
 const repeatedArrival=arrivalCycle.replaceAll('<article>','<article aria-hidden="true">').replaceAll('<button ','<button tabindex="-1" ')
 // Japan's calendar date determines release-day labels; this is not a stock feed.
 const soonStatuses = new Set(['予約受付中','もうすぐ発売','本日発売','発売中'])
@@ -76,7 +84,7 @@ const content = [
  </div>
 </div>
 <button type="button" class="arrival-next-bottom" data-arrival-step="1" aria-label="次の新着商品へ" aria-controls="arrival-track">›</button>
-<div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}</div>`,
+<div class="arrival-track" id="arrival-track" role="region" aria-label="新着商品一覧" aria-describedby="arrival-hint" tabindex="0">${repeatedArrival}${arrivalCycle}${repeatedArrival}${repeatedArrival}</div>`,
  `<div class="genres">${categories.map((name,i)=>`<button data-cat="${i}"><span style="background:${colors[i]}"></span>${name}</button>`).join('')}</div>`,
  renderSoon(schedule.map(row=>{
  const [id,date,day,hour]=row
@@ -179,7 +187,7 @@ if(soonTrack){
 const arrivalTrack=$('#arrival-track')
 const arrivalPrevious=$('[data-arrival-step="-1"]')
 const arrivalNext=$('[data-arrival-step="1"]')
-const arrivalStride=Math.ceil(items.length/2)*2
+const arrivalStride=Math.ceil(arrivalListings.length/2)*2
 let arrivalStep=0, arrivalPeriod=0, arrivalLayoutPosition=0, arrivalIdle
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function wrapArrival(){
@@ -229,6 +237,83 @@ sizeArrival()
 if(typeof ResizeObserver==='function')new ResizeObserver(sizeArrival).observe(arrivalTrack)
 else window.addEventListener('resize',sizeArrival)
 const dialog=$('dialog')
+// Only the home arrival track autoplays. Reuse its existing repeated cards
+// and native scrolling so swipes, arrows and product taps still work.
+let arrivalVisible=false, arrivalFrame=0, arrivalLastFrame=0, arrivalPixels=0
+let arrivalPauseUntil=0, arrivalHover=false
+const arrivalPointers=new Set()
+function deferArrival(){
+ arrivalPauseUntil=performance.now()+2200
+}
+for(const button of document.querySelectorAll('[data-arrival-step]')){
+ button.addEventListener('click',deferArrival)
+}
+arrivalTrack.addEventListener('wheel',deferArrival,{passive:true})
+arrivalTrack.addEventListener('keydown',deferArrival)
+arrivalTrack.addEventListener('pointerdown',event=>{
+ arrivalPointers.add(event.pointerId)
+ deferArrival()
+},{passive:true})
+function releaseArrival(event){
+ if(arrivalPointers.delete(event.pointerId))deferArrival()
+}
+window.addEventListener('pointerup',releaseArrival,{passive:true})
+window.addEventListener('pointercancel',releaseArrival,{passive:true})
+window.addEventListener('blur',()=>{
+ arrivalPointers.clear()
+ arrivalHover=false
+ deferArrival()
+})
+arrivalTrack.addEventListener('pointerenter',event=>{
+ if(event.pointerType==='mouse')arrivalHover=true
+})
+arrivalTrack.addEventListener('pointerleave',event=>{
+ if(event.pointerType==='mouse')arrivalHover=false
+})
+function animateArrival(now){
+ arrivalFrame=0
+ if(!arrivalVisible||document.hidden||reducedMotion.matches)return
+ const elapsed=arrivalLastFrame?Math.min(now-arrivalLastFrame,50):0
+ arrivalLastFrame=now
+ if(arrivalPeriod>0&&arrivalTrack.scrollWidth>arrivalTrack.clientWidth&&
+    now>=arrivalPauseUntil&&!arrivalHover&&!arrivalPointers.size&&!dialog.open&&
+    !arrivalTrack.matches(':focus-visible')&&!arrivalTrack.querySelector(':focus-visible')){
+  arrivalPixels+=elapsed*0.020
+  const step=Math.floor(arrivalPixels)
+  if(step){
+   arrivalPixels-=step
+   arrivalTrack.scrollBy({left:step,behavior:'instant'})
+   wrapArrival()
+  }
+ }else arrivalPixels=0
+ arrivalFrame=requestAnimationFrame(animateArrival)
+}
+function syncArrivalAnimation(){
+ if(!arrivalVisible||document.hidden||reducedMotion.matches){
+  if(arrivalFrame)cancelAnimationFrame(arrivalFrame)
+  arrivalFrame=0
+  arrivalLastFrame=0
+  arrivalPixels=0
+ }else if(!arrivalFrame)arrivalFrame=requestAnimationFrame(animateArrival)
+}
+if(typeof IntersectionObserver==='function'){
+ new IntersectionObserver(([entry])=>{
+  arrivalVisible=entry.isIntersecting
+  syncArrivalAnimation()
+ }).observe(arrivalTrack)
+}else{
+ const updateArrivalVisibility=()=>{
+  const rect=arrivalTrack.getBoundingClientRect()
+  arrivalVisible=rect.bottom>0&&rect.top<window.innerHeight
+  syncArrivalAnimation()
+ }
+ window.addEventListener('scroll',updateArrivalVisibility,{passive:true})
+ window.addEventListener('resize',updateArrivalVisibility)
+ updateArrivalVisibility()
+}
+document.addEventListener('visibilitychange',syncArrivalAnimation)
+if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',syncArrivalAnimation)
+else if(reducedMotion.addListener)reducedMotion.addListener(syncArrivalAnimation)
 function openPanel(name,html,variant=''){
  dialog.dataset.variant=variant
  $('#panel').innerHTML=`<h3>${name}</h3>${html}`
@@ -237,7 +322,7 @@ function openPanel(name,html,variant=''){
 }
 $('.close').onclick=()=>dialog.close()
 $('.menu').onclick=()=>openPanel('メニュー',sections.map(([id,en,ja])=>`<a href="#${id}">${ja}</a>`).join(''))
-$('.fav').onclick=()=>openPanel('お気に入り',saved.size?grid([...saved].map(id=>items[id])):'<p>商品のハートを押すと、ここに表示されます。</p>')
+$('.fav').onclick=()=>openPanel('お気に入り',saved.size?grid([...saved].map(homeProduct).filter(Boolean)):'<p>商品のハートを押すと、ここに表示されます。</p>')
 $('form').onsubmit=e=>{
  e.preventDefault()
  const q=$('input').value.trim().toLowerCase()
@@ -255,7 +340,12 @@ document.addEventListener('click',e=>{
   if(dialog.open && $('h3').textContent==='お気に入り')$('.fav').click()
  }
  if(item){
-  const p=items[item]
+  const p=homeProduct(+item)
+  if(!p)return
+  if(p.id>=1000){
+   openPanel(p.name,`<div class="detail home-arrival-detail">${photo(p)}<p><button class="detail-save" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${icon('heart')} お気に入り</button></p></div>`)
+   return
+  }
   openPanel(p.name,`<div class="detail">${photo(p)}<p>${p.brand} ／ ${categories[p.category]}</p>${statusTag(p,true)}<p><button class="detail-save" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${icon('heart')} お気に入り</button></p><p>デザイン確認用のサンプルです。</p></div>`)
  }
  if(tab){
@@ -275,7 +365,7 @@ document.addEventListener('click',e=>{
  if(feature)openPanel(features[feature][1],grid(features[feature][2].map(id=>items[id])))
  if(more){
   if(more==='4')$('.features').innerHTML=banners(features.length)
-  else if(more==='0')openPanel('新着商品一覧',grid(items),'arrivals')
+  else if(more==='0')openPanel('新着商品一覧',grid(arrivalListings),'arrivals')
   else openPanel(more==='3'?'週間人気ランキング':sections[more][2],grid(more==='2'?schedule.map(([id])=>items[id]):items))
   if(more==='4')el.hidden=true
  }
