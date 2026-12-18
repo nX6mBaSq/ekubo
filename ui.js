@@ -239,8 +239,8 @@ else window.addEventListener('resize',sizeArrival)
 const dialog=$('dialog')
 // Only the home arrival track autoplays. Reuse its existing repeated cards
 // and native scrolling so swipes, arrows and product taps still work.
-let arrivalVisible=false, arrivalFrame=0, arrivalLastFrame=0, arrivalPixels=0
-let arrivalPauseUntil=0, arrivalHover=false
+let arrivalFrame=0, arrivalLastFrame=0, arrivalPixels=0
+let arrivalPauseUntil=0
 const arrivalPointers=new Set()
 function deferArrival(){
  arrivalPauseUntil=performance.now()+2200
@@ -261,56 +261,36 @@ window.addEventListener('pointerup',releaseArrival,{passive:true})
 window.addEventListener('pointercancel',releaseArrival,{passive:true})
 window.addEventListener('blur',()=>{
  arrivalPointers.clear()
- arrivalHover=false
  deferArrival()
-})
-arrivalTrack.addEventListener('pointerenter',event=>{
- if(event.pointerType==='mouse')arrivalHover=true
-})
-arrivalTrack.addEventListener('pointerleave',event=>{
- if(event.pointerType==='mouse')arrivalHover=false
 })
 function animateArrival(now){
  arrivalFrame=0
- if(!arrivalVisible||document.hidden||reducedMotion.matches)return
+ if(document.hidden||reducedMotion.matches)return
  const elapsed=arrivalLastFrame?Math.min(now-arrivalLastFrame,50):0
  arrivalLastFrame=now
  if(arrivalPeriod>0&&arrivalTrack.scrollWidth>arrivalTrack.clientWidth&&
-    now>=arrivalPauseUntil&&!arrivalHover&&!arrivalPointers.size&&!dialog.open&&
+    now>=arrivalPauseUntil&&!arrivalPointers.size&&!dialog.open&&
     !arrivalTrack.matches(':focus-visible')&&!arrivalTrack.querySelector(':focus-visible')){
-  arrivalPixels+=elapsed*0.020
+  arrivalPixels+=elapsed*0.025
   const step=Math.floor(arrivalPixels)
   if(step){
    arrivalPixels-=step
-   arrivalTrack.scrollBy({left:step,behavior:'instant'})
+   arrivalTrack.scrollLeft+=step
    wrapArrival()
   }
  }else arrivalPixels=0
  arrivalFrame=requestAnimationFrame(animateArrival)
 }
 function syncArrivalAnimation(){
- if(!arrivalVisible||document.hidden||reducedMotion.matches){
+ if(document.hidden||reducedMotion.matches){
   if(arrivalFrame)cancelAnimationFrame(arrivalFrame)
   arrivalFrame=0
   arrivalLastFrame=0
   arrivalPixels=0
  }else if(!arrivalFrame)arrivalFrame=requestAnimationFrame(animateArrival)
 }
-if(typeof IntersectionObserver==='function'){
- new IntersectionObserver(([entry])=>{
-  arrivalVisible=entry.isIntersecting
-  syncArrivalAnimation()
- }).observe(arrivalTrack)
-}else{
- const updateArrivalVisibility=()=>{
-  const rect=arrivalTrack.getBoundingClientRect()
-  arrivalVisible=rect.bottom>0&&rect.top<window.innerHeight
-  syncArrivalAnimation()
- }
- window.addEventListener('scroll',updateArrivalVisibility,{passive:true})
- window.addEventListener('resize',updateArrivalVisibility)
- updateArrivalVisibility()
-}
+// Start as the page renders, even when the gallery is below the fold.
+syncArrivalAnimation()
 document.addEventListener('visibilitychange',syncArrivalAnimation)
 if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',syncArrivalAnimation)
 else if(reducedMotion.addListener)reducedMotion.addListener(syncArrivalAnimation)
