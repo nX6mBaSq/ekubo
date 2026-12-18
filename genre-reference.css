@@ -1,0 +1,94 @@
+/* Only new genre routes load these additions. The four character references use their existing stylesheets untouched. */
+.genre-reference main [hidden]{display:none!important}
+.genre-reference .cd-title h1{inset-inline:10%;white-space:normal;text-align:center}
+.genre-reference .cd-groups{grid-auto-rows:minmax(max(44px,10.55cqw),auto)}
+.genre-reference .cd-groups .cd-group{grid-template-columns:26% minmax(0,1fr)}
+.genre-reference .cd-groups .cd-label{text-align:center;padding-inline:0;font-size:clamp(10px,3.02cqw,19px);white-space:nowrap;transform:translateY(1px)}
+.genre-reference .gr-entry-icon{display:block;width:100%;height:100%;object-fit:contain}
+.genre-reference .group-final-heading h1{white-space:normal;overflow-wrap:normal;text-wrap:balance}
+.genre-reference .group-tile{text-decoration:none}
+.genre-reference .group-grid .group-tile{min-height:max(44px,12.05cqw)}
+.genre-reference .group-grid .group-name{inset-inline:29% 8%;display:grid;place-items:center;font-size:clamp(11px,3.28cqw,21px);white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+.genre-reference .group-tile .gr-art{
+  position:absolute;left:7%;top:8%;width:23%;height:84%;object-fit:contain;pointer-events:none;background:none;
+}
+.genre-reference .gr-switch{font-size:clamp(11px,3.4cqw,21px);text-align:center;margin:0 var(--gutter) 3.1cqw}
+.genre-reference .gr-switch a{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-underline-offset:.25em}
+.genre-reference .gr-rail{min-height:35cqw}
+.genre-reference .gp-grid .gp-photo{width:100%}
+.genre-reference .gp-name button{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.17em}
+.genre-reference .gr-tail{height:1px}
+.genre-reference .gr-retail-menu{max-width:min(90vw,420px);border:1px solid #c6a76a;border-radius:12px;background:#fef9f3;color:#8e202e}
+.genre-reference .gr-retail-menu :is(button,a){display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.genre-reference .gr-retail-menu button{background:none;border:0;cursor:pointer}
+.genre-reference .gr-retail-menu::backdrop{background:#47293655}
+
+/* Reuse the exact existing pink/blue tile art. Only hide its original pearl/ribbon
+   at the icon location, so the distinctive new glass object sits in the same slot. */
+.genre-reference .group-tile::before{
+ content:"";position:absolute;left:7%;width:22%;top:19%;height:61%;
+ background-image:inherit;background-size:454.55% 163.93%;background-position:50% 49%;
+ -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+}
+.genre-reference .group-tile .gr-art{z-index:1;left:8%;width:20%;height:84%;top:8%}
+.genre-reference .group-name{z-index:1}
+.genre-reference .group-final-heading h1{
+  inset-inline:19%;font-size:clamp(11px,4.28cqw,25px);align-content:center;line-height:1.1;
+}
+.genre-reference .group-products-page .group-final-heading h1{inset-inline:21%}
+.genre-reference .group-final-heading.gr-long-heading h1{font-size:clamp(11px,3.3cqw,21px);inset-inline:18%;overflow-wrap:anywhere}
+.genre-reference .group-name{line-break:strict}
+.genre-reference .gr-name-part{display:inline-block;white-space:nowrap}
+.genre-reference .gr-tile-long .gr-name-part{white-space:normal}
+.genre-reference .group-tile::before{
+ left:4.5%;width:25%;top:15%;height:70%;
+ background-size:400% 142.86%;background-position:50% 50%;
+ -webkit-mask-image:none;mask-image:none;
+}
+.genre-reference .group-grid .group-name{text-wrap:wrap}
+.genre-reference .group-name>span{max-width:100%;min-width:0}
+.genre-reference .gr-name-part{max-width:100%}
+
+/* Feedback revision. Keep the earlier frame and gutters. Align against the
+   free text lane, not the combined icon-and-text bounding box. */
+.genre-reference .cd-groups .cd-group{
+ grid-template-columns:27% minmax(0,1fr);
+ column-gap:.75cqw;
+ padding-inline:1.55cqw 1.3cqw;
+}
+.genre-reference .cd-groups .cd-label{
+ text-align:center;
+ justify-self:stretch;
+ padding-inline:.25cqw;
+}
+.genre-reference .group-grid .group-name{
+ inset-inline:31% 7%;
+ justify-items:start;
+ text-align:start;
+}
+.genre-reference .group-grid .group-name>span{width:100%}
+.genre-reference .gr-select-actions{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1.07fr);
+ gap:1.7cqw;
+}
+.genre-reference .gr-select-actions>a{
+ padding-inline:.12em;
+ font-size:clamp(11px,3.36cqw,21px);
+}
+.genre-reference .gr-select-actions .gr-select-switch{
+ font-size:clamp(10.5px,3.16cqw,20px);
+ letter-spacing:-.025em;
+}
+.genre-reference .group-grid .group-tile .group-name{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+ text-align:left!important;
+}
+.genre-reference .group-grid .group-tile .group-name>span{
+ display:block;min-width:0;width:100%;text-align:left!important;
+}
+/* Interim release: display the site's original illustration slices without new artwork. */
+.genre-reference .gr-legacy-holder{display:grid;place-items:center;mix-blend-mode:darken}
+.genre-reference .gr-legacy-slice{width:100%;display:block;background-repeat:no-repeat;filter:brightness(1.105);
+  -webkit-mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent),linear-gradient(to bottom,transparent,black 5%,black 95%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
