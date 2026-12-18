@@ -91,6 +91,7 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
 .cd-glass .character-directory{--gutter:5.3cqw;--rail-gap:4.45cqw;--glass-corner:clamp(11px,3.75cqw,24px)}
 .cd-glass .cd-title{width:92%;margin:1.2cqw auto .6cqw;aspect-ratio:654/139;--cd-title-art:url("assets/directory-glass/title.webp")}
 .cd-glass .cd-title::before{clip-path:none;filter:none}
+.cd-glass .cd-title h1{transform:translateY(1px)}
 .cd-glass .cd-title::after,.cd-glass .cd-title-gold{display:none}
 .cd-glass .cd-groups{grid-auto-rows:max(38px,10.55cqw);gap:1.55cqw 3.1cqw}
 .cd-glass .cd-frame::after{
@@ -98,14 +99,22 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
   border-image:url("assets/directory-glass/frame.webp") 25 27 stretch;
   filter:none;
 }
-.cd-glass .cd-group{grid-template-columns:31% minmax(0,1fr);padding-inline:1.15cqw}
+.cd-glass .cd-group{
+  --cd-label-edge-space:1.15cqw;
+  grid-template-columns:31% minmax(0,1fr);
+  column-gap:var(--cd-label-edge-space);
+  padding-inline:var(--cd-label-edge-space);
+}
 .cd-glass .cd-icon{
   width:min(13.3cqw,100%);aspect-ratio:94/72;background:var(--glass-icon) center/contain no-repeat;
   mask-image:none;
 }
 .cd-glass .cd-label{
   display:block;min-width:0;width:100%;padding-inline:.5cqw;box-sizing:border-box;
-  font-size:clamp(11px,3.66cqw,23.5px);line-height:1.12;text-align:center;
+  font-size:calc(clamp(11px,3.66cqw,23.5px) - 2px);line-height:1.12;text-align:start;
+  /* The same start edge for every line, after the icon column. */
+  padding-inline-start:3cqw;
+  transform:translateY(1px);
 }
 .cd-glass .cd-ribbon-sticky{padding:1.75cqw 0 4.5cqw}
 .cd-glass .cd-ribbon-sticky::after{
