@@ -20,7 +20,7 @@ body#top>header form[role="search"]{
 body#top>header form[role="search"] input{
  flex:1;min-width:0;height:100%;background:transparent;box-shadow:none;
  padding:0 0 0 6.25%;border:0;font-size:clamp(12px,3.32cqw,28px);
- line-height:normal;color:#95113d;transform:translateY(1px);
+ line-height:normal;color:#95113d;transform:none;
 }
 body#top>header form[role="search"] input::placeholder{
  opacity:1;color:#95113d;font-weight:700!important;
@@ -108,3 +108,12 @@ body#top>header .home-hero-tagline>span{z-index:1;transform:translateY(-.45cqw)}
 /* Preserve the attached artwork as-is; clip only the surrounding screenshot. */
 body#top>header .home-hero-art>svg{position:absolute;display:block;height:auto;max-width:none;overflow:visible;pointer-events:none;filter:none}
 body#top>header svg.home-hero-tagline{aspect-ratio:529/78}
+
+
+/* The nine existing category labels are the weight reference. */
+body#top>header form[role="search"] input,
+body#top>header form[role="search"] input::placeholder,
+body#top main :is(#arrival,#category) h2>span{
+ font-weight:700!important;
+}
+body#top>header .home-hero-mark path{stroke:none!important}
