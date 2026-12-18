@@ -114,7 +114,7 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
   font-size:calc(clamp(11px,3.66cqw,23.5px) - 2px);line-height:1.12;text-align:start;
   /* The same start edge for every line, after the icon column. */
   padding-inline-start:3cqw;
-  transform:translateY(1px);
+  transform:none;
 }
 .cd-glass .cd-ribbon-sticky{padding:1.75cqw 0 4.5cqw}
 .cd-glass .cd-ribbon-sticky::after{
