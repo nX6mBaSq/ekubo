@@ -38,6 +38,9 @@ body#top>header form[role="search"] button svg{
 body#top>header form[role="search"]:focus-within{outline:2px solid #975567;outline-offset:1px}
 body#top>header .round:focus-visible{outline:2px solid #975567;outline-offset:-2px}
 body#top main #arrival{
+ /* Reallocate some of the gap below New Arrivals to the top. */
+ --arrival-block-offset:clamp(4px,1.52cqw,8px);
+ padding-block-start:var(--arrival-block-offset);
  --arrival-gallery-gap:2.75cqw;
  --arrival-more-face-inset:calc(83.5cqw / 6.24 * .1);
  --arrival-heading-gap:calc(var(--arrival-gallery-gap) + 1px - .05cqw);
@@ -60,7 +63,7 @@ body#top main #arrival h2>span{
 }
 body#top main #arrival .more{
  position:relative;isolation:isolate;display:block;width:83.5cqw;min-height:0;
- height:auto;aspect-ratio:6.24;margin:calc(var(--arrival-gallery-gap) - var(--arrival-more-face-inset)) auto 1.65cqw;padding:0;
+ height:auto;aspect-ratio:6.24;margin:calc(var(--arrival-gallery-gap) - var(--arrival-more-face-inset)) auto calc(1.65cqw - var(--arrival-block-offset));padding:0;
  background:none!important;border:none;box-shadow:none;
 }
 body#top main #arrival .more::after{content:none!important}
