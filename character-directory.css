@@ -114,7 +114,7 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
   font-size:calc(clamp(11px,3.66cqw,23.5px) - 2px);line-height:1.12;text-align:start;
   /* The same start edge for every line, after the icon column. */
   padding-inline-start:3cqw;
-  transform:none;
+  transform:translateY(var(--cd-label-ink-offset,1px));
 }
 .cd-glass .cd-ribbon-sticky{padding:1.75cqw 0 4.5cqw}
 .cd-glass .cd-ribbon-sticky::after{
@@ -125,3 +125,17 @@ body.character-directory-page{margin:0;color:#981b36;font:400 16px/1.25 EkuboDir
 .cd-glass .cd-product-grid{gap:4cqw 4.75cqw}
 .cd-glass .cd-product-grid .cd-card{scroll-margin-block-start:15cqw}
 .cd-glass .cd-products{padding-block-start:3.5cqw}
+
+/* Zero-size baseline anchors for glyph-only vertical centering. */
+.cd-glass .cd-label-baseline{display:inline-block;vertical-align:baseline;width:0;height:0;line-height:0;pointer-events:none}
+
+/* Small optical corrections after comparing each letter block to its frame. */
+.cd-glass .cd-label{transform:translateY(calc(var(--cd-label-ink-offset,0px) + var(--cd-label-optical,0px)))}
+.cd-glass .cd-group:is([href$="group=sanrio"],[href$="group=narumiya-characters"],[href$="group=monchhichi"]) {
+  --cd-label-optical:1px;
+}
+.cd-glass .cd-group:is([href$="group=disney"],[href$="group=lil"],[href$="group=moomin"],[href$="group=other"]) {
+  --cd-label-optical:.75px;
+}
+.cd-glass .cd-group[href$="group=miffy"]{--cd-label-optical:1.25px}
+.cd-glass .cd-group:is([href$="group=chiikawa"],[href$="group=hamunigiri"]) .cd-label{transform:none}
