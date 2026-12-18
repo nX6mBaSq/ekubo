@@ -8,23 +8,29 @@
 <link rel="stylesheet" href="ekubo-typography.css?v=20261217-mincho">
 <link rel="stylesheet" href="character-group-list.css?v=final-2141">
 <link rel="stylesheet" href="character-group-products.css?v=font-match-20261217">
+<link rel="stylesheet" href="character-product-unified.css?v=review1218">
+<script defer src="character-product-unified.js?v=review1218"></script>
 <script defer src="character-registry.js"></script>
 <script defer src="character-catalog.js"></script>
 <script defer src="genre-catalog.js"></script>
 <script defer src="ekubo-fixed-menu.js?v=20261217"></script>
 <script defer src="character-section-navigation.js?v=arrow-left-20261217"></script>
-<script defer src="character-group-products.js?v=gap-20261217"></script>
+<script defer src="character-group-products.js?v=unified-20261218"></script>
 </head>
 <body class="character-group-final group-products-page">
 <main>
   <header class="group-final-heading"><h1>キャラクター</h1></header>
-  <img class="group-divider" src="assets/group-final-divider.webp" width="273" height="31" alt="">
+  <img class="group-divider" src="assets/character-listing-ribbon.png" width="385" height="50" alt="">
   <div class="gp-controls">
     <nav class="group-final-actions" aria-label="一覧移動と絞り込み">
       <a href="characters.html?v=20261215-character-paper">← 戻る</a>
       <a id="group-character-link" href="character-group.html?group=other"><span><span class="gp-character-caption">キャラクター</span><span class="gp-chevron" aria-hidden="true"></span></span></a>
       <button id="group-sale" type="button" aria-pressed="false">SALEのみ</button>
     </nav>
+        <button class="gp-gacha" type="button" aria-pressed="false">
+      <svg class="gp-capsule" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cap-top" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffdbe7" stop-opacity=".6"/></linearGradient><linearGradient id="cap-bottom" x2="0%" y2="100%"><stop stop-color="#f38aaf"/><stop offset=".7" stop-color="#fbdde9"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="url(#cap-top)" stroke="#fff" stroke-width="1.3"/><path d="M2.5 16Q16 20 29.5 16a13.5 13.5 0 1 1-27 0Z" fill="url(#cap-bottom)" stroke="#fff" stroke-width="1.1"/><path d="M9 11q2-4 7-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>ガチャガチャ一覧</span><span class="gp-next" aria-hidden="true"></span>
+    </button>
     <div class="gp-toolbar">
       <h2 id="group-products-title">商品一覧</h2>
       <label class="gp-sort"><select id="group-sort" aria-label="商品の並べ替え">

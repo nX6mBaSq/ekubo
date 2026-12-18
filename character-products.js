@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const ui=window.ekuboUnifiedProducts;
   const registry = window.ekuboCharacterRegistry;
   const params = new URLSearchParams(location.search);
   const $ = id => document.getElementById(id);
@@ -23,6 +24,7 @@
     const query = new URLSearchParams({group,character:label,v:"20261216-character-mobile"});
     if(id) query.set("product",id);
     if(params.get("sale")==="1") query.set("sale","1");
+    if(new URLSearchParams(location.search).get("gacha")==="1")query.set("gacha","1");
     if(params.get("q")) query.set("q",params.get("q"));
     return "character-products.html?"+query;
   };
@@ -127,7 +129,7 @@
     const explicitRakuten=[raw.rakutenAffiliateUrl,raw.rakutenUrl,raw.rakuten,raw.affiliateUrl].map(safeHttp).find(u=>isRetailer(u,"rakuten"));
     const explicitAmazon=[raw.amazonAffiliateUrl,raw.amazonUrl,raw.amazon,raw.affiliateUrl].map(safeHttp).find(u=>isRetailer(u,"amazon"));
     return {
-      id,name,classification,media,tags,description:clean(raw.description),index,
+      id,name,classification,media,tags,gacha:ui.isGacha(raw),description:clean(raw.description),index,
       added:Date.parse(raw.addedAt || raw.registeredAt || raw.createdAt || (/^\d{4}-\d{2}-\d{2}/.test(raw.date)?raw.date:"") || "") || 0,
       popularity:Math.max(0,Number(raw.popularity ?? raw.clickCount) || 0),
       relatedIds:Array.isArray(raw.relatedIds)?raw.relatedIds.map(String):[],
@@ -220,7 +222,23 @@
     $("detail-view").append(article);
   }
   if(params.has("product")){detail();return;}
+  document.body.classList.add("character-group-final","group-products-page","individual-products-page");
+  document.body.removeAttribute("data-ek-middle");
+  document.querySelector("main").classList.remove("catalog");
+  $("plaque").className="group-final-heading";
+  const title=$("title"), n=[...label].length;
+  title.textContent=n>9?label.replace(/^(.{5})(.+)$/u,"$1\n$2"):label;
+  title.style.setProperty("--title-size",Math.min(n>9?3.25:4.7,32/Math.min(n,9))+"cqw");
+  title.classList.toggle("group-title-two-lines",n>9);
+  title.setAttribute("aria-label",label);
+  $("individual-divider").hidden=false;
+  $("individual-controls").hidden=false;
+  $("individual-character-link").href=back;
+  const individualSale=$("individual-sale"), individualSort=$("individual-sort");
+  const gacha=ui.setup($("individual-controls"),render);
   $("catalogue-view").hidden=false;
+  $("catalogue-view").classList.add("gp-list");
+  grid.classList.add("gp-grid");
   let current=[],cursor=0,railPool=[],railCursor=0,saleOnly=params.get("sale")==="1",sort="new",relatedBuilt=false,loopStart=null;
   query.value=params.get("q")?.slice(0,150) || "";
   query.maxLength=150;
@@ -261,7 +279,13 @@
   function appendBatch() {
     if(cursor>=current.length)return;
     const f=document.createDocumentFragment();
-    for(const p of current.slice(cursor,cursor+mainBatch))f.append(card(p));
+    for(const p of current.slice(cursor,cursor+mainBatch)){
+      const el=card(p);el.classList.add("gp-item");
+      el.querySelector(".product-photo").classList.add("gp-photo");
+      el.querySelector(".product-name").classList.add("gp-name");
+      el.querySelector(".favorite").classList.add("gp-favorite");
+      f.append(el);
+    }
     cursor=Math.min(current.length,cursor+mainBatch);grid.append(f);
     sentinel.hidden=cursor>=current.length;
     if(sentinel.hidden)drawRelated();
@@ -302,9 +326,11 @@
     continued=window.scrollY>0;
     current=[];cursor=0;railPool=[];railCursor=0;relatedBuilt=false;loopStart=null;related.hidden=true;
     saleButton.setAttribute("aria-pressed",String(saleOnly));
+    individualSale.setAttribute("aria-pressed",String(saleOnly));
+    individualSort.value=sort;
     sortButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===sort)));
     const terms=query.value.trim().normalize("NFKC").split(/\s+/).filter(Boolean).map(normalize);
-    current=groupCatalogue.filter(p=>(!saleOnly || p.sale) && terms.every(q=>normalize([p.name,...p.tags].join(" ")).includes(q)));
+    current=groupCatalogue.filter(p=>(!saleOnly || p.sale) && (!gacha()||p.gacha) && terms.every(q=>normalize([p.name,...p.tags].join(" ")).includes(q)));
     current.sort(sort==="popular"?(a,b)=>score(b)-score(a)||newest(a,b):newest);
     const note=$("result-note");
     note.hidden=Boolean(current.length);
@@ -314,13 +340,24 @@
     sortNote.textContent="人気データがまだないため、新着順で表示しています。";
     sentinel.hidden=!current.length;
     appendBatch();
+    if(!current.length){
+      for(let i=0;i<8;i++){
+        const card=document.createElement("div"), box=document.createElement("span");
+        card.className="gp-item";card.setAttribute("aria-hidden","true");
+        box.className="gp-photo";card.append(box);grid.append(card);
+      }
+    }
     if(continued&&!sentinel.hidden)io?.observe(sentinel);
   }
   const syncQuery=()=>{
     if(saleOnly)params.set("sale","1");else params.delete("sale");
     if(query.value.trim())params.set("q",query.value.trim());else params.delete("q");
-    const u=new URL(location.href);u.search=params.toString();history.replaceState(null,"",u);
+    const u=new URL(location.href);if(saleOnly)u.searchParams.set("sale","1");else u.searchParams.delete("sale");
+    if(query.value.trim())u.searchParams.set("q",query.value.trim());else u.searchParams.delete("q");
+    try{history.replaceState(null,"",u)}catch{}
   };
+  individualSale.addEventListener("click",()=>{saleOnly=!saleOnly;syncQuery();render();});
+  individualSort.addEventListener("change",()=>{sort=individualSort.value;render();});
   saleButton.addEventListener("click",()=>{saleOnly=!saleOnly;syncQuery();render();});
   sortButtons.forEach(b=>b.addEventListener("click",()=>{sort=b.dataset.order;render();}));
   query.addEventListener("input",()=>{syncQuery();render();});

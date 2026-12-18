@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const registry = window.ekuboCharacterRegistry;
   if (!registry) return;
+  const ui=window.ekuboUnifiedProducts;
   const params = new URLSearchParams(location.search);
   const [group, label] = registry.groups.find(([id]) => id === params.get("group")) ||
     registry.groups.find(([id]) => id === "other");
@@ -70,7 +71,7 @@
     if(seen.has(identity)||duplicate&&links.has(duplicate))continue;
     seen.add(identity);if(duplicate)links.add(duplicate);
     const src=safeUrl(p.image||p.imageUrl||p.images?.[0],true)?.href || "";
-    rows.push({id,key,name,href,src,sale:sale(p),added:date(p),score:Math.max(0,Number(p.popularity??p.clickCount)||0),index:rows.length});
+    rows.push({id,key,name,href,src,gacha:ui.isGacha(p),sale:sale(p),added:date(p),score:Math.max(0,Number(p.popularity??p.clickCount)||0),index:rows.length});
   }
   const get = (key, fallback) => {try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
   const put = (key,value) => {try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
@@ -111,9 +112,7 @@
   }
   const grid=$("group-products-grid"), tail=$("group-products-sentinel"), sort=$("group-sort"), filter=$("group-sale");
   const controls=document.querySelector(".gp-controls");
-  if(controls&&"ResizeObserver" in window){
-    new ResizeObserver(()=>document.body.style.setProperty("--gp-controls-h",controls.offsetHeight+"px")).observe(controls);
-  }
+  const gacha=ui.setup(controls,render);
   let pool=[],cursor=0;
   const batch=12, emptyCatalogue=rows.length===0;
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -136,7 +135,7 @@
   function render(){
     observer?.unobserve(tail);
     const saleOnly=filter.getAttribute("aria-pressed")==="true";
-    pool=rows.filter(p=>!saleOnly||p.sale);
+    pool=rows.filter(p=>(!saleOnly||p.sale)&&(!gacha()||p.gacha));
     const popular=p=>p.score+(Number(clicks[p.id])||0);
     pool.sort((a,b)=>(sort.value==="popular"?popular(b)-popular(a):0)||b.added-a.added||a.index-b.index);
     cursor=0;grid.replaceChildren();
@@ -148,9 +147,9 @@
   filter.addEventListener("click",()=>{
     const isOn=filter.getAttribute("aria-pressed")==="true";
     filter.setAttribute("aria-pressed",String(!isOn));
-    if(!emptyCatalogue)render();
+    render();
   });
-  sort.addEventListener("change",()=>{if(!emptyCatalogue)render();});
+  sort.addEventListener("change",()=>{render();});
   if(!observer&&emptyCatalogue)addEventListener("scroll",()=>{if(tail.getBoundingClientRect().top<=innerHeight+240)append();},{passive:true});
   render();
 })();
