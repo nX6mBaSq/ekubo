@@ -1,6 +1,6 @@
 /* One seamless page-space pattern. Ivory and original lace remain separate. */
 html:has(>body#top) {
-  background: #fbf6ef url(assets/home-finish/pastel-dots-tile.png) calc(50% + 6.2px) top / 268px auto repeat;
+  background: #fbf6ef url(assets/home-finish/pastel-dots-tile.png) calc(50% + 5.5px) top / 266px auto repeat;
 }
 body#top,body#top::before{background:transparent}
 body#top>header{background-image:url(assets/home-finish/hero-dots-lace.png)}
