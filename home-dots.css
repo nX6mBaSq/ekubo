@@ -1,0 +1,23 @@
+/* One seamless page-space pattern. Ivory and original lace remain separate. */
+html:has(>body#top) {
+  background: #fbf6ef url(assets/home-finish/pastel-dots-tile.png) calc(50% + 6.2px) top / 268px auto repeat;
+}
+body#top,body#top::before{background:transparent}
+body#top>header{background-image:url(assets/home-finish/hero-dots-lace.png)}
+body#top main>section,body#top>footer {
+  --original-interior:#fbf4e9;
+  background-color:transparent!important;
+  background-image:url(assets/home-finish/edge-lace-dots.png),
+    linear-gradient(to right,transparent 0 7.55%,var(--original-interior) 7.55% 92.45%,transparent 92.45%) !important;
+  background-position:left top,center top;
+  background-size:7.65% auto,100% 100%;
+  background-repeat:repeat-y,no-repeat;
+}
+body#top main>section::after {
+ background-image:url(assets/home-finish/edge-lace-dots.png)!important;
+}
+body#top>footer {
+ --original-interior:#faf1e4;
+ background-image:url(assets/home-finish/edge-lace-dots.png),
+   linear-gradient(to right,transparent 0 7.55%,var(--original-interior) 7.55%) !important;
+}
