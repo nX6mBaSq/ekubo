@@ -37,10 +37,16 @@ body#top>header form[role="search"] button svg{
 }
 body#top>header form[role="search"]:focus-within{outline:2px solid #975567;outline-offset:1px}
 body#top>header .round:focus-visible{outline:2px solid #975567;outline-offset:-2px}
-body#top main #arrival{--arrival-heading-gap:1.4cqw}
+body#top main #arrival{
+ --arrival-gallery-gap:2.75cqw;
+ --arrival-more-face-inset:calc(83.5cqw / 6.24 * .1);
+ --arrival-heading-gap:calc(var(--arrival-gallery-gap) + 1px - .05cqw);
+}
+/* Match the gap above the cards to the gap below them, measured to the visible button. */
+body#top main #arrival .arrival-track{padding-block:2px}
 body#top main #arrival h2{
  display:block;isolation:isolate;width:84.2cqw;aspect-ratio:577/111;
- margin:.05cqw auto 1.45cqw;padding:0;border:0;box-shadow:none;
+ margin:.05cqw auto var(--arrival-gallery-gap);padding:0;border:0;box-shadow:none;
  background:transparent url(assets/home-finish/arrival-frame.png) center/100% 100% no-repeat;
 }
 body#top main #arrival h2>svg,body#top main #arrival h2>small,
@@ -54,7 +60,7 @@ body#top main #arrival h2>span{
 }
 body#top main #arrival .more{
  position:relative;isolation:isolate;display:block;width:83.5cqw;min-height:0;
- height:auto;aspect-ratio:6.24;margin:3.15cqw auto 1.65cqw;padding:0;
+ height:auto;aspect-ratio:6.24;margin:calc(var(--arrival-gallery-gap) - var(--arrival-more-face-inset)) auto 1.65cqw;padding:0;
  background:none!important;border:none;box-shadow:none;
 }
 body#top main #arrival .more::after{content:none!important}
