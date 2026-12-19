@@ -92,3 +92,12 @@
   -webkit-mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent),linear-gradient(to bottom,transparent,black 5%,black 95%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect;
 }
+
+/* Cosmetics entry only: keep the frames fixed and balance the label against
+   the visible illustration, not its transparent image box. */
+.genre-reference[data-genre="cosme"][data-genre-view="entry"] .cd-groups .cd-label{
+  translate:calc(-1.0cqw) 0;
+}
+.genre-reference[data-genre="cosme"][data-genre-view="entry"] .cd-groups .gr-entry-icon{
+  scale:1.04;
+}
